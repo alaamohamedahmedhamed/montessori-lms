@@ -201,3 +201,37 @@ export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
 
   window.dispatchEvent(new CustomEvent('montessori:lang-change', { detail: { lang: safeLang, mode: safeMode } }));
 }
+
+export function initAutoThemeAndLangWatcher() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const runIfEn = () => {
+    const curLang = document.documentElement.lang === 'en' ? 'en' : 'ar';
+    if (curLang === 'en') {
+      translateVisibleText('en');
+    }
+  };
+
+  // Watch <html lang="..."> changes from any button/component
+  const htmlObserver = new MutationObserver(() => {
+    const curLang = document.documentElement.lang === 'en' ? 'en' : 'ar';
+    if (curLang === 'en') {
+      translateVisibleText('en');
+      setTimeout(() => translateVisibleText('en'), 250);
+      setTimeout(() => translateVisibleText('en'), 800);
+    }
+  });
+  htmlObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['lang', 'dir'],
+  });
+
+  // Watch body for async Supabase cards when in EN
+  const bodyObserver = new MutationObserver(runIfEn);
+  if (document.body) {
+    bodyObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  window.addEventListener('montessori:lang-change', runIfEn);
+  setTimeout(runIfEn, 150);
+  setTimeout(runIfEn, 700);
+}
