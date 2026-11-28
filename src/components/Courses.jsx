@@ -143,7 +143,7 @@ export default function Courses({ courses: propCourses, siteSettings = {}, searc
   const liveSettings = { ...getSiteSettings(), ...siteSettings };
 
   return (
-    <section id="courses" className="courses-section">
+    <section id="courses" className="courses-section section-panel">
       <div className="container">
         <div className="section-header">
           <h2>{liveSettings?.coursesTitle || 'أحدث الكورسات التدريبية'}</h2>

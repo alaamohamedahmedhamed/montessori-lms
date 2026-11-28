@@ -208,7 +208,7 @@ export function WhyChooseUsSection() {
   ];
 
   return (
-    <section id="why-us" className="cinematic-strip-section">
+    <section id="why-us" className="cinematic-strip-section section-panel">
       <div className="section-header" style={{ marginBottom: '18px' }}>
         <h2>{isEn ? 'Why Montessori Platform?' : 'لماذا منصة منتسوري؟'}</h2>
       </div>

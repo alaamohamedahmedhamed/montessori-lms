@@ -12,7 +12,7 @@ export default function Articles() {
     .slice(0, 3);
 
   return (
-    <section id="articles" className="section-container">
+    <section id="articles" className="section-container section-panel">
       <h2 className="section-title">أحدث المقالات</h2>
       <div className="grid-cards">
         {visibleArticles.map((article) => (

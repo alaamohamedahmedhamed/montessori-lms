@@ -1082,99 +1082,72 @@ body.theme-light .admin-quick-btn.tone-outline { background: #f8fafc; color: #0f
   .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* === Montessori Unified 3D Design System (Light Mode + Dark Mode) === */
-
-/* 1) Light Mode Base */
-html[data-mode="light"],
-html.theme-light,
-body.theme-light {
-  --bg-page: #FAF8F1;
-  --bg-surface: #FFFFFF;
-  --bg-cream: #FEF9EB;
-  --bg-beige: #F8FAFC;
-  --bg-soft: #F1F5F9;
-  --text-main: #020617;
-  --text-muted: #1E293B;
-  --border-subtle: #D5DFEC;
-  background: #FAF8F1 !important;
-  color: #020617 !important;
+/* === Montessori Unified 3D Design System (Light + Dark Matching Final Preview) === */
+html[data-mode="light"], html.theme-light, body.theme-light {
+  --bg-page: #FAF8F1; --bg-surface: #FFFFFF; --bg-cream: #FEF9EB;
+  --bg-beige: #F8FAFC; --bg-soft: #F1F5F9;
+  --text-main: #020617; --text-muted: #1E293B; --border-subtle: #D5DFEC;
+  background: #FAF8F1 !important; color: #020617 !important;
 }
 
-/* 2) Dark Mode Base */
-html[data-mode="dark"],
-html.theme-dark,
-body.theme-dark {
-  --bg-page: #131618;
-  --bg-surface: #1B2025;
-  --bg-cream: #22282E;
-  --bg-beige: #2A3138;
-  --bg-soft: #1F252B;
-  --text-main: #F8FAFC;
-  --text-muted: #CBD5E1;
-  --border-subtle: #2E3742;
-  background: #131618 !important;
-  color: #F8FAFC !important;
+html[data-mode="dark"], html.theme-dark, body.theme-dark {
+  --bg-page: #131618; --bg-surface: #1B2025; --bg-cream: #22282E;
+  --bg-beige: #2A3138; --bg-soft: #1F252B;
+  --text-main: #F8FAFC; --text-muted: #CBD5E1; --border-subtle: #2E3742;
+  background: #131618 !important; color: #F8FAFC !important;
 }
 
-/* 3) 3D Section Panels (Light + Dark) */
-body.theme-light main > section,
-body.theme-light .section-panel,
-body.theme-light .cinematic-strip-section {
+/* Separated 3D Section Containers */
+.section-panel:not(.hero-section):not(nav *) {
+  max-width: 1240px !important;
+  margin: 0 auto 38px !important;
+  padding: 38px 28px !important;
+  border-radius: 26px !important;
+  border-top: 4px solid #F5A623 !important;
+  overflow: hidden !important;
+}
+
+body.theme-light .section-panel:not(.hero-section) {
   background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFE 100%) !important;
   color: #020617 !important;
   border: 1.5px solid #D5DFEC !important;
   border-top: 4px solid #F5A623 !important;
   border-bottom: 9px solid #C2CEDE !important;
-  border-radius: 26px !important;
-  margin-bottom: 34px !important;
   box-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.15), 0 12px 26px -6px rgba(13, 76, 143, 0.08), inset 0 2px 0 #FFFFFF !important;
 }
 
-body.theme-dark main > section,
-body.theme-dark .section-panel,
-body.theme-dark .cinematic-strip-section {
+body.theme-dark .section-panel:not(.hero-section) {
   background: linear-gradient(180deg, #1E242B 0%, #171C21 100%) !important;
   color: #F8FAFC !important;
   border: 1.5px solid #2E3742 !important;
   border-top: 4px solid #F5A623 !important;
   border-bottom: 9px solid #0B0E11 !important;
-  border-radius: 26px !important;
-  margin-bottom: 34px !important;
   box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.55), 0 12px 26px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
-/* 4) Bold 900 Headings vs Clear Body Text */
-body.theme-light h1, body.theme-light h2, body.theme-light h3 {
+/* Bold 900 Headings vs Clear Body Text */
+body.theme-light .section-panel h1,
+body.theme-light .section-panel h2,
+body.theme-light .section-panel h3 {
   color: #020617 !important;
   font-weight: 900 !important;
 }
-body.theme-light .section-head p,
-body.theme-light .course-card p,
-body.theme-light .path-card-pro p,
-body.theme-light .inner-card p,
-body.theme-light .grid-cards > * p,
-body.theme-light .cf-card-pro p,
-body.theme-light .faq-item p {
+body.theme-light .section-panel p {
   color: #1E293B !important;
   font-weight: 500 !important;
 }
-
-body.theme-dark h1, body.theme-dark h2, body.theme-dark h3 {
+body.theme-dark .section-panel h1,
+body.theme-dark .section-panel h2,
+body.theme-dark .section-panel h3 {
   color: #FFFFFF !important;
   font-weight: 900 !important;
 }
-body.theme-dark .section-head p,
-body.theme-dark .course-card p,
-body.theme-dark .path-card-pro p,
-body.theme-dark .inner-card p,
-body.theme-dark .grid-cards > * p,
-body.theme-dark .cf-card-pro p,
-body.theme-dark .faq-item p {
+body.theme-dark .section-panel p {
   color: #CBD5E1 !important;
   font-weight: 500 !important;
 }
 
-/* 5) 3D Cards + Hover Tilt & Glow (Light + Dark) */
+/* 3D Inner Cards + Hover Tilt & Glow */
 body.theme-light .course-card,
 body.theme-light .path-card-pro,
 body.theme-light .inner-card,
@@ -1213,15 +1186,15 @@ body.theme-dark .newsletter-card-pro {
   box-shadow: 0 28px 56px -10px rgba(13, 76, 143, 0.28), 0 0 32px rgba(245, 166, 35, 0.42) !important;
 }
 
-/* 6) Shadowed Course Images */
+/* Shadowed Course Images */
 .course-card img,
 .course-thumb {
   border-radius: 14px !important;
-  border: 1.5px solid rgba(203, 213, 225, 0.5) !important;
-  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.25), 0 4px 10px rgba(13, 76, 143, 0.14) !important;
+  border: 1.5px solid rgba(203, 213, 225, 0.65) !important;
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, 0.24), 0 4px 10px rgba(13, 76, 143, 0.14) !important;
 }
 
-/* 7) Single-Row Course Footer (No Clipping) */
+/* Single-Row Course Footer */
 .course-foot {
   display: flex !important;
   align-items: center !important;
@@ -1238,22 +1211,33 @@ body.theme-dark .newsletter-card-pro {
   border-radius: 8px !important;
 }
 
-/* 8) 3D Buttons + Shimmer */
-button:not(.cf-dot-btn),
-.btn-primary,
-.btn-secondary {
-  border-bottom-width: 4px !important;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease !important;
+/* Articles: Centered 3D Read Button below rating + Centered View All Articles */
+.grid-cards .article-read-btn,
+.grid-cards a[href*="/articles/"],
+.grid-cards button.read-more-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 10px auto 0 !important;
+  padding: 8px 24px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #1968C2 0%, #0D4C8F 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #093B70 !important;
+  border-bottom: 4px solid #052344 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 14px rgba(13, 76, 143, 0.25) !important;
 }
-button:not(.cf-dot-btn):hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 10px 20px rgba(13, 76, 143, 0.26), 0 0 14px rgba(245, 166, 35, 0.28) !important;
-}
-button:not(.cf-dot-btn):active {
-  transform: translateY(2px) !important;
+.articles-view-all,
+.section-panel .section-cta,
+#articles .text-center {
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-top: 24px !important;
 }
 
-/* 9) 3D Coverflow Cards (Light + Dark) */
+/* 3D Coverflow + Side Opacity 0.94 */
 body.theme-light .cf-card-pro {
   background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%) !important;
   color: #020617 !important;
@@ -1266,25 +1250,9 @@ body.theme-dark .cf-card-pro {
   border: 2px solid #343E4A !important;
   border-bottom: 8px solid #0D1014 !important;
 }
-.cf-card-pro:not(.is-active) {
-  opacity: 0.94 !important;
-}
+.cf-card-pro:not(.is-active) { opacity: 0.94 !important; }
 .cf-card-pro:hover {
   border-color: #F5A623 !important;
   box-shadow: 0 32px 64px rgba(13, 76, 143, 0.28), 0 0 34px rgba(245, 166, 35, 0.45) !important;
-}
-
-/* 10) Cinematic Pills (Light + Dark) */
-body.theme-light .cinematic-pill {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
-  color: #020617 !important;
-  border: 1.5px solid #D5DFEC !important;
-  border-bottom: 5px solid #C2CEDE !important;
-}
-body.theme-dark .cinematic-pill {
-  background: linear-gradient(180deg, #242B33 0%, #1B2026 100%) !important;
-  color: #F8FAFC !important;
-  border: 1.5px solid #343E4A !important;
-  border-bottom: 5px solid #0D1014 !important;
 }
 
