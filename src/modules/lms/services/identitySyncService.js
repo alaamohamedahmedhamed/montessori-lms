@@ -1,4 +1,5 @@
-﻿import { logPlatformAudit } from './granularAccessService';
+﻿import { supabase } from '../../../lib/supabaseClient';
+import { logPlatformAudit } from './granularAccessService';
 
 export const IDENTITY_STORAGE_KEY = 'montessori_platform_identity_v1';
 const ALLOWED_MIME = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
@@ -13,6 +14,33 @@ export function validateLogoFile(file) {
     return { ok: false, error: 'حجم اللوجو يتجاوز الحد الأقصى (2 ميجابايت).' };
   }
   return { ok: true, error: '' };
+}
+
+export async function uploadPlatformLogo(file) {
+  const check = validateLogoFile(file);
+  if (!check.ok) throw new Error(check.error);
+
+  const ext = (String(file.name || 'logo.png').split('.').pop() || 'png').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const safeExt = ['png', 'jpg', 'jpeg', 'webp', 'svg'].includes(ext) ? ext : 'png';
+  const storagePath = `branding/logo_${Date.now()}.${safeExt}`;
+
+  const { error: upErr } = await supabase.storage
+    .from('public-media')
+    .upload(storagePath, file, { cacheControl: '3600', upsert: true, contentType: file.type });
+
+  if (!upErr) {
+    const { data: pub } = supabase.storage.from('public-media').getPublicUrl(storagePath);
+    if (pub?.publicUrl) return { url: pub.publicUrl, storedInCloud: true };
+  }
+
+  // Fallback to DataURL only if storage bucket policy rejects upload
+  const dataUrl = await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ''));
+    reader.onerror = () => reject(new Error('تعذر قراءة ملف اللوجو.'));
+    reader.readAsDataURL(file);
+  });
+  return { url: dataUrl, storedInCloud: false };
 }
 
 export function getPlatformIdentity(siteSettings = {}) {
@@ -32,9 +60,18 @@ export function getPlatformIdentity(siteSettings = {}) {
 export function applyPlatformIdentityToDom(identity) {
   if (typeof document === 'undefined' || !identity) return;
   const name = identity.name || 'منصة منتسوري';
-  if (!document.title.includes(name)) {
-    document.title = identity.tagline ? `${name} | ${identity.tagline}` : name;
+  document.title = identity.tagline ? `${name} | ${identity.tagline}` : name;
+
+  // Propagate logo & brand name dynamically to navbar/login/footer elements if present
+  document.querySelectorAll('[data-platform-brand-name]').forEach((el) => {
+    el.textContent = name;
+  });
+  if (identity.logoUrl) {
+    document.querySelectorAll('[data-platform-brand-logo]').forEach((img) => {
+      if (img.tagName === 'IMG') img.setAttribute('src', identity.logoUrl);
+    });
   }
+
   window.dispatchEvent(new CustomEvent('montessori:identity-updated', { detail: identity }));
 }
 

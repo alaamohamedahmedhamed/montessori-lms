@@ -1,4 +1,4 @@
-import { getCourseAccessOverride, evaluateLessonAccess } from '../services/granularAccessService';
+import { getCourseAccessOverride, evaluateLessonAccess, verifyLessonAccessOnServer } from '../services/granularAccessService';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { usePlatform } from '../../../data/platformStore';
@@ -33,6 +33,7 @@ export default function LessonPlayerPage() {
   const navigate = useNavigate();
   const { isAuthenticated, canAccessAdmin, currentUser } = usePlatform();
   const [accessOverride, setAccessOverride] = useState(null);
+  const [serverAllowed, setServerAllowed] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -98,6 +99,19 @@ export default function LessonPlayerPage() {
   }, [currentUser, enrollment, course?.id]);
 
   const isEnrolled = enrollment?.status === 'active' || enrollment?.status === 'completed';
+  useEffect(() => {
+    let alive = true;
+    const uid = currentUser?.id || currentUser?.user_id || enrollment?.user_id;
+    if (!uid || !course?.id || !activeLesson?.id) {
+      setServerAllowed(null);
+      return;
+    }
+    verifyLessonAccessOnServer(uid, course.id, activeLesson.section_id, activeLesson.id)
+      .then((res) => { if (alive) setServerAllowed(res); })
+      .catch(() => { if (alive) setServerAllowed(null); });
+    return () => { alive = false; };
+  }, [currentUser, enrollment, course?.id, activeLesson?.id, activeLesson?.section_id]);
+
   const granularCheck = evaluateLessonAccess({
     override: accessOverride,
     isEnrolled,
@@ -107,7 +121,7 @@ export default function LessonPlayerPage() {
     lessonId: activeLesson?.id,
   });
   const hasFullAccess =
-    granularCheck.allowed;
+    (serverAllowed === false ? false : serverAllowed === true ? true : granularCheck.allowed);
   const canViewActiveLesson = activeLesson ? hasFullAccess || activeLesson.is_free_preview : false;
 
   const progressStats = useMemo(() => {
