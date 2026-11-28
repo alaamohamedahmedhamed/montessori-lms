@@ -1256,3 +1256,62 @@ body.theme-dark .cf-card-pro {
   box-shadow: 0 32px 64px rgba(13, 76, 143, 0.28), 0 0 34px rgba(245, 166, 35, 0.45) !important;
 }
 
+
+
+/* === Dark Contrast + White CTA Text + Centered Articles Fixes === */
+body.theme-dark .course-card h3,
+body.theme-dark .course-title,
+body.theme-dark .article-card h3,
+body.theme-dark .inner-card h3,
+body.theme-dark .section-panel h2,
+body.theme-dark .section-panel h3,
+html[data-mode="dark"] .course-title,
+html[data-mode="dark"] .article-card h3 {
+  color: #FFFFFF !important;
+  font-weight: 900 !important;
+}
+
+body.theme-dark .course-price-tag {
+  color: #FBBF24 !important;
+  background: rgba(245, 166, 35, 0.14) !important;
+  border: 1px solid rgba(245, 166, 35, 0.4) !important;
+}
+
+.btn-primary,
+a.btn-primary,
+.read-more,
+a.read-more,
+.course-card-foot a.btn-primary {
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+.section-footer-action {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-top: 26px !important;
+}
+
+.section-footer-action a,
+.section-footer-action button {
+  padding: 11px 30px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(180deg, #1968C2 0%, #0D4C8F 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #093B70 !important;
+  border-bottom: 5px solid #052344 !important;
+  font-weight: 800 !important;
+}
+
+/* Ensure white certificate paper card has crisp dark text even in Dark Mode */
+#certificate .cert-mockup,
+#certificate [class*="cert-card"],
+#certificate [class*="certificate-preview"] {
+  color: #020617 !important;
+}
+#certificate .cert-mockup h3,
+#certificate .cert-mockup p {
+  color: #0F172A !important;
+}
+

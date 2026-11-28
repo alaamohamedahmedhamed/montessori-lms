@@ -2,6 +2,17 @@ export const COLOR_MODE_KEY = 'montessori_color_mode';
 export const LANG_KEY = 'montessori_lang';
 
 export const AR_TO_EN_MAP = {
+  'دليل عملي لترتيب الأرفف، اختيار الأدوات التعليمية، وتقسيم أركان الحضانة وفق معايير المونتيسوري': 'A practical guide to arranging shelves, choosing educational materials, and organizing nursery corners by Montessori standards',
+  'دورة تأسيسية شاملة تشرح فلسفة ماريا منتسوري، المراحل الحساسة، ودور المعلم كمرشد داخل الصف': 'A comprehensive foundational course explaining Maria Montessori philosophy, sensitive periods, and the teacher role as a guide',
+  'مجموعة متكاملة من الأنشطة المصورة لتدريب الأطفال على مهارات العناية بالذات والبيئة المحيطة': 'A complete collection of illustrated activities to train children in self-care and caring for their surrounding environment',
+  'خطوات عملية هادئة لفهم سبب نوبة الغضب ومساعدة الطفل على تنظيم مشاعره دون عقاب أو توتر': 'Calm practical steps to understand tantrum triggers and help your child regulate emotions without punishment or stress',
+  'لماذا يُعد اللعب الحر الموجه ذاتياً حجر الأساس لتنمية التركيز والابتكار وحل المشكلات': 'Why self-directed free play is the cornerstone for developing focus, creativity, and problem-solving',
+  'الانتقال من التلقين المباشر إلى الملاحظة الدقيقة وإعداد البيئة الداعمة لاستقلالية الطفل': 'Shifting from direct instruction to careful observation and preparing an environment that supports child independence',
+  'أ. إيناس الأمين': 'Ms. Enas El-Amin',
+  'أكتوبر': 'October',
+  'دقائق': 'min',
+  'تواصل واتساب': 'WhatsApp Chat',
+
   'منصة منتسوري للتدريب التربوي': 'Montessori Educational Training Platform',
   'منصة منتسوري': 'Montessori Platform',
   'الرئيسية': 'Home',
