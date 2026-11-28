@@ -1,3 +1,4 @@
+import InstructorCourseAndCohortsPanel from './InstructorCourseAndCohortsPanel';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 
@@ -202,7 +203,8 @@ export default function InstructorDashboardPage() {
             </>
           )}
 
-          {tab === 'courses' && (
+          {tab === 'courses' && (<><InstructorCourseAndCohortsPanel user={user} courses={courses} enrollments={enrollments} onCoursesChanged={setCourses} /></>) }
+{tab === 'courses' && (
             <div className="admin-white-panel">
               <div className="admin-white-head">
                 <h3>📘 {isEn ? 'My Courses' : 'كورساتي وحالة الاعتماد'}</h3>
