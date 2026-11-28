@@ -4085,3 +4085,46 @@ html[data-brand-mode="logo_only"] .brand-name,
 html[data-brand-mode="logo_only"] .navbar-brand-text { display: none !important; }
 html[data-brand-mode="name_only"] .brand-logo,
 html[data-brand-mode="name_only"] .navbar-logo-img { display: none !important; }
+
+/* === Admin Sidebar Blue Group Boxes + Dark-Background Text Contrast Fix === */
+.admin-sidebar-nav .sidebar-blue-group-box,
+.admin-sidebar-nav .sidebar-blue-group-box * {
+  background: transparent;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.admin-sidebar-nav .sidebar-blue-group-box {
+  background: linear-gradient(135deg, #2563EB 0%, #0D4C8F 100%) !important;
+}
+.admin-sidebar-nav .sidebar-hero-dash-btn {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%) !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+.admin-sidebar-nav .sidebar-hero-dash-btn * {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+/* إظهار الكلام فوق أي خلفية سوداء/داكنة في الصفحة اللي على الشمال بدون تغيير التصميم */
+.admin-overview-dark,
+.admin-hero-dark,
+.admin-section [style*="background: #0"],
+.admin-section [style*="background:#0"],
+.admin-section [style*="background: #1"],
+.admin-section [style*="background:#1"],
+.admin-section [style*="rgb(15, 23, 42)"],
+.admin-section [style*="rgb(17, 24, 39)"],
+.admin-section [style*="rgb(19, 22, 24)"] {
+  color: #FFFFFF !important;
+}
+.admin-section [style*="background: #0"] *,
+.admin-section [style*="background:#0"] *,
+.admin-section [style*="background: #1"] *,
+.admin-section [style*="background:#1"] *,
+.admin-section [style*="rgb(15, 23, 42)"] *,
+.admin-section [style*="rgb(17, 24, 39)"] *,
+.admin-section [style*="rgb(19, 22, 24)"] * {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
