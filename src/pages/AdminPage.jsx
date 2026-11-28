@@ -930,7 +930,8 @@ export default function AdminPage() {
       )}
 
       {activeTab === 'settings' && (
-        <SiteSettingsForm
+        <>
+<SiteSettingsForm
           key={`settings-${settingsVersion}`}
           siteSettings={siteSettings}
           canManageSettings={canManageSettings}
@@ -938,7 +939,7 @@ export default function AdminPage() {
           onSave={handleSaveSettings}
         />
 <NotificationSettingsPanel />
-      )}
+</>)}
 
       {activeTab === 'account' && (
         <div className="admin-section-card">
