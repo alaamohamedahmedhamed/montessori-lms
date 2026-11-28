@@ -10,6 +10,8 @@ import MediaLibraryPage from '../modules/lms/admin/MediaLibraryPage';
 import CourseAnalyticsPage from '../modules/lms/admin/CourseAnalyticsPage';
 import AssessmentsPage from '../modules/lms/admin/AssessmentsPage';
 import PlatformControlsPage from '../modules/lms/admin/PlatformControlsPage';
+import JourneyAndCouponsControls from '../modules/lms/admin/JourneyAndCouponsControls';
+import PaymentMethodsControlPanel from '../modules/lms/admin/PaymentMethodsControlPanel';
 import WebsiteBuilderPage from '../modules/lms/admin/WebsiteBuilderPage';
 import CourseReviewQueuePage from '../modules/lms/admin/CourseReviewQueuePage';
 import FinanceOrdersPage from '../modules/lms/admin/FinanceOrdersPage';
@@ -629,10 +631,10 @@ export default function AdminPage() {
       {activeTab === 'enrollments' && <EnrollmentsPage />}
       {activeTab === 'media' && <MediaLibraryPage />}
       {activeTab === 'analytics' && <CourseAnalyticsPage />}
-      {activeTab === 'platform_controls' && <PlatformControlsPage />}
+      {activeTab === 'platform_controls' && <JourneyAndCouponsControls />}
         {activeTab === 'website_builder' && <WebsiteBuilderPage />}
         {activeTab === 'course_reviews' && <CourseReviewQueuePage />}
-        {activeTab === 'finance' && (<><FinanceOrdersPage /><PayoutsAndReceiptsPanel /></>)}
+        {activeTab === 'finance' && (<><FinanceOrdersPage /><PaymentMethodsControlPanel /><PayoutsAndReceiptsPanel /></>)}
         {activeTab === 'support' && <SupportTicketsPage embeddedInAdmin />}
       {activeTab === 'rbac' && (<><RolesPermissionsPage /><InstructorApplicationsPanel /></>)}
                 {activeTab === 'audit_log' && <ActivityAuditLogPage onBack={() => setActiveTab('overview')} />}

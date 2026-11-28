@@ -1,3 +1,4 @@
+import EnabledPaymentMethodsBox from './EnabledPaymentMethodsBox';
 ﻿import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 import { getJourneyControls, getSiteSettings } from '../../../siteConfig';
@@ -470,6 +471,7 @@ export default function CartCheckoutPage() {
             {/* خانة الكوبون الحي */}
             {controls.enableCouponBox && (
               <form onSubmit={handleApplyCoupon} className="checkout-coupon-form">
+            <EnabledPaymentMethodsBox />
                 <input
                   type="text"
                   value={couponInput}

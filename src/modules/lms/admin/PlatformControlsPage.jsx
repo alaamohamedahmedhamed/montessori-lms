@@ -637,7 +637,7 @@ export default function PlatformControlsPage() {
         </div>
       )}
     
-      <JourneyAndCouponsControls />
+      
     </div>
   );
 }
