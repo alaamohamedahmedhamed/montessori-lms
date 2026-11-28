@@ -1,3 +1,4 @@
+import { getCourseAccessOverride, evaluateLessonAccess } from '../services/granularAccessService';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { usePlatform } from '../../../data/platformStore';
@@ -30,7 +31,8 @@ function getEmbedUrl(provider, rawUrl) {
 export default function LessonPlayerPage() {
   const { slug, lessonId } = useParams();
   const navigate = useNavigate();
-  const { isAuthenticated, canAccessAdmin } = usePlatform();
+  const { isAuthenticated, canAccessAdmin, currentUser } = usePlatform();
+  const [accessOverride, setAccessOverride] = useState(null);
 
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
@@ -89,9 +91,23 @@ export default function LessonPlayerPage() {
     }
   }, [activeLesson, progressMap]);
 
+  useEffect(() => {
+    const uid = currentUser?.id || currentUser?.user_id || enrollment?.user_id;
+    if (!uid || !course?.id) return;
+    getCourseAccessOverride(uid, course.id).then((ov) => setAccessOverride(ov)).catch(() => {});
+  }, [currentUser, enrollment, course?.id]);
+
   const isEnrolled = enrollment?.status === 'active' || enrollment?.status === 'completed';
+  const granularCheck = evaluateLessonAccess({
+    override: accessOverride,
+    isEnrolled,
+    isFreePreview: Boolean(activeLesson?.is_free_preview || (course?.pricing_type === 'free' && course?.access_type === 'public')),
+    isAdmin: canAccessAdmin,
+    sectionId: activeLesson?.section_id,
+    lessonId: activeLesson?.id,
+  });
   const hasFullAccess =
-    canAccessAdmin || isEnrolled || (course?.pricing_type === 'free' && course?.access_type === 'public');
+    granularCheck.allowed;
   const canViewActiveLesson = activeLesson ? hasFullAccess || activeLesson.is_free_preview : false;
 
   const progressStats = useMemo(() => {

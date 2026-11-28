@@ -1,3 +1,4 @@
+import { exportToExcelCsv, exportToPdfReport } from '../services/reportExportService';
 import { useEffect, useState } from 'react';
 import { isSupabaseConfigured, supabase } from '../../../lib/supabaseClient';
 import { confirmOrderPaymentAdmin } from '../services/commerceService';
@@ -136,6 +137,10 @@ export default function FinanceOrdersPage() {
       </fieldset>
 
       <h3>الطلبات الواردة</h3>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+        <button type="button" className="table-action-btn" onClick={() => exportToExcelCsv(`finance_orders_${new Date().toISOString().slice(0, 10)}.csv`, ['رقم الطلب', 'الحالة', 'المبلغ', 'التاريخ'], orders.map((o) => [o.order_number || o.id, o.status || '', o.total_amount ?? o.amount ?? 0, o.created_at ? new Date(o.created_at).toLocaleString('ar-EG') : '']))}>📊 تصدير Excel</button>
+        <button type="button" className="table-action-btn" onClick={() => exportToPdfReport({ title: 'التقرير المالي للطلبات والمبيعات', subtitle: 'منصة منتسوري', summaryCards: [{ label: 'إجمالي الطلبات', value: orders.length }, { label: 'صافي الإيرادات', value: totalRevenue + ' ج.م' }, { label: 'عمولة المنصة', value: totalCommission + ' ج.م' }], headers: ['رقم الطلب', 'الحالة', 'المبلغ', 'التاريخ'], rows: orders.map((o) => [o.order_number || o.id, o.status || '', (o.total_amount ?? o.amount ?? 0) + ' ج.م', o.created_at ? new Date(o.created_at).toLocaleString('ar-EG') : '']) })}>📄 تصدير PDF</button>
+      </div>
       {orders.length === 0 ? (
         <p className="admin-article-meta">لا توجد طلبات مسجلة بعد.</p>
       ) : (

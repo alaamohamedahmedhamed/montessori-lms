@@ -19,6 +19,7 @@ import AdminSidebarNav from '../modules/lms/admin/AdminSidebarNav';
 import InstructorApplicationsPanel from '../modules/lms/admin/InstructorApplicationsPanel';
 import PayoutsAndReceiptsPanel from '../modules/lms/admin/PayoutsAndReceiptsPanel';
 import NotificationSettingsPanel from '../modules/lms/admin/NotificationSettingsPanel';
+import ActivityAuditLogPage from '../modules/lms/admin/ActivityAuditLogPage';
 
 const FONT_LABELS = {
   Cairo: 'Cairo',
@@ -305,6 +306,10 @@ export default function AdminPage() {
   } = usePlatform();
 
   const [activeTab, setActiveTab] = useState('overview');
+  useEffect(() => {
+    const name = siteSettings?.brand?.name || siteSettings?.siteName || 'منصة منتسوري';
+    if (typeof document !== 'undefined') document.title = `لوحة الإدارة | ${name}`;
+  }, [siteSettings]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [commentFilter, setCommentFilter] = useState('all');
@@ -613,7 +618,12 @@ export default function AdminPage() {
       <div className="admin-pro-shell">
 <AdminSidebarNav activeTab={activeTab} onSelectTab={setActiveTab} />
 <div className="admin-pro-content">
-{activeTab === 'overview' && <AdminOverviewHub onSelectTab={setActiveTab} />}
+{activeTab !== 'overview' && (
+                  <div className="admin-inner-back-bar" style={{ marginBottom: '14px' }}>
+                    <button type="button" className="filter-btn" onClick={() => setActiveTab('overview')}>← رجوع للوحة الرئيسية</button>
+                  </div>
+                )}
+                {activeTab === 'overview' && <AdminOverviewHub onSelectTab={setActiveTab} />}
 {activeTab === 'courses' && <CourseManagementPage />}
       {activeTab === 'assessments' && <AssessmentsPage />}
       {activeTab === 'enrollments' && <EnrollmentsPage />}
@@ -625,6 +635,7 @@ export default function AdminPage() {
         {activeTab === 'finance' && (<><FinanceOrdersPage /><PayoutsAndReceiptsPanel /></>)}
         {activeTab === 'support' && <SupportTicketsPage embeddedInAdmin />}
       {activeTab === 'rbac' && (<><RolesPermissionsPage /><InstructorApplicationsPanel /></>)}
+                {activeTab === 'audit_log' && <ActivityAuditLogPage onBack={() => setActiveTab('overview')} />}
 
       {activeTab === 'articles' && (
         <>

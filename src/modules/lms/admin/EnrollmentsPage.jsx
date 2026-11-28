@@ -1,3 +1,5 @@
+import GranularAccessModal from './GranularAccessModal';
+import { exportToExcelCsv, exportToPdfReport } from '../services/reportExportService';
 import { useEffect, useMemo, useState } from 'react';
 import {
   ENROLLMENT_STATUS_LABELS,
@@ -16,6 +18,7 @@ export default function EnrollmentsPage() {
   const [statusMsg, setStatusMsg] = useState('');
 
   const [statusFilter, setStatusFilter] = useState('all');
+  const [accessModal, setAccessModal] = useState(null);
   const [form, setForm] = useState({
     userId: '',
     courseId: '',
@@ -115,7 +118,13 @@ export default function EnrollmentsPage() {
   return (
     <div>
       <div className="admin-section-card">
-        <h2 style={{ marginTop: 0 }}>إدارة التسجيلات والاشتراكات (Enrollments)</h2>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
+        <h2 style={{ margin: 0 }}>إدارة التسجيلات والاشتراكات (Enrollments)</h2>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" className="table-action-btn" onClick={() => exportToExcelCsv('enrollments_report.csv', ['المتدرب', 'الكورس', 'الحالة', 'حالة الدفع'], filtered.map((e) => [userMap.get(e.user_id)?.name || e.user_id, courseMap.get(e.course_id)?.title || e.course_id, e.status || '', e.payment_status || '']))}>📊 تصدير Excel</button>
+          <button type="button" className="table-action-btn" onClick={() => exportToPdfReport({ title: 'تقرير الاشتراكات والتسجيلات', subtitle: 'منصة منتسوري', headers: ['المتدرب', 'الكورس', 'الحالة', 'الدفع'], rows: filtered.map((e) => [userMap.get(e.user_id)?.name || e.user_id, courseMap.get(e.course_id)?.title || e.course_id, e.status || '', e.payment_status || '']) })}>📄 تصدير PDF</button>
+        </div>
+      </div>
 
         {errorMsg && <div className="editor-error-box">{errorMsg}</div>}
         {statusMsg && (
@@ -240,7 +249,10 @@ export default function EnrollmentsPage() {
                     <td>
                       <strong>{userMap.get(item.user_id)?.name || item.user_id.slice(0, 8)}</strong>
                     </td>
-                    <td>{courseMap.get(item.course_id)?.title || item.course_id}</td>
+                    <td>
+                    <div>{courseMap.get(item.course_id)?.title || item.course_id}</div>
+                    <button type="button" className="table-action-btn" style={{ marginTop: 4, fontSize: '0.76rem' }} onClick={() => setAccessModal({ userId: item.user_id, learnerLabel: userMap.get(item.user_id)?.name || item.user_id, courseId: item.course_id, courseTitle: courseMap.get(item.course_id)?.title || item.course_id })}>🔐 وصول جزئي / وحدات</button>
+                  </td>
                     <td>
                       <select
                         className="table-action-btn"
@@ -278,6 +290,16 @@ export default function EnrollmentsPage() {
           </div>
         )}
       </div>
+    
+      <GranularAccessModal
+        open={Boolean(accessModal)}
+        onClose={() => setAccessModal(null)}
+        userId={accessModal?.userId}
+        learnerLabel={accessModal?.learnerLabel}
+        courseId={accessModal?.courseId}
+        courseTitle={accessModal?.courseTitle}
+        onSaved={() => setStatusMsg('تم حفظ صلاحيات الوصول الجزئي وتوثيقها في سجل النشاط.')}
+      />
     </div>
   );
 }
