@@ -1372,3 +1372,30 @@ a.read-more,
   font-weight: 800 !important;
 }
 
+
+/* === Universal Dark & Light High-Specificity Fix === */
+html[data-mode="dark"] #courses .course-card h3,
+html[data-theme="dark"] #courses .course-card h3,
+html.theme-dark #courses .course-card h3,
+body.theme-dark #courses .course-card h3,
+.dark #courses .course-card h3,
+html[data-mode="dark"] #courses .course-title,
+html[data-theme="dark"] #courses .course-title,
+html[data-mode="dark"] #articles .article-card h3,
+html[data-theme="dark"] #articles .article-card h3,
+html[data-mode="dark"] .section-panel h2,
+html[data-mode="dark"] .section-panel h3 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 900 !important;
+}
+
+#courses .course-card-foot a.btn-primary,
+#courses a.btn-primary,
+#articles a.read-more,
+.section-footer-action a,
+a.btn-primary,
+.btn-primary {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
