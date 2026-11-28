@@ -1315,3 +1315,34 @@ a.read-more,
   color: #0F172A !important;
 }
 
+
+
+/* === Articles Section 3D Panel Override === */
+body.theme-light section#articles.section-panel,
+html[data-mode="light"] section#articles.section-panel {
+  max-width: 1240px !important;
+  margin: 0 auto 38px !important;
+  padding: 38px 28px !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFE 100%) !important;
+  color: #020617 !important;
+  border: 1.5px solid #D5DFEC !important;
+  border-top: 4px solid #F5A623 !important;
+  border-bottom: 9px solid #C2CEDE !important;
+  border-radius: 26px !important;
+  box-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.15), 0 12px 26px -6px rgba(13, 76, 143, 0.08), inset 0 2px 0 #FFFFFF !important;
+}
+
+body.theme-dark section#articles.section-panel,
+html[data-mode="dark"] section#articles.section-panel {
+  max-width: 1240px !important;
+  margin: 0 auto 38px !important;
+  padding: 38px 28px !important;
+  background: linear-gradient(180deg, #1E242B 0%, #171C21 100%) !important;
+  color: #F8FAFC !important;
+  border: 1.5px solid #2E3742 !important;
+  border-top: 4px solid #F5A623 !important;
+  border-bottom: 9px solid #0B0E11 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.55), 0 12px 26px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+

@@ -191,6 +191,8 @@ export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
   }
 
   requestAnimationFrame(() => translateVisibleText(safeLang));
+  setTimeout(() => translateVisibleText(safeLang), 300);
+  setTimeout(() => translateVisibleText(safeLang), 900);
 
   if (safeLang === 'en' && typeof MutationObserver !== 'undefined' && body) {
     activeObserver = new MutationObserver(() => translateVisibleText('en'));
