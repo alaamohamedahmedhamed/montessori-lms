@@ -1,3 +1,4 @@
+import { getInitialColorMode, getInitialLanguage, applyThemeAndLangToDom } from '../utils/themeAndLangSync';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { initialArticles, normalizeArticle } from './articlesData';
 import { isSupabaseConfigured } from '../lib/supabaseClient';

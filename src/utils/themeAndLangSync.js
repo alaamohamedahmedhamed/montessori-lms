@@ -183,7 +183,7 @@ export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
 
   if (safeLang === 'en' && typeof MutationObserver !== 'undefined' && body) {
     activeObserver = new MutationObserver(() => translateVisibleText('en'));
-    activeObserver.observe(body, { childList: true, subtree: true });
+    activeObserver.observe(body, { childList: true, subtree: true, characterData: true });
   }
 
   window.dispatchEvent(new CustomEvent('montessori:lang-change', { detail: { lang: safeLang, mode: safeMode } }));
