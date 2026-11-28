@@ -3847,3 +3847,148 @@ a.read-more,
   margin-top: 24px !important;
 }
 
+
+
+/* === Montessori Admin Dashboard — Style 2: Floating Glassmorphism 3D === */
+:root {
+  --adm-glass-page: radial-gradient(circle at 15% 15%, #DBEAFE 0%, #F8FAFC 42%, #FEF3C7 100%);
+  --adm-glass-panel: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.72) 100%);
+  --adm-glass-border: rgba(255, 255, 255, 0.95);
+  --adm-glass-bottom: #93C5FD;
+  --adm-glass-accent: #2563EB;
+  --adm-glass-primary: linear-gradient(135deg, #2563EB 0%, #0D4C8F 100%);
+  --adm-glass-glow: rgba(37, 99, 235, 0.34);
+  --adm-glass-heading: #0F172A;
+  --adm-glass-body: #1E293B;
+  --adm-glass-soft: rgba(248, 250, 252, 0.85);
+}
+
+html[data-mode="dark"],
+html[data-theme="dark"],
+html.theme-dark,
+body.theme-dark {
+  --adm-glass-page: radial-gradient(circle at top, #192026 0%, #111519 100%);
+  --adm-glass-panel: linear-gradient(145deg, rgba(32, 39, 47, 0.9) 0%, rgba(23, 28, 34, 0.8) 100%);
+  --adm-glass-border: rgba(50, 61, 73, 0.92);
+  --adm-glass-bottom: #090C0F;
+  --adm-glass-heading: #FFFFFF;
+  --adm-glass-body: #CBD5E1;
+  --adm-glass-soft: rgba(36, 44, 53, 0.85);
+}
+
+/* 1) إخفاء شريط التبويبات الـ 15 المكرر أعلى لوحة الإدارة نهائياً */
+.admin-section [role="tablist"],
+.admin-page [role="tablist"],
+.admin-dashboard [role="tablist"],
+div[role="tablist"]:has(button.filter-btn) {
+  display: none !important;
+}
+
+/* 2) القائمة الجانبية اليمين بهوية المنصة الزجاجية العائمة 3D (بدل الخلفية الداكنة) */
+.admin-sidebar,
+aside.admin-sidebar,
+.admin-sidebar-nav,
+aside[class*="sidebar"] {
+  background: var(--adm-glass-panel) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  color: var(--adm-glass-heading) !important;
+  border: 1.5px solid var(--adm-glass-border) !important;
+  border-top: 4px solid var(--adm-glass-accent) !important;
+  border-bottom: 9px solid var(--adm-glass-bottom) !important;
+  border-radius: 24px !important;
+  padding: 18px 14px !important;
+  box-shadow: 0 26px 54px -12px rgba(15, 23, 42, 0.16), inset 0 2px 0 rgba(255, 255, 255, 0.78) !important;
+}
+
+aside[class*="sidebar"] h3,
+aside[class*="sidebar"] h4,
+aside[class*="sidebar"] strong,
+aside[class*="sidebar"] span,
+.admin-sidebar-nav button,
+aside[class*="sidebar"] button {
+  color: var(--adm-glass-heading) !important;
+  -webkit-text-fill-color: var(--adm-glass-heading) !important;
+}
+
+.admin-sidebar-nav button,
+aside[class*="sidebar"] button {
+  background: transparent !important;
+  border-radius: 13px !important;
+  border: 1px solid transparent !important;
+  border-bottom: 3px solid transparent !important;
+  font-weight: 700 !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease, box-shadow 0.25s ease, border-color 0.22s ease !important;
+}
+
+.admin-sidebar-nav button:hover,
+aside[class*="sidebar"] button:hover {
+  background: rgba(219, 234, 254, 0.72) !important;
+  border-color: var(--adm-glass-accent) !important;
+  border-bottom: 3px solid var(--adm-glass-accent) !important;
+  transform: perspective(600px) translateX(-7px) translateY(-2px) rotateY(4deg) scale(1.02) !important;
+  box-shadow: 0 10px 20px -6px rgba(15, 23, 42, 0.14), 0 0 14px var(--adm-glass-glow) !important;
+}
+
+.admin-sidebar-nav button.active,
+.admin-sidebar-nav button[aria-current="page"],
+aside[class*="sidebar"] button.active {
+  background: var(--adm-glass-primary) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-bottom: 5px solid #1E3A8A !important;
+  box-shadow: 0 12px 24px -4px rgba(13, 76, 143, 0.32), 0 0 18px var(--adm-glass-glow) !important;
+}
+.admin-sidebar-nav button.active *,
+aside[class*="sidebar"] button.active * {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* 3) كروت لوحة الإدارة الزجاجية الـ 3D + حركة الـ 3D العالية + وضوح الكلام والألوان */
+.admin-card,
+.admin-panel,
+.admin-stat-card,
+.admin-section .card,
+.admin-section form {
+  background: var(--adm-glass-panel) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  color: var(--adm-glass-heading) !important;
+  border: 1.5px solid var(--adm-glass-border) !important;
+  border-top: 4px solid var(--adm-glass-accent) !important;
+  border-bottom: 8px solid var(--adm-glass-bottom) !important;
+  border-radius: 22px !important;
+  padding: 24px !important;
+  box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.72) !important;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.3s ease !important;
+}
+
+.admin-stat-card:hover,
+.admin-card:hover {
+  transform: perspective(1000px) translateY(-7px) rotateX(3deg) rotateY(-2deg) scale(1.015) !important;
+  border-color: var(--adm-glass-accent) !important;
+  box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.2), 0 0 28px var(--adm-glass-glow) !important;
+}
+
+/* 4) حل تداخل مربعات الألوان (Color Pickers) وتوضيح النصوص */
+input[type="color"] {
+  width: 44px !important;
+  height: 34px !important;
+  padding: 2px !important;
+  border-radius: 8px !important;
+  border: 2px solid #CBD5E1 !important;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.color-field,
+.color-picker-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 8px 12px !important;
+  border-radius: 12px !important;
+  background: var(--adm-glass-soft) !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
