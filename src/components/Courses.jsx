@@ -89,7 +89,7 @@ export default function Courses({ courses: propCourses, siteSettings = {}, searc
   useEffect(() => {
     if (Array.isArray(propCourses) && propCourses.length > 0) return;
     let alive = true;
-    supabase.from('courses').select('*').order('created_at', { ascending: false })
+    supabase.from('courses').select('*').eq('status', 'published').order('created_at', { ascending: false })
       .then(({ data }) => { if (alive && Array.isArray(data) && data.length > 0) setDbCourses(data); })
       .catch(() => {});
     return () => { alive = false; };
@@ -105,6 +105,8 @@ export default function Courses({ courses: propCourses, siteSettings = {}, searc
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     return list.filter((c) => {
+      const okStatus = !c.status || String(c.status).toLowerCase() === 'published';
+      if (!okStatus) return false;
       const okQ = !s || `${c.title || ''} ${c.description || ''} ${c.category || ''}`.toLowerCase().includes(s);
       const okC = cat === 'all' || c.category === cat;
       const okL = lvl === 'all' || c.level === lvl;
