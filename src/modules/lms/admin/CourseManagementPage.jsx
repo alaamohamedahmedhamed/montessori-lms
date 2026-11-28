@@ -1,3 +1,4 @@
+import CourseActionsDropdown from './CourseActionsDropdown';
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { usePlatform } from '../../../data/platformStore';
@@ -337,6 +338,7 @@ export default function CourseManagementPage() {
                         : '—'}
                     </td>
                     <td>
+<CourseActionsDropdown>
                       <div className="table-actions">
                         <button
                           type="button"
@@ -385,7 +387,8 @@ export default function CourseManagementPage() {
                           حذف
                         </button>
                       </div>
-                    </td>
+                    </CourseActionsDropdown>
+</td>
                   </tr>
                 ))}
               </tbody>
