@@ -1,3 +1,4 @@
+import { sendPlatformNotification } from '../services/notificationService';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 
@@ -132,6 +133,7 @@ export default function SupportTicketsPage({ embeddedInAdmin = false }) {
     try {
       const { data } = await supabase.from('ticket_messages').insert(msgRow).select().single();
       if (data) setMessages((prev) => [...prev, data]);
+      if (!isInternalNote) sendPlatformNotification({ event: 'ticket_reply', subject: 'رد جديد على تذكرة: ' + (selectedTicket?.subject || ''), message: msgRow.message });
       setReply('');
       setIsInternalNote(false);
     } catch {

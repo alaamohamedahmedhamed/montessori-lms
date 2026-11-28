@@ -18,6 +18,7 @@ import AdminOverviewHub from '../modules/lms/admin/AdminOverviewHub';
 import AdminSidebarNav from '../modules/lms/admin/AdminSidebarNav';
 import InstructorApplicationsPanel from '../modules/lms/admin/InstructorApplicationsPanel';
 import PayoutsAndReceiptsPanel from '../modules/lms/admin/PayoutsAndReceiptsPanel';
+import NotificationSettingsPanel from '../modules/lms/admin/NotificationSettingsPanel';
 
 const FONT_LABELS = {
   Cairo: 'Cairo',
@@ -936,6 +937,7 @@ export default function AdminPage() {
           currentUser={currentUser}
           onSave={handleSaveSettings}
         />
+<NotificationSettingsPanel />
       )}
 
       {activeTab === 'account' && (
