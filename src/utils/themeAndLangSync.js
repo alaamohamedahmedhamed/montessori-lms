@@ -2,27 +2,45 @@ export const COLOR_MODE_KEY = 'montessori_color_mode';
 export const LANG_KEY = 'montessori_lang';
 
 export const AR_TO_EN_MAP = {
+  'منصة منتسوري للتدريب التربوي': 'Montessori Educational Training Platform',
   'منصة منتسوري': 'Montessori Platform',
   'الرئيسية': 'Home',
   'الكورسات': 'Courses',
   'المسارات': 'Paths',
   'المقالات': 'Articles',
   'تسجيل الدخول': 'Sign In',
+  'إنشاء حساب': 'Create Account',
   'لوحة التحكم': 'Dashboard',
   'أحدث الكورسات التدريبية': 'Latest Training Courses',
   'برامج تدريبية عملية مصممة للمعلمات وأولياء الأمور ومديري الحضانات': 'Practical training programs designed for teachers, parents, and nursery directors',
+  'أساسيات منهج المونتيسوري': 'Montessori Method Fundamentals',
+  'دورة تأسيسية شاملة تشرح فلسفة ماريا منتسوري والمراحل الحساسة ودور المعلم كمرشد.': 'A comprehensive foundational course explaining Maria Montessori philosophy, sensitive periods, and the teacher as guide.',
+  'أنشطة الحياة العملية': 'Practical Life Activities',
+  'مجموعة متكاملة من الأنشطة المصورة لتدريب الأطفال على مهارات العناية بالذات والبيئة.': 'A complete set of illustrated activities to train children in self-care and environment care skills.',
+  'إعداد البيئة الصفية': 'Prepared Classroom Environment',
+  'دليل عملي لترتيب الأرفف واختيار الأدوات التعليمية وتقسيم أركان الحضانة.': 'A practical guide to arranging shelves, selecting educational materials, and organizing nursery corners.',
   'مبتدئ': 'Beginner',
   'متوسط': 'Intermediate',
   'متقدم': 'Advanced',
+  'دقيقة': 'min',
+  'ساعات': 'hours',
   'مجاني': 'Free',
   'ج.م': 'EGP',
   'أضف للسلة': 'Add to Cart',
   'تفاصيل الكورس': 'Course Details',
   'المسارات التعليمية المتكاملة': 'Integrated Learning Paths',
   'خطة دراسية متسلسلة تأخذك من الأساسيات حتى الاحتراف والاعتماد': 'A structured learning roadmap taking you from fundamentals to mastery and certification',
+  'المسار الأول': 'Path 1',
+  'المسار الثاني': 'Path 2',
+  '3 مراحل': '3 Stages',
+  'مسار تأهيل معلمة منتسوري المحترفة': 'Certified Montessori Teacher Path',
+  'رحلة متكاملة من فلسفة ماريا منتسوري، الحياة العملية، الحواس، الرياضيات، واللغة حتى قيادة الفصل.': 'A complete journey from Montessori philosophy, practical life, sensorial, math, and language to classroom leadership.',
+  'مسار تأسيس وإدارة الحضانات ورياض الأطفال': 'Nursery & Kindergarten Setup & Management Path',
+  'خطة عملية لتجهيز البيئة الصفية، اختيار الكوادر، الجودة التربوية، والتسويق الاحترافي للحضانة.': 'A practical plan for classroom setup, staff selection, educational quality, and professional nursery marketing.',
   'ابدأ المسار الآن': 'Start Path Now',
   'عرض خطة المسار': 'Show Path Plan',
   'إخفاء خطة المسار': 'Hide Path Plan',
+  'فتح': 'Open',
   'فريق المدربين والخبراء': 'Instructors & Experts Team',
   'تعلّم مباشرة على يد نخبة من المدربات والخبراء المعتمدين في منهج المنتسوري والطفولة المبكرة': 'Learn directly from certified Montessori and early childhood experts',
   'استكشف كورسات المدرب': 'Explore Instructor Courses',
@@ -31,66 +49,83 @@ export const AR_TO_EN_MAP = {
   'تصفح الكورسات المعتمدة': 'Browse Certified Courses',
   'تحقق من شهادة تجريبية': 'Verify Sample Certificate',
   'لماذا منصة منتسوري؟': 'Why Montessori Platform?',
+  'تطبيق عملي مصور داخل الفصول': 'Filmed Practical Classroom Demos',
+  'شهادات رقمية موثقة برقم تحقق': 'Verified Digital Certificates',
+  'إشراف مدربات منتسوري معتمدات': 'Certified Montessori Trainers Supervision',
+  'شرح تفصيلي للأدوات الحسية والعملية': 'Detailed Sensorial & Practical Life Guides',
+  'دليل تأسيس وإدارة الحضانات': 'Nursery Setup & Management Guide',
   'أحدث المقالات': 'Latest Articles',
   'مقالات تطبيقية وأدلة عملية للمعلمات وأولياء الأمور': 'Practical articles and guides for teachers and parents',
+  'سلوك الطفل': 'Child Behavior',
+  'التعلم باللعب': 'Learning Through Play',
+  'إدارة الصف': 'Classroom Management',
+  'كيف تتعامل مع نوبات غضب الطفل؟': 'How to Handle Child Tantrums?',
+  'أهمية اللعب الحر في تنمية المهارات': 'Importance of Free Play in Skill Development',
+  'دور المعلم كمرشد في المونتيسوري': 'The Teacher as a Guide in Montessori',
   'اقرأ المقال': 'Read Article',
   'عرض جميع المقالات': 'View All Articles',
   'الأسئلة الشائعة': 'Frequently Asked Questions',
   'إجابات سريعة حول الكورسات، الشهادات، وطرق الاشتراك': 'Quick answers about courses, certificates, and enrollment',
+  'هل أحصل على شهادة معتمدة بعد إنهاء الكورس؟': 'Do I receive a certified certificate after completing a course?',
+  'هل الكورسات مناسبة للمبتدئات والأمهات بدون خبرة سابقة؟': 'Are the courses suitable for beginners and mothers with no prior experience?',
+  'ما هي طرق الدفع المتاحة للاشتراك في الكورسات المدفوعة؟': 'What payment methods are available for paid courses?',
   'اشترك في النشرة التربوية الأسبوعية': 'Subscribe to the Weekly Educational Newsletter',
   'احصل على أحدث المقالات وأنشطة المونتيسوري المجانية مباشرة في بريدك.': 'Get the latest articles and free Montessori activities straight to your inbox.',
   'أدخل بريدك الإلكتروني...': 'Enter your email...',
   'اشترك الآن': 'Subscribe Now',
   'انضم كمدرب': 'Join as Instructor',
+  'تعليق': 'Comments',
+  'تقييمات': 'Reviews',
+  'بقلم:': 'By:',
 };
 
 const EN_TO_AR_MAP = Object.fromEntries(
   Object.entries(AR_TO_EN_MAP).map(([ar, en]) => [en, ar])
 );
 
-export function getInitialColorMode(siteSettings = {}) {
+let activeObserver = null;
+let isTranslating = false;
+
+export function getInitialColorMode() {
   const saved = localStorage.getItem(COLOR_MODE_KEY);
-  if (saved === 'dark' || saved === 'light') return saved;
-  if (siteSettings?.colorMode === 'dark' || siteSettings?.brand?.colorMode === 'dark') {
-    return 'dark';
-  }
-  return 'light';
+  return saved === 'dark' || saved === 'light' ? saved : 'light';
 }
 
-export function getInitialLanguage(siteSettings = {}) {
+export function getInitialLanguage() {
   const saved = localStorage.getItem(LANG_KEY);
-  if (saved === 'en' || saved === 'ar') return saved;
-  if (siteSettings?.language === 'en' || siteSettings?.brand?.language === 'en') {
-    return 'en';
-  }
-  return 'ar';
+  return saved === 'en' || saved === 'ar' ? saved : 'ar';
 }
 
 export function translateVisibleText(lang) {
-  if (typeof document === 'undefined' || !document.body) return;
-  const dict = lang === 'en' ? AR_TO_EN_MAP : EN_TO_AR_MAP;
-  const entries = Object.entries(dict).sort((a, b) => b[0].length - a[0].length);
+  if (typeof document === 'undefined' || !document.body || isTranslating) return;
+  isTranslating = true;
+  try {
+    const dict = lang === 'en' ? AR_TO_EN_MAP : EN_TO_AR_MAP;
+    const entries = Object.entries(dict).sort((a, b) => b[0].length - a[0].length);
 
-  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let node;
-  while ((node = walker.nextNode())) {
-    const parentTag = node.parentElement?.tagName;
-    if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
-    let text = node.nodeValue;
-    if (!text || !text.trim()) continue;
-    let updated = text;
-    for (const [from, to] of entries) {
-      if (updated.includes(from)) {
-        updated = updated.split(from).join(to);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const tag = node.parentElement?.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
+      const text = node.nodeValue;
+      if (!text || !text.trim()) continue;
+      let updated = text;
+      for (const [from, to] of entries) {
+        if (updated.includes(from)) {
+          updated = updated.split(from).join(to);
+        }
       }
+      if (updated !== text) node.nodeValue = updated;
     }
-    if (updated !== text) node.nodeValue = updated;
-  }
 
-  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
-    const ph = el.getAttribute('placeholder');
-    if (ph && dict[ph]) el.setAttribute('placeholder', dict[ph]);
-  });
+    document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+      const ph = el.getAttribute('placeholder');
+      if (ph && dict[ph]) el.setAttribute('placeholder', dict[ph]);
+    });
+  } finally {
+    isTranslating = false;
+  }
 }
 
 export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
@@ -99,12 +134,11 @@ export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
   const root = document.documentElement;
   const body = document.body;
   const b = siteSettings?.brand || {};
-  const preset = b.themePreset || siteSettings?.themePreset || 'dark_gold';
 
   localStorage.setItem(COLOR_MODE_KEY, safeMode);
   localStorage.setItem(LANG_KEY, safeLang);
 
-  root.dataset.themePreset = preset;
+  root.dataset.themePreset = b.themePreset || siteSettings?.themePreset || 'dark_gold';
   root.dataset.themeMode = safeMode;
   root.setAttribute('data-mode', safeMode);
   root.setAttribute('data-theme', safeMode);
@@ -140,6 +174,17 @@ export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
     root.style.setProperty('--border-subtle', '#D5DFEC');
   }
 
+  if (activeObserver) {
+    activeObserver.disconnect();
+    activeObserver = null;
+  }
+
   requestAnimationFrame(() => translateVisibleText(safeLang));
+
+  if (safeLang === 'en' && typeof MutationObserver !== 'undefined' && body) {
+    activeObserver = new MutationObserver(() => translateVisibleText('en'));
+    activeObserver.observe(body, { childList: true, subtree: true });
+  }
+
   window.dispatchEvent(new CustomEvent('montessori:lang-change', { detail: { lang: safeLang, mode: safeMode } }));
 }
