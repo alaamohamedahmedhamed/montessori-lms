@@ -3992,3 +3992,84 @@ input[type="color"] {
   border: 1px solid #CBD5E1 !important;
 }
 
+
+/* === Course Actions Glass 3D Dropdown === */
+.course-actions-dd-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 7px 14px !important;
+  border-radius: 10px !important;
+  border: 1px solid #1D4ED8 !important;
+  border-bottom: 4px solid #1E3A8A !important;
+  background: linear-gradient(135deg, #2563EB 0%, #0D4C8F 100%) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
+  font-size: 0.82rem !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.24) !important;
+}
+.course-actions-dd-menu {
+  position: absolute !important;
+  left: 0 !important;
+  top: calc(100% + 8px) !important;
+  min-width: 185px !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1.5px solid #CBD5E1 !important;
+  border-top: 3px solid #2563EB !important;
+  border-bottom: 5px solid #93C5FD !important;
+  border-radius: 14px !important;
+  padding: 6px !important;
+  box-shadow: 0 20px 40px -8px rgba(15, 23, 42, 0.24) !important;
+  z-index: 999 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+.course-actions-dd-menu > div {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  width: 100% !important;
+}
+.course-actions-dd-menu button,
+.course-actions-dd-menu a {
+  width: 100% !important;
+  justify-content: flex-start !important;
+  text-align: right !important;
+  padding: 8px 11px !important;
+  border-radius: 9px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  font-weight: 700 !important;
+  font-size: 0.84rem !important;
+  box-shadow: none !important;
+}
+.course-actions-dd-menu button:hover,
+.course-actions-dd-menu a:hover {
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  -webkit-text-fill-color: #1D4ED8 !important;
+  transform: translateX(-3px) !important;
+}
+.course-actions-dd-menu button.danger,
+.course-actions-dd-menu button[class*="danger"] {
+  color: #B91C1C !important;
+  -webkit-text-fill-color: #B91C1C !important;
+  border-top: 1px solid #E2E8F0 !important;
+  margin-top: 3px !important;
+  padding-top: 9px !important;
+}
+.course-actions-dd-menu button.danger:hover,
+.course-actions-dd-menu button[class*="danger"]:hover {
+  background: #FEF2F2 !important;
+}
+.admin-table,
+.admin-table-wrap {
+  overflow: visible !important;
+}
