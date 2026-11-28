@@ -4073,3 +4073,15 @@ input[type="color"] {
 .admin-table-wrap {
   overflow: visible !important;
 }
+
+/* === Settings Heading Spacing === */
+.admin-section form h2,
+.admin-section .card h2 {
+  margin-bottom: 22px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1.5px dashed #CBD5E1 !important;
+}
+html[data-brand-mode="logo_only"] .brand-name,
+html[data-brand-mode="logo_only"] .navbar-brand-text { display: none !important; }
+html[data-brand-mode="name_only"] .brand-logo,
+html[data-brand-mode="name_only"] .navbar-logo-img { display: none !important; }

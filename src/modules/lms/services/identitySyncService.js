@@ -33,7 +33,6 @@ export async function uploadPlatformLogo(file) {
     if (pub?.publicUrl) return { url: pub.publicUrl, storedInCloud: true };
   }
 
-  // Fallback to DataURL only if storage bucket policy rejects upload
   const dataUrl = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(String(reader.result || ''));
@@ -52,8 +51,10 @@ export function getPlatformIdentity(siteSettings = {}) {
   }
   return {
     name: saved.name || siteSettings?.brand?.name || siteSettings?.siteName || 'منصة منتسوري',
+    email: saved.email || siteSettings?.email || 'info@montessori.com',
     tagline: saved.tagline || siteSettings?.brand?.tagline || siteSettings?.tagline || 'تطوير الحضانات وتأهيل المعلمات',
     logoUrl: saved.logoUrl || siteSettings?.brand?.logoUrl || '',
+    displayMode: saved.displayMode || 'both', // 'both' | 'logo_only' | 'name_only'
   };
 }
 
@@ -61,17 +62,7 @@ export function applyPlatformIdentityToDom(identity) {
   if (typeof document === 'undefined' || !identity) return;
   const name = identity.name || 'منصة منتسوري';
   document.title = identity.tagline ? `${name} | ${identity.tagline}` : name;
-
-  // Propagate logo & brand name dynamically to navbar/login/footer elements if present
-  document.querySelectorAll('[data-platform-brand-name]').forEach((el) => {
-    el.textContent = name;
-  });
-  if (identity.logoUrl) {
-    document.querySelectorAll('[data-platform-brand-logo]').forEach((img) => {
-      if (img.tagName === 'IMG') img.setAttribute('src', identity.logoUrl);
-    });
-  }
-
+  document.documentElement.setAttribute('data-brand-mode', identity.displayMode || 'both');
   window.dispatchEvent(new CustomEvent('montessori:identity-updated', { detail: identity }));
 }
 
@@ -79,8 +70,10 @@ export async function savePlatformIdentity(nextIdentity) {
   const before = getPlatformIdentity();
   const clean = {
     name: String(nextIdentity?.name || 'منصة منتسوري').trim(),
+    email: String(nextIdentity?.email || 'info@montessori.com').trim(),
     tagline: String(nextIdentity?.tagline || '').trim(),
     logoUrl: String(nextIdentity?.logoUrl || '').trim(),
+    displayMode: ['both', 'logo_only', 'name_only'].includes(nextIdentity?.displayMode) ? nextIdentity.displayMode : 'both',
   };
   localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(clean));
   applyPlatformIdentityToDom(clean);
@@ -90,8 +83,8 @@ export async function savePlatformIdentity(nextIdentity) {
     action: 'update_platform_identity',
     resourceType: 'platform_identity',
     resourceId: 'global',
-    beforeData: { name: before.name, tagline: before.tagline, hasLogo: Boolean(before.logoUrl) },
-    afterData: { name: clean.name, tagline: clean.tagline, hasLogo: Boolean(clean.logoUrl) },
+    beforeData: { name: before.name, email: before.email, displayMode: before.displayMode },
+    afterData: { name: clean.name, email: clean.email, displayMode: clean.displayMode, hasLogo: Boolean(clean.logoUrl) },
   });
 
   return clean;

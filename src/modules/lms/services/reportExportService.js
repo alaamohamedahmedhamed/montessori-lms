@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from './identitySyncService';
 ﻿function escapeCsvCell(val) {
   const s = String(val ?? '').replace(/\r?\n/g, ' ');
   return /[",]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -29,6 +30,8 @@ export function exportToExcelCsv(filename, headers = [], rows = []) {
 }
 
 export function exportToPdfReport({ title = 'تقرير المنصة', subtitle = '', headers = [], rows = [], summaryCards = [] }) {
+  const __id = getPlatformIdentity();
+  subtitle = `${__id.name} (${__id.email}) — ${subtitle || ""}`;
   const w = window.open('', '_blank', 'width=1024,height=760');
   if (!w) {
     alert('يرجى السماح بفتح النوافذ المنبثقة (Pop-ups) لتصدير تقرير PDF.');

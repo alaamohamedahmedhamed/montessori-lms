@@ -21,6 +21,7 @@ import AdminSidebarNav from '../modules/lms/admin/AdminSidebarNav';
 import InstructorApplicationsPanel from '../modules/lms/admin/InstructorApplicationsPanel';
 import PayoutsAndReceiptsPanel from '../modules/lms/admin/PayoutsAndReceiptsPanel';
 import NotificationSettingsPanel from '../modules/lms/admin/NotificationSettingsPanel';
+import SupportInstantNotifierPanel from '../modules/lms/admin/SupportInstantNotifierPanel';
 import ActivityAuditLogPage from '../modules/lms/admin/ActivityAuditLogPage';
 
 const FONT_LABELS = {
@@ -635,7 +636,7 @@ export default function AdminPage() {
         {activeTab === 'website_builder' && <WebsiteBuilderPage />}
         {activeTab === 'course_reviews' && <CourseReviewQueuePage />}
         {activeTab === 'finance' && (<><FinanceOrdersPage /><PaymentMethodsControlPanel /><PayoutsAndReceiptsPanel /></>)}
-        {activeTab === 'support' && <SupportTicketsPage embeddedInAdmin />}
+        {activeTab === 'support' && (<><SupportTicketsPage embeddedInAdmin /><SupportInstantNotifierPanel /><NotificationSettingsPanel /></>)}
       {activeTab === 'rbac' && (<><RolesPermissionsPage /><InstructorApplicationsPanel /></>)}
                 {activeTab === 'audit_log' && <ActivityAuditLogPage onBack={() => setActiveTab('overview')} />}
 
@@ -951,7 +952,7 @@ export default function AdminPage() {
           currentUser={currentUser}
           onSave={handleSaveSettings}
         />
-<NotificationSettingsPanel />
+
 </>)}
 
       {activeTab === 'account' && (
