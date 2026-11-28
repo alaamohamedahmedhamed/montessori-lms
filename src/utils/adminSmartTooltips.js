@@ -67,7 +67,8 @@ export function initAdminSmartTooltips() {
     'opacity:0', 'transform:translateY(6px) scale(0.97)', 'direction:rtl', 'text-align:right',
     'font-family:Cairo,sans-serif', 'transition:opacity 0.16s ease, transform 0.16s ease'
   ].join(';');
-  document.body.appendChild(tip);
+  const mount = () => { if (!document.getElementById(tip.id) && document.body) document.body.appendChild(tip); };
+  if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 
   let activeTarget = null;
 
@@ -78,12 +79,13 @@ export function initAdminSmartTooltips() {
   };
 
   document.addEventListener('mouseover', (e) => {
-    const path = window.location.pathname || '';
-    if (!path.startsWith('/admin') && !path.startsWith('/instructor')) {
+    const fullPath = `${window.location.pathname || ''} ${window.location.hash || ''}`.toLowerCase();
+    if (!fullPath.includes('/admin') && !fullPath.includes('/instructor')) {
       if (activeTarget) hide();
       return;
     }
-    const target = e.target?.closest?.('button, a, label');
+    const el = e.target instanceof Element ? e.target : e.target?.parentElement;
+    const target = el?.closest?.('button, a, label');
     if (!target || target === activeTarget) return;
     const info = matchTooltip(target.textContent || '');
     if (!info) return;
