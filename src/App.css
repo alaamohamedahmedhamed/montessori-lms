@@ -3670,3 +3670,180 @@ h1, h2, h3, h4,
   border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
   padding: 0.25rem 0.8rem; font-size: 0.76rem; font-weight: 800;
 }
+
+
+/* === Montessori Final Locked 3D System === */
+:root {
+  --m-page-bg: #FAF8F1;
+  --m-panel-bg: linear-gradient(180deg, #FFFFFF 0%, #FBFDFE 100%);
+  --m-panel-border: #D5DFEC;
+  --m-panel-bottom: #C2CEDE;
+  --m-panel-shadow: 0 28px 60px -12px rgba(15, 23, 42, 0.15), 0 12px 26px -6px rgba(13, 76, 143, 0.08), inset 0 2px 0 #FFFFFF;
+  --m-card-bg: linear-gradient(180deg, #FFFFFF 0%, #F9FBFE 100%);
+  --m-card-border: #D5DFEC;
+  --m-card-bottom: #C2CEDE;
+  --m-card-shadow: 0 18px 36px -8px rgba(15, 23, 42, 0.14), inset 0 2px 0 #FFFFFF;
+  --m-heading: #020617;
+  --m-body: #1E293B;
+}
+
+html[data-mode="dark"],
+html[data-theme="dark"],
+html.theme-dark,
+body.theme-dark {
+  --m-page-bg: #131618;
+  --m-panel-bg: linear-gradient(180deg, #1E242B 0%, #171C21 100%);
+  --m-panel-border: #2E3742;
+  --m-panel-bottom: #0B0E11;
+  --m-panel-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.55), 0 12px 26px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --m-card-bg: linear-gradient(180deg, #242B33 0%, #1B2026 100%);
+  --m-card-border: #343E4A;
+  --m-card-bottom: #0D1014;
+  --m-card-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --m-heading: #FFFFFF;
+  --m-body: #CBD5E1;
+}
+
+body {
+  background: var(--m-page-bg) !important;
+  color: var(--m-heading) !important;
+}
+
+/* 1) الحاويات الـ 3D الثابتة على كل الأقسام بلا استثناء */
+section.section-panel:not(.hero-section),
+section#courses,
+section#paths,
+section#instructors,
+section#certificate,
+section#why-montessori,
+section#articles,
+section#faq,
+section#newsletter,
+.cinematic-strip-section {
+  max-width: 1240px !important;
+  margin: 0 auto 38px !important;
+  padding: 38px 28px !important;
+  background: var(--m-panel-bg) !important;
+  color: var(--m-heading) !important;
+  border: 1.5px solid var(--m-panel-border) !important;
+  border-top: 4px solid #F5A623 !important;
+  border-bottom: 9px solid var(--m-panel-bottom) !important;
+  border-radius: 26px !important;
+  box-shadow: var(--m-panel-shadow) !important;
+  overflow: hidden !important;
+}
+
+/* 2) العناوين البولد 900 والنصوص الواضحة 500 */
+section.section-panel h1,
+section.section-panel h2,
+section.section-panel h3,
+#courses h2, #courses h3,
+#articles h2, #articles h3 {
+  color: var(--m-heading) !important;
+  -webkit-text-fill-color: var(--m-heading) !important;
+  font-weight: 900 !important;
+}
+
+section.section-panel p,
+#courses p,
+#articles p {
+  color: var(--m-body) !important;
+  font-weight: 500 !important;
+}
+
+/* 3) الكروت الـ 3D مع حركة الميلان والإضاءة الذهبية */
+.course-card,
+.path-card-pro,
+.inner-card,
+.article-card,
+.faq-item,
+.newsletter-card-pro {
+  background: var(--m-card-bg) !important;
+  border: 1.5px solid var(--m-card-border) !important;
+  border-top: 4px solid #F5A623 !important;
+  border-bottom: 7px solid var(--m-card-bottom) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--m-card-shadow) !important;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease !important;
+}
+
+.course-card:hover,
+.path-card-pro:hover,
+.inner-card:hover,
+.article-card:hover {
+  transform: perspective(1000px) translateY(-8px) rotateX(3deg) rotateY(-2deg) scale(1.015) !important;
+  border-color: #F5A623 !important;
+  border-bottom-color: #0D4C8F !important;
+  box-shadow: 0 26px 52px -10px rgba(13, 76, 143, 0.25), 0 0 30px rgba(245, 166, 35, 0.4) !important;
+}
+
+/* 4) فريق المدربين والخبراء 3D Coverflow */
+.cf-card-pro {
+  background: var(--m-card-bg) !important;
+  color: var(--m-heading) !important;
+  border: 2px solid var(--m-card-border) !important;
+  border-bottom: 8px solid var(--m-card-bottom) !important;
+  box-shadow: var(--m-card-shadow) !important;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+.cf-card-pro:not(.is-active) { opacity: 0.94 !important; }
+.cf-card-pro:hover {
+  border-color: #F5A623 !important;
+  box-shadow: 0 32px 64px rgba(13, 76, 143, 0.28), 0 0 34px rgba(245, 166, 35, 0.45) !important;
+}
+
+/* 5) أنيميشن 3D وإضاءة على إطار شهادة إتمام البرنامج التدريبي */
+#certificate .cert-mockup,
+#certificate .certificate-card,
+#certificate .cert-preview-card,
+#certificate .certificate-preview,
+#certificate [class*="cert-card"] {
+  border: 2px solid #F5A623 !important;
+  border-bottom: 9px solid #D97706 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 24px 48px -10px rgba(180, 83, 9, 0.24), inset 0 0 0 6px #FEF3C7 !important;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease !important;
+  cursor: pointer;
+}
+#certificate .cert-mockup:hover,
+#certificate .certificate-card:hover,
+#certificate .cert-preview-card:hover,
+#certificate .certificate-preview:hover,
+#certificate [class*="cert-card"]:hover {
+  transform: perspective(900px) rotateY(-7deg) rotateX(6deg) translateY(-10px) scale(1.03) !important;
+  box-shadow: 0 34px 66px -10px rgba(180, 83, 9, 0.38), 0 0 40px rgba(245, 166, 35, 0.55), inset 0 0 0 6px #FEF3C7 !important;
+}
+
+/* 6) أنيميشن 3D وإضاءة على شرائح لماذا منصة منتسوري */
+.cinematic-pill {
+  background: var(--m-card-bg) !important;
+  color: var(--m-heading) !important;
+  border: 1.5px solid var(--m-card-border) !important;
+  border-bottom: 5px solid var(--m-card-bottom) !important;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.12) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
+}
+.cinematic-pill:hover {
+  transform: translateY(-6px) rotate(-1.4deg) scale(1.04) !important;
+  border-color: #F5A623 !important;
+  border-bottom-color: #0D4C8F !important;
+  box-shadow: 0 18px 32px rgba(13, 76, 143, 0.22), 0 0 24px rgba(245, 166, 35, 0.42) !important;
+}
+
+/* 7) نص أبيض واضح على كل الأزرار الزرقاء + توسيط زر عرض جميع المقالات */
+.btn-primary,
+a.btn-primary,
+.read-more,
+a.read-more,
+.section-footer-action a {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+.section-footer-action {
+  display: flex !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin-top: 24px !important;
+}
+
