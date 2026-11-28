@@ -1,392 +1,322 @@
-import { useEffect, useState } from 'react';
-import { usePlatform } from '../../../data/platformStore';
+﻿import React, { useState } from 'react';
+import { supabase } from '../../../lib/supabaseClient';
+import { logPlatformAudit } from '../services/granularAccessService';
 
-export const DEFAULT_BUILDER_SECTIONS = [
-  { id: 'hero', type: 'builtin', label: 'قسم الترحيب العلوي (Hero)', enabled: true, titleAr: '', descAr: '' },
-  { id: 'trust_stats', type: 'builtin', label: 'شريط الإحصائيات الموثّقة', enabled: true, titleAr: '', descAr: '' },
-  { id: 'categories', type: 'builtin', label: 'التصنيفات التعليمية', enabled: true, titleAr: 'التصنيفات التعليمية', descAr: 'اختر التخصص المناسب لرحلتك التعليمية.' },
-  { id: 'courses', type: 'builtin', label: 'أحدث الكورسات والفلاتر', enabled: true, titleAr: 'أحدث الكورسات', descAr: '' },
-  { id: 'learning_paths', type: 'builtin', label: 'المسارات التعليمية', enabled: true, titleAr: 'المسارات التعليمية', descAr: '' },
-  { id: 'instructors', type: 'builtin', label: 'المدربون المميزون', enabled: true, titleAr: 'المدربون المميزون', descAr: '' },
-  { id: 'why_choose_us', type: 'builtin', label: 'لماذا تختار منصتنا؟', enabled: true, titleAr: 'لماذا تختار منصتنا؟', descAr: '' },
-  { id: 'certificates', type: 'builtin', label: 'قسم الشهادات والتحقق', enabled: true, titleAr: '', descAr: '' },
-  { id: 'articles', type: 'builtin', label: 'أحدث المقالات التربوية', enabled: true, titleAr: '', descAr: '' },
-  { id: 'faq_newsletter', type: 'builtin', label: 'الأسئلة الشائعة والنشرة البريدية', enabled: true, titleAr: '', descAr: '' }
+const BUILDER_STORAGE_KEY = 'montessori_homepage_builder_v1';
+
+const DEFAULT_SECTIONS = [
+  { id: 'hero', title: 'قسم الترحيب العلوي (Hero)', visible: true, custom: false },
+  { id: 'courses', title: 'أحدث الكورسات التدريبية', visible: true, custom: false },
+  { id: 'paths', title: 'المسارات التعليمية المتكاملة', visible: true, custom: false },
+  { id: 'instructors', title: 'فريق المدربين والخبراء', visible: true, custom: false },
+  { id: 'certificate', title: 'قسم الشهادات والتحقق', visible: true, custom: false },
+  { id: 'why', title: 'لماذا منصة منتسوري؟', visible: true, custom: false },
+  { id: 'articles', title: 'أحدث المقالات التربوية', visible: true, custom: false },
+  { id: 'faq', title: 'الأسئلة الشائعة والنشرة البريدية', visible: true, custom: false },
 ];
 
+function loadSavedSections() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(BUILDER_STORAGE_KEY) || 'null');
+    if (Array.isArray(raw) && raw.length > 0) return raw;
+  } catch {}
+  return DEFAULT_SECTIONS;
+}
+
 export default function WebsiteBuilderPage() {
-  const { siteSettings, updateSiteSettings } = usePlatform();
-  const [sections, setSections] = useState([]);
-  const [dragIndex, setDragIndex] = useState(null);
-  const [editingId, setEditingId] = useState('');
-  const [showPreview, setShowPreview] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [feedback, setFeedback] = useState('');
+  const [sections, setSections] = useState(loadSavedSections);
+  const [editingId, setEditingId] = useState(null);
+  const [editingTitle, setEditingTitle] = useState('');
+  const [title, setTitle] = useState('');
+  const [desc, setDesc] = useState('');
+  const [btnText, setBtnText] = useState('اعرف المزيد');
+  const [linkPreset, setLinkPreset] = useState('/#courses');
+  const [customLink, setCustomLink] = useState('/#courses');
+  const [imageUrl, setImageUrl] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
-  const [newSection, setNewSection] = useState({
-    titleAr: '',
-    descAr: '',
-    ctaLabel: 'اعرف المزيد',
-    ctaLink: '/#courses'
-  });
 
-  useEffect(() => {
-    const saved = siteSettings?.homepageBuilder?.sections;
-    if (Array.isArray(saved) && saved.length > 0) {
-      setSections(saved);
-    } else {
-      setSections(DEFAULT_BUILDER_SECTIONS);
-    }
-  }, [siteSettings?.homepageBuilder?.sections]);
+  const toggleVisible = (idx) => {
+    setSections((prev) => prev.map((s, i) => (i === idx ? { ...s, visible: !s.visible } : s)));
+  };
 
-  function moveSection(fromIdx, toIdx) {
-    if (toIdx < 0 || toIdx >= sections.length || fromIdx === toIdx) return;
+  const move = (idx, dir) => {
+    const target = idx + dir;
+    if (target < 0 || target >= sections.length) return;
     setSections((prev) => {
       const next = [...prev];
-      const [moved] = next.splice(fromIdx, 1);
-      next.splice(toIdx, 0, moved);
+      [next[idx], next[target]] = [next[target], next[idx]];
       return next;
     });
-    setFeedback('');
-  }
+  };
 
-  function handleDragStart(idx) {
-    setDragIndex(idx);
-  }
+  const startEdit = (sec) => {
+    setEditingId(sec.id);
+    setEditingTitle(sec.title);
+  };
 
-  function handleDrop(targetIdx) {
-    if (dragIndex === null || dragIndex === targetIdx) return;
-    moveSection(dragIndex, targetIdx);
-    setDragIndex(null);
-  }
+  const saveEdit = (id) => {
+    if (!editingTitle.trim()) return;
+    setSections((prev) => prev.map((s) => (s.id === id ? { ...s, title: editingTitle.trim() } : s)));
+    setEditingId(null);
+    setEditingTitle('');
+  };
 
-  function toggleEnabled(id) {
-    setSections((prev) =>
-      prev.map((sec) => (sec.id === id ? { ...sec, enabled: !sec.enabled } : sec))
-    );
-  }
+  const removeCustom = (id) => {
+    setSections((prev) => prev.filter((s) => s.id !== id));
+    setStatusMsg('تم حذف القسم المخصص من القائمة. اضغط «نشر التعديلات على الموقع» لتأكيد الحفظ.');
+  };
 
-  function updateSectionField(id, field, value) {
-    setSections((prev) =>
-      prev.map((sec) => (sec.id === id ? { ...sec, [field]: value } : sec))
-    );
-  }
+  const handleReset = () => {
+    setSections(DEFAULT_SECTIONS);
+    setStatusMsg('تم استعادة الترتيب الافتراضي للأقسام. اضغط «نشر التعديلات على الموقع» لحفظه.');
+  };
 
-  function handleAddCustomSection(event) {
-    event.preventDefault();
-    if (!newSection.titleAr.trim()) return;
-    const customItem = {
-      id: `custom-${Date.now()}`,
-      type: 'custom',
-      label: `قسم مخصص: ${newSection.titleAr.trim()}`,
-      enabled: true,
-      titleAr: newSection.titleAr.trim(),
-      descAr: newSection.descAr.trim(),
-      ctaLabel: newSection.ctaLabel.trim(),
-      ctaLink: newSection.ctaLink.trim() || '/#courses'
-    };
-    setSections((prev) => [...prev, customItem]);
-    setNewSection({ titleAr: '', descAr: '', ctaLabel: 'اعرف المزيد', ctaLink: '/#courses' });
-    setFeedback('تمت إضافة القسم المخصص إلى المسودة. اضغط "نشر التعديلات" لحفظه على الموقع.');
-  }
-
-  function handleDeleteCustomSection(id) {
-    setSections((prev) => prev.filter((sec) => sec.id !== id));
-    if (editingId === id) setEditingId('');
-  }
-
-  function handleResetDefault() {
-    setSections(DEFAULT_BUILDER_SECTIONS);
-    setFeedback('تمت استعادة الترتيب الافتراضي في المسودة. اضغط "نشر التعديلات" لتأكيد الحفظ.');
-  }
-
-  async function handlePublish() {
-    setSaving(true);
+  const handleImagePick = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
     setErrorMsg('');
-    setFeedback('');
-    const res = await updateSiteSettings({
-      homepageBuilder: {
-        sections,
-        updatedAt: new Date().toISOString()
-      }
-    });
-    setSaving(false);
-    if (res?.ok === false) {
-      setErrorMsg(res.error || 'تعذر حفظ إعدادات منشئ الموقع.');
+    if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type)) {
+      setErrorMsg('يُسمح فقط بصور PNG / JPG / WEBP.');
+      e.target.value = '';
       return;
     }
-    setFeedback('✓ تم نشر الترتيب وتعديلات الأقسام على الصفحة الرئيسية بنجاح!');
-  }
+    if (file.size > 4 * 1024 * 1024) {
+      setErrorMsg('الحد الأقصى لحجم الصورة 4 ميجابايت.');
+      e.target.value = '';
+      return;
+    }
+    setUploading(true);
+    try {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+      const path = `sections/custom_${Date.now()}.${ext}`;
+      const { error: upErr } = await supabase.storage
+        .from('public-media')
+        .upload(path, file, { cacheControl: '3600', upsert: true, contentType: file.type });
+
+      if (!upErr) {
+        const { data: pub } = supabase.storage.from('public-media').getPublicUrl(path);
+        if (pub?.publicUrl) {
+          setImageUrl(pub.publicUrl);
+          return;
+        }
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') setImageUrl(reader.result);
+      };
+      reader.readAsDataURL(file);
+    } catch (ex) {
+      setErrorMsg(ex?.message || 'تعذر رفع الصورة.');
+    } finally {
+      setUploading(false);
+      e.target.value = '';
+    }
+  };
+
+  const handleAddCustom = (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    if (!title.trim()) {
+      setErrorMsg('يرجى كتابة عنوان القسم الجديد أولاً.');
+      return;
+    }
+    const finalLink = linkPreset === 'custom' ? (customLink.trim() || '/#courses') : linkPreset;
+    const newSec = {
+      id: `custom_${Date.now()}`,
+      title: title.trim(),
+      description: desc.trim(),
+      buttonText: btnText.trim() || 'اعرف المزيد',
+      buttonLink: finalLink,
+      imageUrl: imageUrl || '',
+      visible: true,
+      custom: true,
+    };
+    setSections((prev) => [...prev, newSec]);
+    setTitle('');
+    setDesc('');
+    setBtnText('اعرف المزيد');
+    setLinkPreset('/#courses');
+    setCustomLink('/#courses');
+    setImageUrl('');
+    setStatusMsg(`✅ تمت إضافة القسم المخصص «${newSec.title}» إلى القائمة فوراً! اضغط «نشر التعديلات على الموقع» لحفظه.`);
+  };
+
+  const handlePublish = async () => {
+    setPublishing(true);
+    setErrorMsg('');
+    setStatusMsg('');
+    try {
+      const prevSaved = loadSavedSections();
+      localStorage.setItem(BUILDER_STORAGE_KEY, JSON.stringify(sections));
+      window.dispatchEvent(new CustomEvent('montessori-settings-updated', { detail: { sections } }));
+      await logPlatformAudit({
+        section: 'website_builder',
+        action: 'publish_homepage_layout',
+        resourceType: 'homepage_sections',
+        resourceId: 'home',
+        beforeData: { count: prevSaved.length },
+        afterData: { count: sections.length, visible: sections.filter((s) => s.visible).length },
+      });
+      setStatusMsg('✅ تم نشر تعديلات الصفحة الرئيسية بنجاح وتوثيقها في سجل النشاط.');
+    } catch (err) {
+      setErrorMsg(err?.message || 'حدث خطأ أثناء نشر التعديلات.');
+    } finally {
+      setPublishing(false);
+    }
+  };
 
   return (
-    <div className="admin-section-card">
-      <div className="admin-toolbar">
+    <div style={{ display: 'grid', gap: 18 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h2 style={{ margin: '0 0 0.25rem' }}>منشئ الصفحة الرئيسية بدون كود (Website Builder)</h2>
-          <p className="admin-article-meta" style={{ margin: 0 }}>
-            اسحب الأقسام لإعادة ترتيبها أو استخدم أزرار ↑ ↓، عدّل العناوين، أضف أقساماً مخصصة، ثم عاين وانشر.
+          <h2 style={{ margin: 0, fontWeight: 900 }}>🧩 منشئ الصفحة الرئيسية بدون كود</h2>
+          <p style={{ margin: '4px 0 0', fontSize: '0.86rem', color: '#475569' }}>
+            قائمة واحدة منظمة بدون تكرار — رتب الأقسام، عدّل نصوصها، أو أضف قسماً مخصصاً بصورة ورابط في ثانية.
           </p>
         </div>
-
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="btn-secondary"
-            onClick={() => setShowPreview((p) => !p)}
-          >
-            {showPreview ? 'إغلاق المعاينة' : '👁 معاينة قبل النشر'}
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button type="button" className="table-action-btn" onClick={() => window.open('/', '_blank')}>
+            👁️ معاينة الموقع
           </button>
-          <button type="button" className="btn-secondary" onClick={handleResetDefault}>
+          <button type="button" className="table-action-btn" onClick={handleReset}>
             ↺ الترتيب الافتراضي
           </button>
-          <button type="button" className="btn-primary" disabled={saving} onClick={handlePublish}>
-            {saving ? 'جاري النشر...' : '✓ نشر التعديلات على الموقع'}
+          <button
+            type="button"
+            disabled={publishing}
+            onClick={handlePublish}
+            style={{ padding: '9px 18px', borderRadius: 10, border: 'none', background: '#0D4C8F', color: '#FFFFFF', fontWeight: 800, cursor: 'pointer' }}
+          >
+            {publishing ? 'جاري النشر...' : '✓ نشر التعديلات على الموقع'}
           </button>
         </div>
       </div>
 
-      {errorMsg && <div className="editor-error-box">{errorMsg}</div>}
-      {feedback && (
-        <div className="admin-feedback-banner">
-          <span>{feedback}</span>
-          <button type="button" className="table-action-btn" onClick={() => setFeedback('')}>
-            ✕
-          </button>
+      {statusMsg && (
+        <div style={{ padding: 12, borderRadius: 12, background: '#F0FDF4', color: '#15803D', border: '1px solid #BBF7D0', fontWeight: 800 }}>
+          {statusMsg}
+        </div>
+      )}
+      {errorMsg && (
+        <div style={{ padding: 12, borderRadius: 12, background: '#FEF2F2', color: '#B91C1C', border: '1px solid #FECACA', fontWeight: 800 }}>
+          {errorMsg}
         </div>
       )}
 
-      {showPreview && (
-        <div
-          className="editor-fieldset"
-          style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--primary-sage)' }}
-        >
-          <legend>
-            معاينة الترتيب النهائي للصفحة الرئيسية ({sections.filter((s) => s.enabled).length} قسم ظاهر)
-          </legend>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-            {sections
-              .filter((s) => s.enabled)
-              .map((sec, idx) => (
-                <div
-                  key={`preview-${sec.id}`}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    borderRadius: '10px',
-                    backgroundColor: sec.type === 'custom' ? 'var(--primary-sage-light)' : 'var(--bg-soft)',
-                    border: '1px solid var(--border-subtle)',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '0.75rem'
-                  }}
-                >
-                  <div>
-                    <strong>
-                      {idx + 1}. {sec.titleAr || sec.label}
-                    </strong>
-                    {sec.descAr && (
-                      <div className="admin-article-meta" style={{ marginTop: '0.15rem' }}>
-                        {sec.descAr}
-                      </div>
-                    )}
-                  </div>
-                  <span className="mini-badge badge-ok">
-                    {sec.type === 'custom' ? 'قسم مخصص' : 'قسم أساسي'}
-                  </span>
+      {/* قائمة الأقسام الواحدة الموحدة (بدون أي تكرار) */}
+      <div style={{ display: 'grid', gap: 10 }}>
+        {sections.map((sec, idx) => (
+          <div
+            key={sec.id}
+            style={{
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: 10,
+              padding: '12px 16px',
+              borderRadius: 14,
+              background: sec.custom ? '#FFFDF7' : '#FFFFFF',
+              border: '1.5px solid #E2E8F0',
+              borderRight: sec.custom ? '5px solid #F5A623' : '1.5px solid #E2E8F0',
+              color: '#0F172A',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <input type="checkbox" checked={sec.visible !== false} onChange={() => toggleVisible(idx)} />
+              {editingId === sec.id ? (
+                <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                  <input value={editingTitle} onChange={(e) => setEditingTitle(e.target.value)} style={{ padding: '5px 10px', borderRadius: 8, border: '1px solid #93C5FD' }} />
+                  <button type="button" className="table-action-btn" onClick={() => saveEdit(sec.id)}>حفظ</button>
+                  <button type="button" className="table-action-btn" onClick={() => setEditingId(null)}>إلغاء</button>
                 </div>
-              ))}
-          </div>
-        </div>
-      )}
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginBottom: '1.5rem' }}>
-        {sections.map((sec, idx) => {
-          const isEditing = editingId === sec.id;
-          return (
-            <div
-              key={sec.id}
-              draggable
-              onDragStart={() => handleDragStart(idx)}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={() => handleDrop(idx)}
-              className="admin-stat-card"
-              style={{
-                opacity: sec.enabled ? 1 : 0.6,
-                borderColor: dragIndex === idx ? 'var(--primary-sage)' : undefined,
-                cursor: 'grab'
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '0.75rem',
-                  flexWrap: 'wrap'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                  <span style={{ fontWeight: 800, color: 'var(--text-muted)' }}>☰ {idx + 1}</span>
-                  <label className="checkbox-row" style={{ margin: 0 }}>
-                    <input
-                      type="checkbox"
-                      checked={sec.enabled}
-                      onChange={() => toggleEnabled(sec.id)}
-                    />
-                    <strong>{sec.titleAr || sec.label}</strong>
-                  </label>
-                  <span className={`mini-badge ${sec.enabled ? 'badge-ok' : 'badge-muted'}`}>
-                    {sec.enabled ? 'ظاهر' : 'مخفي'}
-                  </span>
-                </div>
-
-                <div className="table-actions">
-                  <button
-                    type="button"
-                    className="table-action-btn"
-                    disabled={idx === 0}
-                    onClick={() => moveSection(idx, idx - 1)}
-                    title="تحريك لأعلى"
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    className="table-action-btn"
-                    disabled={idx === sections.length - 1}
-                    onClick={() => moveSection(idx, idx + 1)}
-                    title="تحريك لأسفل"
-                  >
-                    ↓
-                  </button>
-                  <button
-                    type="button"
-                    className="table-action-btn"
-                    onClick={() => setEditingId(isEditing ? '' : sec.id)}
-                  >
-                    {isEditing ? 'إغلاق التعديل' : '✎ تعديل النص'}
-                  </button>
-                  {sec.type === 'custom' && (
-                    <button
-                      type="button"
-                      className="table-action-btn danger"
-                      onClick={() => handleDeleteCustomSection(sec.id)}
-                    >
-                      حذف
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {isEditing && (
-                <div
-                  className="editor-grid-2"
-                  style={{
-                    marginTop: '0.9rem',
-                    paddingTop: '0.9rem',
-                    borderTop: '1px solid var(--border-subtle)'
-                  }}
-                >
-                  <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label>عنوان القسم</label>
-                    <input
-                      type="text"
-                      className="search-input"
-                      placeholder={sec.label}
-                      value={sec.titleAr || ''}
-                      onChange={(e) => updateSectionField(sec.id, 'titleAr', e.target.value)}
-                    />
-                  </div>
-                  <div className="form-group" style={{ marginBottom: 0 }}>
-                    <label>وصف مختصر للقسم (اختياري)</label>
-                    <input
-                      type="text"
-                      className="search-input"
-                      placeholder="وصف يظهر أسفل عنوان القسم..."
-                      value={sec.descAr || ''}
-                      onChange={(e) => updateSectionField(sec.id, 'descAr', e.target.value)}
-                    />
-                  </div>
-                  {sec.type === 'custom' && (
-                    <>
-                      <div className="form-group" style={{ marginBottom: 0 }}>
-                        <label>نص الزر (CTA)</label>
-                        <input
-                          type="text"
-                          className="search-input"
-                          value={sec.ctaLabel || ''}
-                          onChange={(e) => updateSectionField(sec.id, 'ctaLabel', e.target.value)}
-                        />
-                      </div>
-                      <div className="form-group" style={{ marginBottom: 0 }}>
-                        <label>رابط الزر</label>
-                        <input
-                          type="text"
-                          dir="ltr"
-                          className="search-input"
-                          value={sec.ctaLink || ''}
-                          onChange={(e) => updateSectionField(sec.id, 'ctaLink', e.target.value)}
-                        />
-                      </div>
-                    </>
-                  )}
-                </div>
+              ) : (
+                <strong>{idx + 1}. {sec.title}</strong>
+              )}
+              {sec.custom && (
+                <span style={{ padding: '2px 10px', borderRadius: 999, background: '#FEF3C7', color: '#92400E', fontSize: '0.74rem', fontWeight: 800 }}>
+                  قسم مخصص
+                </span>
+              )}
+              <span style={{ padding: '2px 10px', borderRadius: 999, background: sec.visible !== false ? '#DCFCE7' : '#F1F5F9', color: sec.visible !== false ? '#166534' : '#64748B', fontSize: '0.75rem', fontWeight: 800 }}>
+                {sec.visible !== false ? 'ظاهر' : 'مخفي'}
+              </span>
+              {sec.imageUrl && (
+                <img src={sec.imageUrl} alt={sec.title} style={{ width: 42, height: 28, objectFit: 'cover', borderRadius: 6, border: '1px solid #CBD5E1' }} />
               )}
             </div>
-          );
-        })}
-      </div>
 
-      <fieldset className="editor-fieldset">
-        <legend>+ إضافة قسم مخصص جديد للصفحة الرئيسية</legend>
-        <form onSubmit={handleAddCustomSection}>
-          <div className="editor-grid-2">
-            <div className="form-group">
-              <label>عنوان القسم الجديد</label>
-              <input
-                type="text"
-                className="search-input"
-                placeholder="مثال: برنامج تدريب الحضانات المعتمد"
-                value={newSection.titleAr}
-                onChange={(e) => setNewSection((p) => ({ ...p, titleAr: e.target.value }))}
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label>الوصف</label>
-              <input
-                type="text"
-                className="search-input"
-                placeholder="نبذة مختصرة عن القسم..."
-                value={newSection.descAr}
-                onChange={(e) => setNewSection((p) => ({ ...p, descAr: e.target.value }))}
-              />
-            </div>
-            <div className="form-group">
-              <label>نص الزر</label>
-              <input
-                type="text"
-                className="search-input"
-                value={newSection.ctaLabel}
-                onChange={(e) => setNewSection((p) => ({ ...p, ctaLabel: e.target.value }))}
-              />
-            </div>
-            <div className="form-group">
-              <label>رابط الزر</label>
-              <input
-                type="text"
-                dir="ltr"
-                className="search-input"
-                value={newSection.ctaLink}
-                onChange={(e) => setNewSection((p) => ({ ...p, ctaLink: e.target.value }))}
-              />
+            <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+              <button type="button" className="table-action-btn" disabled={idx === 0} onClick={() => move(idx, -1)}>↑</button>
+              <button type="button" className="table-action-btn" disabled={idx === sections.length - 1} onClick={() => move(idx, 1)}>↓</button>
+              <button type="button" className="table-action-btn" onClick={() => startEdit(sec)}>✏️ تعديل النص</button>
+              {sec.custom && (
+                <button type="button" className="table-action-btn" style={{ color: '#B91C1C', borderColor: '#FECACA' }} onClick={() => removeCustom(sec.id)}>
+                  🗑️ حذف
+                </button>
+              )}
             </div>
           </div>
-          <button type="submit" className="btn-secondary">
-            + إضافة القسم إلى المسودة
+        ))}
+      </div>
+
+      {/* نموذج إضافة قسم مخصص جديد بصورة من الجهاز + وجهة زر واضحة */}
+      <form onSubmit={handleAddCustom} style={{ padding: 20, borderRadius: 18, background: '#FFFBF0', border: '1.5px solid #FDE68A', borderTop: '4px solid #F5A623', color: '#0F172A', display: 'grid', gap: 14 }}>
+        <h3 style={{ margin: 0, fontWeight: 900, color: '#92400E' }}>➕ إضافة قسم مخصص جديد للصفحة الرئيسية</h3>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+          <div>
+            <label style={{ display: 'block', fontWeight: 800, marginBottom: 5 }}>عنوان القسم الجديد *</label>
+            <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="مثال: برنامج تدريب الحضانات المعتمد" style={{ width: '100%', padding: '9px 12px', borderRadius: 10, border: '1.5px solid #CBD5E1' }} />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontWeight: 800, marginBottom: 5 }}>وصف مختصر للقسم</label>
+            <input value={desc} onChange={(e) => setDesc(e.target.value)} placeholder="نبذة مختصرة تظهر للزائر تحت العنوان..." style={{ width: '100%', padding: '9px 12px', borderRadius: 10, border: '1.5px solid #CBD5E1' }} />
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', padding: 12, borderRadius: 12, background: '#FFFFFF', border: '1.5px dashed #93C5FD' }}>
+          <label style={{ padding: '7px 14px', borderRadius: 10, background: '#EFF6FF', color: '#1D4ED8', border: '1.5px solid #93C5FD', fontWeight: 800, fontSize: '0.84rem', cursor: uploading ? 'wait' : 'pointer' }}>
+            {uploading ? '⏳ جاري رفع الصورة...' : '📤 رفع صورة للقسم من الجهاز (اختياري)'}
+            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" disabled={uploading} onChange={handleImagePick} style={{ display: 'none' }} />
+          </label>
+          {imageUrl && (
+            <>
+              <img src={imageUrl} alt="معاينة" style={{ width: 64, height: 44, objectFit: 'cover', borderRadius: 8, border: '1.5px solid #CBD5E1' }} />
+              <button type="button" className="table-action-btn" onClick={() => setImageUrl('')}>إزالة الصورة</button>
+            </>
+          )}
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+          <div>
+            <label style={{ display: 'block', fontWeight: 800, marginBottom: 5 }}>نص الزر داخل القسم</label>
+            <input value={btnText} onChange={(e) => setBtnText(e.target.value)} style={{ width: '100%', padding: '9px 12px', borderRadius: 10, border: '1.5px solid #CBD5E1' }} />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontWeight: 800, marginBottom: 5 }}>وجهة / رابط الزر (أين يذهب الزائر عند الضغط؟)</label>
+            <select value={linkPreset} onChange={(e) => setLinkPreset(e.target.value)} style={{ width: '100%', padding: '9px 12px', borderRadius: 10, border: '1.5px solid #CBD5E1', fontFamily: 'inherit', fontWeight: 700 }}>
+              <option value="/#courses">📘 قسم الكورسات (/#courses)</option>
+              <option value="/#paths">🗺️ المسارات التعليمية (/#paths)</option>
+              <option value="/articles">📰 صفحة المقالات (/articles)</option>
+              <option value="https://wa.me/201027327095">💬 تواصل واتساب مباشر</option>
+              <option value="custom">🔗 رابط خارجي مخصص...</option>
+            </select>
+            {linkPreset === 'custom' && (
+              <input value={customLink} onChange={(e) => setCustomLink(e.target.value)} dir="ltr" placeholder="https://..." style={{ width: '100%', marginTop: 6, padding: '9px 12px', borderRadius: 10, border: '1.5px solid #CBD5E1' }} />
+            )}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+          <button type="submit" disabled={uploading} style={{ padding: '10px 22px', borderRadius: 10, border: 'none', background: '#0D4C8F', color: '#FFFFFF', fontWeight: 800, cursor: 'pointer' }}>
+            ➕ إضافة القسم للقائمة الآن
           </button>
-        </form>
-      </fieldset>
+        </div>
+      </form>
     </div>
   );
 }
