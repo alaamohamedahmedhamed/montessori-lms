@@ -4,7 +4,7 @@ import { supabase } from '../../../lib/supabaseClient';
 export default function InstructorDashboardPage() {
   const [lang, setLang] = useState(() => localStorage.getItem('montessori_lang') || 'ar');
   const isEn = lang === 'en';
-  const [tab, setTab] = useState('overview');
+  const [tab, setTab] = useState(() => (new URLSearchParams(window.location.search).get('apply') === '1' ? 'apply' : 'overview'));
   const [user, setUser] = useState(null);
   const [courses, setCourses] = useState([]);
   const [enrollments, setEnrollments] = useState([]);

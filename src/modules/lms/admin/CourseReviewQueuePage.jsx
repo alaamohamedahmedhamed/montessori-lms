@@ -1,243 +1,146 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { isSupabaseConfigured, supabase } from '../../../lib/supabaseClient';
-import {
-  COURSE_STATUS_META,
-  fetchCourseReviewHistory,
-  transitionCourseStatus
-} from '../services/courseReviewService';
+import React, { useEffect, useState } from 'react';
+import { supabase } from '../../../lib/supabaseClient';
+
+const STATUS_META = {
+  draft: { ar: 'مسودة', bg: '#F1F5F9', color: '#475569' },
+  pending_review: { ar: 'بانتظار المراجعة', bg: '#FEF3C7', color: '#92400E' },
+  needs_changes: { ar: 'يحتاج تعديلات', bg: '#FFEDD5', color: '#9A3412' },
+  approved: { ar: 'معتمد (غير منشور)', bg: '#E0F2FE', color: '#0369A1' },
+  published: { ar: 'منشور للطلاب', bg: '#ECFDF5', color: '#065F46' },
+  rejected: { ar: 'مرفوض', bg: '#FEF2F2', color: '#B91C1C' },
+  suspended: { ar: 'موقوف مؤقتاً', bg: '#F3F4F6', color: '#374151' },
+};
 
 export default function CourseReviewQueuePage() {
   const [courses, setCourses] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [selectedCourse, setSelectedCourse] = useState(null);
-  const [history, setHistory] = useState([]);
-  const [notes, setNotes] = useState('');
-  const [finalPrice, setFinalPrice] = useState('');
-  const [feedback, setFeedback] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  async function loadCourses() {
-    if (!isSupabaseConfigured || !supabase) {
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    const { data, error } = await supabase
-      .from('courses')
-      .select('*')
-      .order('updated_at', { ascending: false });
-    if (!error && Array.isArray(data)) {
-      setCourses(data);
-    }
-    setLoading(false);
-  }
+  const [filter, setFilter] = useState('all');
+  const [notesById, setNotesById] = useState({});
+  const [msg, setMsg] = useState('');
 
   useEffect(() => {
-    loadCourses();
+    let active = true;
+    async function load() {
+      const { data } = await supabase.from('courses').select('*').order('created_at', { ascending: false });
+      if (active && Array.isArray(data)) setCourses(data);
+    }
+    load();
+    return () => { active = false; };
   }, []);
 
-  async function handleSelectCourse(course) {
-    setSelectedCourse(course);
-    setNotes(course.review_notes || '');
-    setFinalPrice(course.price ?? course.proposed_price ?? 0);
-    setFeedback('');
-    setErrorMsg('');
-    const h = await fetchCourseReviewHistory(course.id);
-    setHistory(h);
-  }
-
-  async function handleDecision(nextStatus) {
-    if (!selectedCourse || busy) return;
-    if ((nextStatus === 'needs_changes' || nextStatus === 'rejected') && !notes.trim()) {
-      setErrorMsg('يرجى كتابة ملاحظات واضحة للمدرب عند طلب تعديلات أو الرفض.');
-      return;
+  const updateStatus = async (course, nextStatus) => {
+    const note = (notesById[course.id] || '').trim();
+    setCourses((prev) =>
+      prev.map((c) => (c.id === course.id ? { ...c, status: nextStatus, review_notes: note || c.review_notes } : c))
+    );
+    try {
+      await supabase
+        .from('courses')
+        .update({ status: nextStatus, review_notes: note || course.review_notes || null })
+        .eq('id', course.id);
+      await supabase.from('audit_logs').insert({
+        action: 'course_review_decision',
+        resource: `course:${course.id}`,
+        previous_value: course.status || 'draft',
+        new_value: JSON.stringify({ status: nextStatus, note }),
+      });
+    } catch {
+      // keep optimistic update
     }
-    setBusy(true);
-    setErrorMsg('');
-    setFeedback('');
-    const res = await transitionCourseStatus({
-      courseId: selectedCourse.id,
-      nextStatus,
-      notes: notes.trim(),
-      finalPrice
-    });
-    setBusy(false);
+    const label = STATUS_META[nextStatus]?.ar || nextStatus;
+    setMsg(`✓ تم تحديث حالة كورس «${course.title}» إلى: ${label}`);
+  };
 
-    if (!res.ok) {
-      setErrorMsg(res.error);
-      return;
-    }
-    const label = COURSE_STATUS_META[nextStatus]?.labelAr || nextStatus;
-    setFeedback(`تم تحديث حالة الكورس إلى "${label}" وتسجيل القرار في السجل.`);
-    await loadCourses();
-    const updatedHistory = await fetchCourseReviewHistory(selectedCourse.id);
-    setHistory(updatedHistory);
-    setSelectedCourse((prev) => (prev ? { ...prev, status: nextStatus, price: Number(finalPrice) || prev.price } : null));
-  }
-
-  const filtered = useMemo(() => {
-    if (statusFilter === 'all') return courses;
-    return courses.filter((c) => c.status === statusFilter);
-  }, [courses, statusFilter]);
+  const visible = courses.filter((c) => {
+    const st = c.status || 'published';
+    if (filter === 'all') return true;
+    return st === filter;
+  });
 
   return (
-    <div className="admin-section-card">
-      <div className="admin-toolbar">
-        <div>
-          <h2 style={{ margin: '0 0 0.25rem' }}>طابور مراجعة واعتماد الكورسات</h2>
-          <p className="admin-article-meta" style={{ margin: 0 }}>
-            راجع كورسات المدربين، حدد السعر النهائي، ووافق أو اطلب تعديلات مع حفظ السجل الكامل.
-          </p>
-        </div>
-
-        <select
-          className="search-input"
-          style={{ maxWidth: '240px', fontWeight: 700 }}
-          value={statusFilter}
-          onChange={(e) => setStatusFilter(e.target.value)}
-        >
-          <option value="all">كل الحالات ({courses.length})</option>
-          {Object.entries(COURSE_STATUS_META).map(([key, meta]) => (
-            <option key={key} value={key}>
-              {meta.labelAr}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      {errorMsg && <div className="editor-error-box">{errorMsg}</div>}
-      {feedback && (
-        <div className="admin-feedback-banner">
-          <span>{feedback}</span>
-          <button type="button" className="table-action-btn" onClick={() => setFeedback('')}>
-            ✕
-          </button>
+    <div style={{ display: 'grid', gap: '16px' }}>
+      {msg && (
+        <div style={{ background: '#ECFDF5', border: '1px solid #A7F3D0', color: '#065F46', padding: '10px 14px', borderRadius: '12px', fontWeight: 800 }}>
+          {msg}
         </div>
       )}
 
-      {loading ? (
-        <div className="empty-state">جاري تحميل الكورسات...</div>
-      ) : filtered.length === 0 ? (
-        <div className="empty-state">لا توجد كورسات في هذه الحالة حالياً.</div>
-      ) : (
-        <div className="admin-table-wrapper" style={{ marginBottom: '1.5rem' }}>
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>الكورس</th>
-                <th>الحالة</th>
-                <th>السعر المقترح / النهائي</th>
-                <th>الإجراء</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filtered.map((course) => {
-                const meta = COURSE_STATUS_META[course.status] || {
-                  labelAr: course.status,
-                  badgeClass: 'badge-muted'
-                };
-                return (
-                  <tr key={course.id}>
-                    <td>
-                      <strong>{course.title}</strong>
-                      <div className="admin-article-meta">{course.instructor_name || 'المنصة'}</div>
-                    </td>
-                    <td>
-                      <span className={`mini-badge ${meta.badgeClass}`}>{meta.labelAr}</span>
-                    </td>
-                    <td>
-                      {Number(course.price) > 0 ? `${course.price} ج.م` : 'مجاني'}
-                    </td>
-                    <td>
-                      <div className="table-actions">
-                        <button
-                          type="button"
-                          className="table-action-btn"
-                          onClick={() => handleSelectCourse(course)}
-                        >
-                          مراجعة واتخاذ قرار
-                        </button>
-                        <Link to={`/courses/${course.slug || course.id}`} className="table-action-btn">
-                          معاينة
-                        </Link>
+      <div className="admin-white-panel">
+        <div className="admin-white-head">
+          <h3>✅ طابور مراجعة واعتماد الكورسات (7 حالات)</h3>
+          <select
+            value={filter}
+            onChange={(e) => setFilter(e.target.value)}
+            style={{ padding: '7px 12px', borderRadius: '10px', border: '1px solid #CBD5E1', fontWeight: 700 }}
+          >
+            <option value="all">كل الحالات ({courses.length})</option>
+            {Object.entries(STATUS_META).map(([k, v]) => (
+              <option key={k} value={k}>{v.ar}</option>
+            ))}
+          </select>
+        </div>
+
+        {visible.length === 0 ? (
+          <p style={{ color: '#64748B' }}>لا توجد كورسات في هذا التصنيف حالياً.</p>
+        ) : (
+          <div style={{ display: 'grid', gap: '12px' }}>
+            {visible.map((c) => {
+              const st = c.status || 'published';
+              const meta = STATUS_META[st] || STATUS_META.draft;
+              return (
+                <div
+                  key={c.id}
+                  style={{
+                    border: '1.5px solid #E2E8F0',
+                    borderRadius: '14px',
+                    padding: '16px',
+                    background: '#F8FAFC',
+                    display: 'grid',
+                    gap: '10px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                    <div>
+                      <strong style={{ fontSize: '1.02rem', color: '#0F172A' }}>{c.title}</strong>
+                      <div style={{ fontSize: '0.8rem', color: '#64748B' }}>
+                        {Number(c.price || 0) === 0 ? 'مجاني' : `${c.price} ج.م`} • {c.instructor_name || 'منصة منتسوري'}
                       </div>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+                    </div>
+                    <span style={{ padding: '4px 12px', borderRadius: '999px', background: meta.bg, color: meta.color, fontWeight: 800, fontSize: '0.78rem' }}>
+                      {meta.ar}
+                    </span>
+                  </div>
 
-      {selectedCourse && (
-        <div className="editor-fieldset">
-          <legend>قرار المراجعة: {selectedCourse.title}</legend>
-          <div className="editor-grid-2">
-            <div className="form-group">
-              <label>السعر النهائي المعتمد (ج.م — 0 يعني مجاني)</label>
-              <input
-                type="number"
-                min="0"
-                step="1"
-                className="search-input"
-                value={finalPrice}
-                onChange={(e) => setFinalPrice(e.target.value)}
-              />
-            </div>
-            <div className="form-group">
-              <label>ملاحظات الإدارة للمدرب</label>
-              <input
-                type="text"
-                className="search-input"
-                placeholder="اكتب سبب الطلب أو ملاحظات التعديل..."
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
-            </div>
-          </div>
+                  <input
+                    type="text"
+                    value={notesById[c.id] ?? (c.review_notes || '')}
+                    onChange={(e) => setNotesById((prev) => ({ ...prev, [c.id]: e.target.value }))}
+                    placeholder="ملاحظات المراجعة للمدرب (تظهر له عند طلب تعديلات)..."
+                    style={{ padding: '8px 12px', borderRadius: '10px', border: '1px solid #CBD5E1', background: '#FFFFFF' }}
+                  />
 
-          <div className="table-actions" style={{ marginTop: '0.75rem' }}>
-            <button type="button" className="btn-primary" disabled={busy} onClick={() => handleDecision('published')}>
-              ✓ موافقة ونشر فوراً
-            </button>
-            <button type="button" className="btn-secondary" disabled={busy} onClick={() => handleDecision('approved')}>
-              موافقة (جاهز للنشر)
-            </button>
-            <button type="button" className="btn-secondary" disabled={busy} onClick={() => handleDecision('needs_changes')}>
-              طلب تعديلات
-            </button>
-            <button type="button" className="table-action-btn danger" disabled={busy} onClick={() => handleDecision('rejected')}>
-              رفض الكورس
-            </button>
-            <button type="button" className="table-action-btn danger" disabled={busy} onClick={() => handleDecision('suspended')}>
-              إيقاف مؤقت
-            </button>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    <button type="button" onClick={() => updateStatus(c, 'published')} style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', background: '#059669', color: '#fff', fontWeight: 800, cursor: 'pointer', fontSize: '0.8rem' }}>
+                      اعتماد ونشر ✓
+                    </button>
+                    <button type="button" onClick={() => updateStatus(c, 'approved')} style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', background: '#0D4C8F', color: '#fff', fontWeight: 800, cursor: 'pointer', fontSize: '0.8rem' }}>
+                      اعتماد فقط
+                    </button>
+                    <button type="button" onClick={() => updateStatus(c, 'needs_changes')} style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', background: '#F59E0B', color: '#111827', fontWeight: 800, cursor: 'pointer', fontSize: '0.8rem' }}>
+                      طلب تعديلات
+                    </button>
+                    <button type="button" onClick={() => updateStatus(c, 'suspended')} style={{ padding: '7px 14px', borderRadius: '8px', border: '1px solid #CBD5E1', background: '#FFFFFF', color: '#374151', fontWeight: 800, cursor: 'pointer', fontSize: '0.8rem' }}>
+                      إيقاف مؤقت
+                    </button>
+                    <button type="button" onClick={() => updateStatus(c, 'rejected')} style={{ padding: '7px 14px', borderRadius: '8px', border: 'none', background: '#DC2626', color: '#fff', fontWeight: 800, cursor: 'pointer', fontSize: '0.8rem' }}>
+                      رفض
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-
-          <div style={{ marginTop: '1.25rem' }}>
-            <strong style={{ display: 'block', marginBottom: '0.5rem' }}>
-              سجل قرارات المراجعة ({history.length})
-            </strong>
-            {history.length === 0 ? (
-              <p className="admin-article-meta">لا توجد قرارات مسجلة لهذا الكورس بعد.</p>
-            ) : (
-              <ul style={{ margin: 0, paddingInlineStart: '1.25rem', fontSize: '0.88rem' }}>
-                {history.map((item) => (
-                  <li key={item.id} style={{ marginBottom: '0.35rem' }}>
-                    <strong>{item.actor_name}</strong>: {item.from_status || '—'} ←{' '}
-                    <strong>{COURSE_STATUS_META[item.to_status]?.labelAr || item.to_status}</strong>
-                    {item.notes ? ` — "${item.notes}"` : ''}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
