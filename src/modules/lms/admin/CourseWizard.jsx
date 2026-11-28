@@ -1,3 +1,4 @@
+import CourseCoverUploader from './CourseCoverUploader';
 import { useState } from 'react';
 import {
   COURSE_LEVEL_LABELS,
@@ -350,6 +351,7 @@ export default function CourseWizard({
                 value={form.cover_image}
                 onChange={(e) => setForm((p) => ({ ...p, cover_image: e.target.value }))}
               />
+                <CourseCoverUploader currentUrl={form.cover_image} onUploaded={(url) => ((e) => setForm((p) => ({ ...p, cover_image: e.target.value })))({ target: { value: url } })} />
             </div>
             <div className="form-group">
               <label>رابط الفيديو التعريفي</label>
