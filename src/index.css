@@ -1346,3 +1346,29 @@ html[data-mode="dark"] section#articles.section-panel {
   box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.55), 0 12px 26px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
 }
 
+
+
+/* === High-Specificity White Titles & White Button Text === */
+body.theme-dark #courses .course-card h3,
+body.theme-dark #courses .course-card .course-title,
+body.theme-dark #articles .article-card h3,
+body.theme-dark section.section-panel h2,
+body.theme-dark section.section-panel h3 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 900 !important;
+}
+
+#courses .course-card a.btn-primary,
+#courses .course-card-foot a.btn-primary,
+#articles .article-card a.read-more,
+#articles .section-footer-action a,
+a.btn-primary,
+.btn-primary,
+a.read-more,
+.read-more {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+

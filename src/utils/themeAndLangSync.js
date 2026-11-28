@@ -204,34 +204,31 @@ export function applyThemeAndLangToDom(mode, lang, siteSettings = {}) {
 
 export function initAutoThemeAndLangWatcher() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  const runIfEn = () => {
+  const syncNow = () => {
     const curLang = document.documentElement.lang === 'en' ? 'en' : 'ar';
-    if (curLang === 'en') {
-      translateVisibleText('en');
-    }
+    translateVisibleText(curLang);
   };
 
-  // Watch <html lang="..."> changes from any button/component
   const htmlObserver = new MutationObserver(() => {
-    const curLang = document.documentElement.lang === 'en' ? 'en' : 'ar';
-    if (curLang === 'en') {
-      translateVisibleText('en');
-      setTimeout(() => translateVisibleText('en'), 250);
-      setTimeout(() => translateVisibleText('en'), 800);
-    }
+    syncNow();
+    setTimeout(syncNow, 250);
+    setTimeout(syncNow, 800);
   });
   htmlObserver.observe(document.documentElement, {
     attributes: true,
     attributeFilter: ['lang', 'dir'],
   });
 
-  // Watch body for async Supabase cards when in EN
-  const bodyObserver = new MutationObserver(runIfEn);
+  const bodyObserver = new MutationObserver(() => {
+    if (document.documentElement.lang === 'en') {
+      translateVisibleText('en');
+    }
+  });
   if (document.body) {
     bodyObserver.observe(document.body, { childList: true, subtree: true });
   }
 
-  window.addEventListener('montessori:lang-change', runIfEn);
-  setTimeout(runIfEn, 150);
-  setTimeout(runIfEn, 700);
+  window.addEventListener('montessori:lang-change', syncNow);
+  setTimeout(syncNow, 150);
+  setTimeout(syncNow, 700);
 }
