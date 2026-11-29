@@ -10,7 +10,19 @@ const RANGE_LABELS = [
   { id: '12m', ar: 'آخر 12 شهر', en: 'Last 12 Months', mult: 1 },
 ];
 
-export default function AdminOverviewHub({ onSelectTab, isEn = false }) {
+export default function AdminOverviewHub({ onSelectTab, isEn: isEnProp }) {
+  const [docLang, setDocLang] = useState(() => (typeof document !== 'undefined' && document.documentElement.lang === 'en'));
+  useEffect(() => {
+    const sync = () => setDocLang(typeof document !== 'undefined' && document.documentElement.lang === 'en');
+    window.addEventListener('montessori-settings-updated', sync);
+    const obs = typeof MutationObserver !== 'undefined' ? new MutationObserver(sync) : null;
+    if (obs && typeof document !== 'undefined') obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return () => {
+      window.removeEventListener('montessori-settings-updated', sync);
+      if (obs) obs.disconnect();
+    };
+  }, []);
+  const isEn = Boolean(isEnProp || docLang);
   const [range, setRange] = useState('30d');
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({

@@ -276,10 +276,21 @@ export default function AdminPage() {
   } = usePlatform();
 
   const [activeTab, setActiveTab] = useState('overview');
+  const [isEn, setIsEn] = useState(() => (typeof document !== 'undefined' && document.documentElement.lang === 'en'));
+  useEffect(() => {
+    const syncLang = () => setIsEn(typeof document !== 'undefined' && document.documentElement.lang === 'en');
+    window.addEventListener('montessori-settings-updated', syncLang);
+    const obs = typeof MutationObserver !== 'undefined' ? new MutationObserver(syncLang) : null;
+    if (obs && typeof document !== 'undefined') obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return () => {
+      window.removeEventListener('montessori-settings-updated', syncLang);
+      if (obs) obs.disconnect();
+    };
+  }, []);
   useEffect(() => {
     const name = getPlatformIdentity(siteSettings).name;
-    if (typeof document !== 'undefined') document.title = `لوحة الإدارة | ${name}`;
-  }, [siteSettings]);
+    if (typeof document !== 'undefined') document.title = (isEn ? 'Admin Dashboard | ' : 'لوحة الإدارة | ') + name;
+  }, [siteSettings, isEn]);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [commentFilter, setCommentFilter] = useState('all');
@@ -512,7 +523,7 @@ export default function AdminPage() {
       <div className="admin-header-bar">
         <div>
           <span className="category-badge">لوحة الإدارة</span>
-          <h1 className="article-read-title">إدارة {getPlatformIdentity(siteSettings).name}</h1>
+          <h1 className="article-read-title">{(isEn ? "Manage " : "إدارة ") + getPlatformIdentity(siteSettings).name}</h1>
           <p className="page-subtitle" style={{ margin: 0 }}>
             مرحباً {currentUser?.name || 'مدير المنصة'} —{' '}
             <strong>{currentUser?.roleLabel || 'صلاحيات كاملة'}</strong>
@@ -527,14 +538,14 @@ export default function AdminPage() {
             title={!canCreateUser ? 'حسابك لا يملك صلاحية إنشاء مقالات جديدة' : 'إضافة مقال جديد'}
             onClick={handleOpenCreateEditor}
           >
-            + إضافة مقال جديد
+            {isEn ? "+ Add New Article" : "+ إضافة مقال جديد"}
           </button>
           <Link to="/articles" className="btn-secondary">
-            معاينة المكتبة
+            {isEn ? "Preview Library" : "معاينة المكتبة"}
           </Link>
           {currentUser && (
             <button type="button" className="btn-secondary" onClick={logout}>
-              تسجيل الخروج
+              {isEn ? "Log Out" : "تسجيل الخروج"}
             </button>
           )}
         </div>
@@ -586,14 +597,14 @@ export default function AdminPage() {
       )}
 
       <div className="admin-pro-shell">
-<AdminSidebarNav activeTab={activeTab} onSelectTab={setActiveTab} />
+<AdminSidebarNav isEn={isEn} activeTab={activeTab} onSelectTab={setActiveTab} />
 <div className="admin-pro-content">
 {activeTab !== 'overview' && (
                   <div className="admin-inner-back-bar" style={{ marginBottom: '14px' }}>
                     <button type="button" className="filter-btn" onClick={() => setActiveTab('overview')}>← رجوع للوحة الرئيسية</button>
                   </div>
                 )}
-                {activeTab === 'overview' && <AdminOverviewHub onSelectTab={setActiveTab} />}
+                {activeTab === 'overview' && <AdminOverviewHub isEn={isEn} onSelectTab={setActiveTab} />}
 {activeTab === 'courses' && <CourseManagementPage />}
       {activeTab === 'assessments' && <AssessmentsPage />}
       {activeTab === 'enrollments' && <EnrollmentsPage />}

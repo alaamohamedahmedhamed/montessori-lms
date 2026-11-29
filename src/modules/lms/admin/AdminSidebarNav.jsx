@@ -75,6 +75,15 @@ const NAV_GROUPS = [
 ];
 
 export default function AdminSidebarNav({ activeTab, onSelectTab }) {
+  const [docLang, setDocLang] = React.useState(() => (typeof document !== 'undefined' && document.documentElement.lang === 'en'));
+  const isEn = Boolean((typeof isEnProp !== 'undefined' ? isEnProp : false) || docLang);
+  React.useEffect(() => {
+    const sync = () => setDocLang(typeof document !== 'undefined' && document.documentElement.lang === 'en');
+    window.addEventListener('montessori-settings-updated', sync);
+    const obs = typeof MutationObserver !== 'undefined' ? new MutationObserver(sync) : null;
+    if (obs && typeof document !== 'undefined') obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    return () => { window.removeEventListener('montessori-settings-updated', sync); if (obs) obs.disconnect(); };
+  }, []);
   const [collapsed, setCollapsed] = useState({});
   const [visibleSet, setVisibleSet] = useState(() => new Set(getVisibleSectionsForRole('admin')));
   const isEn = typeof document !== 'undefined' && document.documentElement.lang === 'en';
