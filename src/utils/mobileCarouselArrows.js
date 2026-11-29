@@ -1,6 +1,6 @@
 export function initMobileCarouselArrows() {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
-  const SELECTORS = ['.courses-grid', '.articles-grid'];
+  const SELECTORS = ['.courses-grid', '.grid-cards'];
 
   function attachControls() {
     if (window.innerWidth > 768) return;

@@ -4542,81 +4542,51 @@ html.theme-dark .google-oauth-pill-btn {
 }
 /* === MOBILE DESIGN 1 (COURSERA/UDEMY APP STYLE — STRICTLY <= 768PX) END === */
 
-/* === MOBILE POLISH V2 (CAROUSELS + ARROWS + COMPACT FILTERS — STRICTLY <= 768PX) START === */
+/* === MOBILE POLISH V2 (EXACT CLASSES — STRICTLY <= 768PX) START === */
 .mobile-carousel-arrows {
   display: none;
 }
 
 @media (max-width: 768px) {
-  /* A. Clean Mobile Header: hide redundant top Cart icon (already in Bottom Bar) */
-  .navbar .cart-btn,
-  .navbar .nav-cart-btn,
-  .navbar a[href="/cart"],
+  /* 1. Mobile Header: hide redundant cart button (already in Bottom Nav) & prevent cutoff */
   header .cart-btn,
-  header a[href="/cart"] {
+  header .nav-cart-btn,
+  header a[href="/cart"],
+  header button[aria-label*="سلة"],
+  header button[title*="سلة"],
+  .navbar a[href="/cart"],
+  .navbar .nav-cart-btn {
     display: none !important;
-  }
-  .navbar-inner, .nav-inner, header .container {
-    gap: 8px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-  .navbar .brand {
-    gap: 7px !important;
-    min-width: 0;
-  }
-  .navbar .brand .brand-logo-img {
-    height: 30px !important;
-    max-width: 115px !important;
-  }
-  .navbar .brand-text {
-    font-size: 0.9rem !important;
-    white-space: nowrap;
-  }
-  .navbar .admin-nav-btn,
-  .navbar a[href="/admin"],
-  .navbar button[class*="admin"] {
-    padding: 6px 10px !important;
-    font-size: 0.76rem !important;
-    min-height: 34px !important;
-    white-space: nowrap !important;
   }
 
-  /* B. Hero Slider on Mobile: hide floating blue link pill + sleek small dot buttons ONLY */
-  .hero-slider a[class*="pill"],
-  .hero-slider a[class*="badge"],
-  .hero-slider a[class*="link"],
-  .hero-slider button[class*="pill"],
-  .hero-slider button[class*="badge"],
-  .hero-media a,
-  .hero-slide-link,
-  .hero-card-link,
-  .slide-cta-pill {
+  /* 2. Hero Slider Card: hide floating blue link pill + crisp bottom text + sleek small dots */
+  .hero-slide-link-pill {
     display: none !important;
   }
-  .hero-dots button,
-  .slider-dots button,
-  .carousel-dots button,
-  .hero-slider button[class*="dot"] {
+  .hero-slider-overlay {
+    justify-content: flex-end !important;
+    padding: 14px !important;
+  }
+  .hero-slider-wrapper button[class*="dot"],
+  .hero-slider-dots button,
+  .hero-dots button {
     height: 7px !important;
     min-height: 7px !important;
     max-height: 7px !important;
     width: 7px !important;
-    border-radius: 999px !important;
+    min-width: 7px !important;
     padding: 0 !important;
+    border-radius: 999px !important;
   }
-  .hero-dots button.active,
-  .slider-dots button.active,
-  .carousel-dots button.active,
-  .hero-slider button[class*="dot"].active {
+  .hero-slider-wrapper button[class*="dot"].active,
+  .hero-slider-dots button.active,
+  .hero-dots button.active {
     width: 22px !important;
   }
 
-  /* C. Compact, 100% readable Courses Filter Bar (zero clipped Arabic labels) */
-  .courses-filters,
-  .course-filters,
-  .filters-bar,
-  .courses-toolbar {
+  /* 3. Courses Filter Bar (.courses-filter-bar / .filter-bar): compact 2-col grid, 100% readable */
+  .courses-filter-bar,
+  .filter-bar {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
@@ -4624,49 +4594,46 @@ html.theme-dark .google-oauth-pill-btn {
     max-width: 100% !important;
     padding: 0 !important;
     margin: 0 0 14px !important;
+    box-sizing: border-box !important;
   }
-  .courses-filters input,
-  .course-filters input,
-  .filters-bar input,
-  .courses-toolbar input {
+  .courses-filter-bar input,
+  .filter-bar input {
     grid-column: 1 / -1 !important;
     width: 100% !important;
     max-width: 100% !important;
     min-height: 40px !important;
     padding: 8px 12px !important;
     font-size: 0.85rem !important;
+    box-sizing: border-box !important;
   }
-  .courses-filters select,
-  .course-filters select,
-  .filters-bar select,
-  .courses-toolbar select {
+  .courses-filter-bar select,
+  .filter-bar select {
     width: 100% !important;
     max-width: 100% !important;
     min-height: 38px !important;
     padding: 7px 10px !important;
     font-size: 0.8rem !important;
+    box-sizing: border-box !important;
   }
-  .courses-filters select:last-of-type,
-  .course-filters select:last-of-type,
-  .filters-bar select:last-of-type,
-  .courses-toolbar select:last-of-type {
-    grid-column: 1 / -1;
+  .courses-filter-bar select:last-of-type,
+  .filter-bar select:last-of-type {
+    grid-column: 1 / -1 !important;
   }
 
-  /* D. Tight clean side padding on mobile containers (zero wasted margins) */
+  /* 4. Tighten outer margins on mobile containers (zero wasted side space) */
   .section-panel,
-  .courses-section,
-  .articles-section {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+  .courses-section {
+    padding: 16px 10px !important;
     margin-left: 6px !important;
     margin-right: 6px !important;
+    width: auto !important;
+    max-width: 100% !important;
     border-radius: 18px !important;
   }
 
-  /* E. Horizontal Swipe Carousel + Left/Right Arrows for Courses & Articles on Mobile ONLY */
+  /* 5. Horizontal Swipe Carousels for BOTH Courses (.courses-grid) & Articles (.grid-cards) */
   .courses-grid,
-  .articles-grid {
+  .grid-cards {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -4674,48 +4641,61 @@ html.theme-dark .google-oauth-pill-btn {
     scroll-snap-type: x mandatory !important;
     gap: 12px !important;
     padding: 4px 2px 12px !important;
+    margin: 0 !important;
+    width: 100% !important;
     -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
   }
   .courses-grid::-webkit-scrollbar,
-  .articles-grid::-webkit-scrollbar {
+  .grid-cards::-webkit-scrollbar {
     display: none !important;
   }
   .courses-grid > *,
-  .articles-grid > * {
+  .grid-cards > * {
     flex: 0 0 88% !important;
     min-width: 88% !important;
     max-width: 88% !important;
     scroll-snap-align: center !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
   }
 
-  /* Equal 2-column buttons inside Course Card (ZERO overflow) */
+  /* 6. Course Card Footer (.course-card-foot + .course-foot-actions): 50%/50% buttons, ZERO overflow */
+  .course-card {
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
   .course-card-foot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .course-price-tag {
+    text-align: right !important;
+    width: 100% !important;
+  }
+  .course-foot-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
-    align-items: center !important;
   }
-  .course-card-foot .course-price,
-  .course-card-foot > span:first-child {
-    grid-column: 1 / -1 !important;
-    text-align: right !important;
-  }
-  .course-card-foot button,
-  .course-card-foot a {
+  .course-foot-actions button,
+  .course-foot-actions a {
     width: 100% !important;
     max-width: 100% !important;
     min-width: 0 !important;
     padding: 9px 6px !important;
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
     text-align: center !important;
     justify-content: center !important;
+    white-space: nowrap !important;
     box-sizing: border-box !important;
   }
 
-  /* Mobile Carousel Left/Right Arrows Bar */
+  /* 7. Mobile Carousel Left/Right Arrows Bar */
   .mobile-carousel-arrows {
     display: flex !important;
     align-items: center;
@@ -4742,4 +4722,4 @@ html.theme-dark .google-oauth-pill-btn {
     border-color: rgba(96, 165, 250, 0.35) !important;
   }
 }
-/* === MOBILE POLISH V2 (CAROUSELS + ARROWS + COMPACT FILTERS — STRICTLY <= 768PX) END === */
+/* === MOBILE POLISH V2 (EXACT CLASSES — STRICTLY <= 768PX) END === */
