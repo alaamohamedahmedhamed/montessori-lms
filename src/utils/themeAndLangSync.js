@@ -135,6 +135,13 @@ export function translateVisibleText(lang) {
           updated = updated.split(from).join(to);
         }
       }
+      if (lang === 'en' && /[؀-ۿ]/.test(updated)) {
+        const norm = (s) => String(s || '').replace(/[ً-ٰٟ]/g, '').replace(/s+/g, ' ').trim().replace(/[.:،]+$/, '');
+        const nText = norm(updated);
+        for (const [from, to] of entries) {
+          if (nText === norm(from)) { updated = to; break; }
+        }
+      }
       if (updated !== text) node.nodeValue = updated;
     }
 
