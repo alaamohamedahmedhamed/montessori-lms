@@ -4994,3 +4994,13 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === CERTIFICATES PREVIEW MATCH (MOBILE <= 768PX ONLY) END === */
+
+@media (max-width: 768px) {
+  html[data-mode="light"] body section#certificates > .container,
+  html[data-mode="dark"] body section#certificates > .container,
+  html body section#certificates > .container.certificate-grid {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
