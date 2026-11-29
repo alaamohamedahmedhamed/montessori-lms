@@ -2,6 +2,7 @@ export const COLOR_MODE_KEY = 'montessori_color_mode';
 export const LANG_KEY = 'montessori_lang';
 
 export const AR_TO_EN_MAP = {
+  'دورة تأسيسية شاملة تشرح فلسفة ماريا مونتيسوري، المراحل الحساسة، ودور المعلم كمرشد داخل الصف': 'A comprehensive foundational course explaining Maria Montessori philosophy, sensitive periods, and the teacher role as a classroom guide.',
 
   'دورة تأسيسية شاملة تشرح فلسفة ماريا منتسوري، المراحل الحساسة، ودور المعلم كمرشد داخل الصف.': 'A comprehensive foundational course explaining Maria Montessori philosophy, sensitive periods, and the teacher role as a classroom guide.',
   'لماذا يعد اللعب الحر الموجه ذاتياً حجر الأساس لتنمية التركيز والابتكار وحل المشكلات': 'Why self-directed free play is the cornerstone for developing focus, creativity, and problem-solving.',
