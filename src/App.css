@@ -5807,3 +5807,9 @@ html:not([data-mode="dark"]):not(.theme-dark) .admin-overview-pro .admin-list-ro
   font-weight: 600 !important;
   line-height: 1.45 !important;
 }
+
+
+/* === HIDE HERO SLIDE LINK PILL FOR CLEAN PHOTO === */
+.hero-slider-card .hero-slide-link-pill {
+  display: none !important;
+}
