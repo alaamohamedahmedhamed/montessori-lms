@@ -24,6 +24,7 @@ import NotificationSettingsPanel from '../modules/lms/admin/NotificationSettings
 import SupportInstantNotifierPanel from '../modules/lms/admin/SupportInstantNotifierPanel';
 import ActivityAuditLogPage from '../modules/lms/admin/ActivityAuditLogPage';
 import PlatformIdentityPanel from '../modules/lms/admin/PlatformIdentityPanel';
+import QuickRoleAndUserAssignBar from '../modules/lms/admin/QuickRoleAndUserAssignBar';
 
 const FONT_LABELS = {
   Cairo: 'Cairo',
@@ -638,7 +639,7 @@ export default function AdminPage() {
         {activeTab === 'course_reviews' && <CourseReviewQueuePage />}
         {activeTab === 'finance' && (<><FinanceOrdersPage /><PaymentMethodsControlPanel /><PayoutsAndReceiptsPanel /></>)}
         {activeTab === 'support' && (<><SupportTicketsPage embeddedInAdmin /><SupportInstantNotifierPanel /><NotificationSettingsPanel /></>)}
-      {activeTab === 'rbac' && (<><RolesPermissionsPage /><InstructorApplicationsPanel /></>)}
+      {activeTab === 'rbac' && (<><QuickRoleAndUserAssignBar /><RolesPermissionsPage /><InstructorApplicationsPanel /></>)}
                 {activeTab === 'audit_log' && <ActivityAuditLogPage onBack={() => setActiveTab('overview')} />}
 
       {activeTab === 'articles' && (
