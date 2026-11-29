@@ -73,7 +73,7 @@ export default function Footer({ siteSettings = {} }) {
         <div className="footer-col-brand">
           <div className="footer-brand">
             {showBrandLogo && (platformIdentity.logoUrl ? (
-                <img src={platformIdentity.logoUrl} alt={effectiveBrandName} className="brand-logo-img" style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 10 }} />
+                <span className="brand-logo-wrap"><img src={platformIdentity.logoUrl} alt={effectiveBrandName} className="brand-logo-img" /></span>
               ) : (
                 <span className="brand-mark">م</span>
               ))}

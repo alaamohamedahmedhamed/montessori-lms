@@ -4128,3 +4128,145 @@ html[data-brand-mode="name_only"] .navbar-logo-img { display: none !important; }
   color: #F8FAFC !important;
   -webkit-text-fill-color: #F8FAFC !important;
 }
+
+/* === BRAND LOGO GLOBAL + ADMIN DARK CONTRAST FIXES START === */
+/* 1. Clean Global Logo (Free aspect ratio, no cramped square box) */
+.brand .brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  padding: 0;
+  border: none;
+  box-shadow: none;
+}
+.brand .brand-logo-img {
+  height: 44px;
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+.footer-brand .brand-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 6px 14px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+.footer-brand .brand-logo-img {
+  height: 38px;
+  width: auto;
+  max-width: 175px;
+  object-fit: contain;
+  display: block;
+}
+
+/* 2. Sidebar Blue-Box Group Headers: keep rich blue & white text on hover */
+.admin-sidebar-nav .admin-group-header:hover, .admin-sidebar-nav .admin-group-header:focus, .admin-sidebar-nav .admin-group-header:focus-visible,
+.admin-sidebar-nav .admin-nav-group-header:hover, .admin-sidebar-nav .admin-nav-group-header:focus, .admin-sidebar-nav .admin-nav-group-header:focus-visible,
+.admin-sidebar-nav .admin-sidebar-group-btn:hover, .admin-sidebar-nav .admin-sidebar-group-btn:focus, .admin-sidebar-nav .admin-sidebar-group-btn:focus-visible,
+.admin-sidebar-nav .group-blue-box:hover, .admin-sidebar-nav .group-blue-box:focus, .admin-sidebar-nav .group-blue-box:focus-visible,
+.sidebar-blue-group-box:hover, .sidebar-blue-group-box:focus, .sidebar-blue-group-box:focus-visible {
+  background: linear-gradient(135deg, #1D4ED8 0%, #1E3A8A 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(147, 197, 253, 0.55) !important;
+  box-shadow: 0 8px 20px -6px rgba(29, 78, 216, 0.55) !important;
+  opacity: 1 !important;
+}
+.admin-sidebar-nav .admin-group-header:hover *, .admin-sidebar-nav .admin-group-header:focus *,
+.admin-sidebar-nav .admin-nav-group-header:hover *, .admin-sidebar-nav .admin-nav-group-header:focus *,
+.admin-sidebar-nav .admin-sidebar-group-btn:hover *, .admin-sidebar-nav .admin-sidebar-group-btn:focus *,
+.admin-sidebar-nav .group-blue-box:hover *, .admin-sidebar-nav .group-blue-box:focus *,
+.sidebar-blue-group-box:hover *, .sidebar-blue-group-box:focus * {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* 3. Dark Overview Banner: Title, Live DB Badge, and Date Range Buttons */
+.admin-overview-hero h1, .admin-overview-hero h2, .admin-overview-hero h3,
+.overview-hero h1, .overview-hero h2, .overview-hero h3,
+.admin-hero-banner h1, .admin-hero-banner h2, .admin-hero-banner h3,
+.dashboard-hero-banner h1, .dashboard-hero-banner h2, .dashboard-hero-banner h3,
+.lms-overview-hero h1, .lms-overview-hero h2, .lms-overview-hero h3,
+.admin-overview-pro h1, .admin-overview-pro h2, .admin-overview-pro h3,
+.admin-ov-header h1, .admin-ov-header h2, .admin-ov-header h3 {
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+  opacity: 1 !important;
+}
+.admin-overview-hero p, .admin-overview-hero .subtitle,
+.overview-hero p, .overview-hero .subtitle,
+.admin-hero-banner p, .admin-hero-banner .subtitle,
+.dashboard-hero-banner p, .dashboard-hero-banner .subtitle,
+.lms-overview-hero p, .lms-overview-hero .subtitle,
+.admin-overview-pro p, .admin-overview-pro .subtitle,
+.admin-ov-header p, .admin-ov-header .subtitle {
+  color: #E2E8F0 !important;
+  opacity: 1 !important;
+}
+.admin-overview-hero .live-db-badge, .admin-overview-hero .overview-live-badge, .admin-overview-hero .admin-ov-range-pills, .admin-overview-hero .admin-range-pill, .admin-overview-hero .admin-kpi-sub,
+.overview-hero .live-db-badge, .overview-hero .overview-live-badge, .overview-hero .admin-ov-range-pills, .overview-hero .admin-range-pill, .overview-hero .admin-kpi-sub,
+.admin-hero-banner .live-db-badge, .admin-hero-banner .overview-live-badge, .admin-hero-banner .admin-ov-range-pills, .admin-hero-banner .admin-range-pill, .admin-hero-banner .admin-kpi-sub,
+.dashboard-hero-banner .live-db-badge, .dashboard-hero-banner .overview-live-badge, .dashboard-hero-banner .admin-ov-range-pills, .dashboard-hero-banner .admin-range-pill, .dashboard-hero-banner .admin-kpi-sub,
+.lms-overview-hero .live-db-badge, .lms-overview-hero .overview-live-badge, .lms-overview-hero .admin-ov-range-pills, .lms-overview-hero .admin-range-pill, .lms-overview-hero .admin-kpi-sub,
+.admin-overview-pro .live-db-badge, .admin-overview-pro .overview-live-badge, .admin-overview-pro .admin-ov-range-pills, .admin-overview-pro .admin-range-pill, .admin-overview-pro .admin-kpi-sub,
+.admin-ov-header .live-db-badge, .admin-ov-header .overview-live-badge, .admin-ov-header .admin-ov-range-pills, .admin-ov-header .admin-range-pill, .admin-ov-header .admin-kpi-sub,
+.live-db-badge,
+.overview-live-badge,
+.admin-ov-range-pills,
+.admin-range-pill,
+.admin-kpi-sub {
+  color: #FEF3C7 !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+  border: 1px solid rgba(251, 191, 36, 0.6) !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+}
+.admin-overview-hero button,
+.overview-hero button,
+.admin-hero-banner button,
+.dashboard-hero-banner button,
+.lms-overview-hero button,
+.admin-overview-pro button,
+.admin-ov-header button,
+.admin-overview-hero .range-pill, .overview-hero .range-pill, .admin-hero-banner .range-pill, .dashboard-hero-banner .range-pill, .lms-overview-hero .range-pill, .admin-overview-pro .range-pill, .admin-ov-header .range-pill,
+.admin-overview-hero .period-btn, .overview-hero .period-btn, .admin-hero-banner .period-btn, .dashboard-hero-banner .period-btn, .lms-overview-hero .period-btn, .admin-overview-pro .period-btn, .admin-ov-header .period-btn,
+.admin-overview-hero .date-range-btn, .overview-hero .date-range-btn, .admin-hero-banner .date-range-btn, .dashboard-hero-banner .date-range-btn, .lms-overview-hero .date-range-btn, .admin-overview-pro .date-range-btn, .admin-ov-header .date-range-btn,
+.admin-overview-hero .filter-pill, .overview-hero .filter-pill, .admin-hero-banner .filter-pill, .dashboard-hero-banner .filter-pill, .lms-overview-hero .filter-pill, .admin-overview-pro .filter-pill, .admin-ov-header .filter-pill,
+.admin-overview-hero .admin-ov-range-pills, .overview-hero .admin-ov-range-pills, .admin-hero-banner .admin-ov-range-pills, .dashboard-hero-banner .admin-ov-range-pills, .lms-overview-hero .admin-ov-range-pills, .admin-overview-pro .admin-ov-range-pills, .admin-ov-header .admin-ov-range-pills,
+.admin-overview-hero .admin-range-pill, .overview-hero .admin-range-pill, .admin-hero-banner .admin-range-pill, .dashboard-hero-banner .admin-range-pill, .lms-overview-hero .admin-range-pill, .admin-overview-pro .admin-range-pill, .admin-ov-header .admin-range-pill {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+  transition: all 0.2s ease;
+}
+.admin-overview-hero button:hover,
+.overview-hero button:hover,
+.admin-hero-banner button:hover,
+.dashboard-hero-banner button:hover,
+.lms-overview-hero button:hover,
+.admin-overview-pro button:hover,
+.admin-ov-header button:hover {
+  background: rgba(255, 255, 255, 0.26) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255, 255, 255, 0.7) !important;
+}
+.admin-overview-hero button.active, .admin-overview-hero button[aria-pressed="true"], .admin-overview-hero button[data-active="true"],
+.overview-hero button.active, .overview-hero button[aria-pressed="true"], .overview-hero button[data-active="true"],
+.admin-hero-banner button.active, .admin-hero-banner button[aria-pressed="true"], .admin-hero-banner button[data-active="true"],
+.dashboard-hero-banner button.active, .dashboard-hero-banner button[aria-pressed="true"], .dashboard-hero-banner button[data-active="true"],
+.lms-overview-hero button.active, .lms-overview-hero button[aria-pressed="true"], .lms-overview-hero button[data-active="true"],
+.admin-overview-pro button.active, .admin-overview-pro button[aria-pressed="true"], .admin-overview-pro button[data-active="true"],
+.admin-ov-header button.active, .admin-ov-header button[aria-pressed="true"], .admin-ov-header button[data-active="true"] {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #FFFFFF !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
+}
+/* === BRAND LOGO GLOBAL + ADMIN DARK CONTRAST FIXES END === */
