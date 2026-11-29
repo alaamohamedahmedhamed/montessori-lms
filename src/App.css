@@ -5004,3 +5004,52 @@ html.theme-dark .google-oauth-pill-btn {
     box-shadow: none !important;
   }
 }
+
+/* === MOBILE HEADER BREATHING GAP FIX (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body .navbar.container {
+    padding: 0.5rem 10px !important;
+    gap: 10px !important;
+    justify-content: space-between !important;
+  }
+  html body .navbar .brand {
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+  html body .navbar .brand .brand-logo-img {
+    height: 24px !important;
+    max-width: 56px !important;
+  }
+  html body .navbar .brand-text {
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+  html body .navbar .nav-actions {
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+  html body .navbar .nav-actions .btn-subscribe-glow,
+  html body .navbar .nav-actions .btn-outline,
+  html body .navbar .nav-actions .btn {
+    padding: 0.28rem 0.52rem !important;
+    font-size: 0.68rem !important;
+    min-height: 30px !important;
+  }
+  html body .navbar .icon-toggle-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    font-size: 0.78rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  html body .navbar .user-avatar-dot {
+    width: 26px !important;
+    height: 26px !important;
+    font-size: 0.74rem !important;
+  }
+}
+/* === MOBILE HEADER BREATHING GAP FIX (<= 768PX ONLY) END === */
