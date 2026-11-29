@@ -102,7 +102,7 @@ export default function CourseDetailPage() {
           const emailLow = String(u.email || '').toLowerCase();
           let role = String(u.user_metadata?.role || '').toLowerCase();
           if (!OWNER_EMAILS.includes(emailLow)) {
-            const { data: prof } = await supabase.from('profiles').select('role').eq('id', u.id).maybeSingle();
+            const { data: prof } = await supabase.from('profiles').select('role').eq('user_id', u.id).maybeSingle();
             if (prof?.role) role = String(prof.role).toLowerCase();
           }
           if (alive) setIsOwner(OWNER_EMAILS.includes(emailLow) || role === 'admin' || role === 'super_admin');

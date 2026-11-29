@@ -255,7 +255,7 @@ export default function Navbar({
         const { data } = await supabase
           .from('profiles')
           .select('full_name, role')
-          .eq('id', u.id)
+          .eq('user_id', u.id)
           .maybeSingle();
         if (mounted) setUserProfile(data || null);
       } catch {
