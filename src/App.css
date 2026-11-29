@@ -5105,3 +5105,20 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === MOBILE TIGHT ADMIN/LOGIN PILL & BALANCED HEADER (<= 768PX ONLY) END === */
+
+/* === EXACT CERTIFICATES PREVIEW MATCH (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body section#certificates .cert-3d-stage {
+    display: none !important;
+  }
+  html body section#certificates .cert-actions .btn-subscribe-glow,
+  html body section#certificates .cert-actions .btn-primary {
+    white-space: nowrap !important;
+    font-size: 0.68rem !important;
+    padding: 9px 4px !important;
+  }
+  html body .site-header .navbar .cart-nav-btn {
+    display: none !important;
+  }
+}
+/* === EXACT CERTIFICATES PREVIEW MATCH (<= 768PX ONLY) END === */
