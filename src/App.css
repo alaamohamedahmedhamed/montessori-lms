@@ -4969,3 +4969,190 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === MOBILE V3.1 FINAL MICRO-POLISH (<= 768PX ONLY) END === */
+
+/* === MOBILE V4 MASTERPIECE (EDGE-TO-EDGE + SIDE 3D ARROWS + COLLAPSED PATHS <= 768PX) START === */
+.mca-edge-arrow,
+.mobile-path-toggle-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* 1. True Edge-to-Edge Full-Width Mobile Sections (ZERO wasted white side gutters) */
+  .section-panel,
+  .courses-section,
+  .articles-section,
+  section {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .container,
+  .section-panel .container,
+  .courses-section .container {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 2. Hero Slide Image: Clean pure photo, short 1-line title BELOW photo (hide long paragraph on mobile) */
+  .hero-slider-card {
+    height: auto !important;
+    min-height: 0 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+  .hero-slider-image {
+    position: static !important;
+    width: 100% !important;
+    height: 156px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+  .hero-slider-overlay {
+    position: static !important;
+    width: 100% !important;
+    background: #0F172A !important;
+    padding: 10px 12px !important;
+    text-align: right !important;
+  }
+  .hero-slider-overlay h2,
+  .hero-slider-overlay h3 {
+    font-size: 0.88rem !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    color: #FFFFFF !important;
+  }
+  .hero-slider-overlay p {
+    display: none !important;
+  }
+
+  /* 3. Full-Width 100% Carousel Cards (Courses, Articles, Learning Paths) */
+  .courses-grid,
+  .grid-cards,
+  .paths-grid,
+  .learning-paths-grid,
+  [class*="paths-grid"],
+  [class*="path-cards"] {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 8px !important;
+    padding: 4px 0 8px !important;
+    width: 100% !important;
+    scrollbar-width: none !important;
+  }
+  .courses-grid > *,
+  .grid-cards > *,
+  .paths-grid > *,
+  .learning-paths-grid > *,
+  [class*="paths-grid"] > *,
+  [class*="path-cards"] > * {
+    flex: 0 0 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    scroll-snap-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 4. 3D Sculpted Floating Arrows on LEFT & RIGHT EDGES of every slide (NOT above!) */
+  .mca-edge-host {
+    position: relative !important;
+  }
+  .mca-edge-arrow {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: absolute !important;
+    transform: translateY(-50%) !important;
+    width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+    background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 0 #1E3A8A, 0 8px 18px -4px rgba(29, 78, 216, 0.52) !important;
+    cursor: pointer !important;
+    z-index: 20 !important;
+    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  }
+  .mca-edge-arrow:active {
+    transform: translateY(calc(-50% + 2px)) scale(0.94) !important;
+    box-shadow: 0 2px 0 #1E3A8A, 0 4px 10px -2px rgba(29, 78, 216, 0.4) !important;
+  }
+  .mca-edge-arrow.mca-right { right: 2px !important; }
+  .mca-edge-arrow.mca-left { left: 2px !important; }
+
+  /* Safe inner side padding on Path cards so side arrows never touch text */
+  .paths-grid > *,
+  .learning-paths-grid > *,
+  [class*="paths-grid"] > *,
+  [class*="path-cards"] > * {
+    padding-left: 38px !important;
+    padding-right: 38px !important;
+  }
+
+  /* 5. Collapsed Learning Paths by Default on Mobile */
+  .mobile-path-details-collapsed {
+    display: none !important;
+  }
+  .mobile-path-details-collapsed.is-open {
+    display: block !important;
+  }
+  .mobile-path-toggle-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 6px auto 8px !important;
+    padding: 6px 14px !important;
+    min-height: 34px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(37, 99, 235, 0.3) !important;
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: #1D4ED8 !important;
+    font-size: 0.76rem !important;
+    font-weight: 800 !important;
+    cursor: pointer !important;
+  }
+
+  /* 6. Certificates Section: Full width + 2 Main Buttons Side-by-Side (NOT stacked!) */
+  
+  .cert-actions,
+  .certificate-actions,
+  .certificate-cta-row {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  
+  .cert-actions button,
+  .cert-actions a,
+  .certificate-actions button,
+  .certificate-actions a {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 5px !important;
+    font-size: 0.72rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 7. Instructors Section: Pin left/right arrows cleanly on sides of the card */
+  .instructors-section,
+  [class*="instructor"][class*="section"],
+  [class*="instructor"][class*="carousel"] {
+    position: relative !important;
+  }
+}
+/* === MOBILE V4 MASTERPIECE (EDGE-TO-EDGE + SIDE 3D ARROWS + COLLAPSED PATHS <= 768PX) END === */
