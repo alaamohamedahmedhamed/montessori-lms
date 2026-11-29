@@ -4802,3 +4802,39 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === LOCKED MOBILE PREVIEW SPEC (100% EXACT DOM CLASSES — <= 768PX ONLY) END === */
+
+/* === MOBILE HEADER BREATHING ROOM + ARTICLES SAFE ARROW PADDING (<= 768PX) START === */
+@media (max-width: 768px) {
+  /* Declutter mobile header: hide role-badge & caret inside top pill so Logo + Admin/Login + Avatar fit cleanly */
+  html body .navbar .user-profile-pill .nav-role-badge,
+  html body .navbar .user-profile-pill .user-caret {
+    display: none !important;
+  }
+  html body .navbar .user-profile-pill {
+    padding: 3px !important;
+    border-radius: 50% !important;
+  }
+  html body .navbar .brand-text {
+    display: inline-block !important;
+    font-size: 0.88rem !important;
+  }
+
+  /* Articles card: safe 38px horizontal padding so 3D edge arrows never touch text */
+  html body #articles .article-card,
+  html body #articles .grid-cards > * {
+    padding: 14px 38px !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+  html body #articles .article-card p {
+    text-align: center !important;
+  }
+
+  /* Floating WhatsApp cleanly above bottom nav */
+  html body .floating-whatsapp-btn {
+    bottom: 72px !important;
+    padding: 6px 10px !important;
+    font-size: 0.72rem !important;
+  }
+}
+/* === MOBILE HEADER BREATHING ROOM + ARTICLES SAFE ARROW PADDING (<= 768PX) END === */
