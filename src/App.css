@@ -5122,3 +5122,16 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === EXACT CERTIFICATES PREVIEW MATCH (<= 768PX ONLY) END === */
+
+/* === ARTICLES MICRO POLISH (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body #articles .article-card .category-badge {
+    display: none !important;
+  }
+  html body #articles .article-card h3 {
+    width: 100% !important;
+    text-align: right !important;
+    margin: 2px 0 4px !important;
+  }
+}
+/* === ARTICLES MICRO POLISH (<= 768PX ONLY) END === */
