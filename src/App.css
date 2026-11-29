@@ -5461,3 +5461,77 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === LEARNING PATHS EXACT PREVIEW MATCH (<= 768PX ONLY) END === */
+
+/* === UNIFIED MOBILE TYPOGRAPHY SCALE (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body section.section-panel:not(#hero) .section-header {
+    margin-bottom: 10px !important;
+    text-align: center !important;
+  }
+  html body section.section-panel:not(#hero) h2,
+  html body section#why-us h2,
+  html body section#faq h2,
+  html body section#newsletter h2,
+  html body section#articles h2.section-title,
+  html body section#newsletter .newsletter-title-pro {
+    font-size: 1.04rem !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    margin: 0 0 4px !important;
+    text-align: center !important;
+  }
+  html body section.section-panel:not(#hero) .section-header p,
+  html body section#newsletter .newsletter-desc-pro {
+    font-size: 0.74rem !important;
+    font-weight: 500 !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+
+  /* Why Us marquee pills */
+  html body section#why-us .cinematic-pill {
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    padding: 8px 12px !important;
+  }
+
+  /* FAQ questions & answers */
+  html body section#faq .white-card {
+    padding: 12px 14px !important;
+  }
+  html body section#faq .white-card button {
+    font-size: 0.84rem !important;
+    font-weight: 700 !important;
+    line-height: 1.5 !important;
+  }
+  html body section#faq .white-card p {
+    font-size: 0.76rem !important;
+    font-weight: 500 !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Newsletter card */
+  html body section#newsletter .newsletter-card-pro {
+    padding: 16px 12px !important;
+    gap: 12px !important;
+    text-align: center !important;
+  }
+  html body section#newsletter .newsletter-pill-pro {
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+  }
+  html body section#newsletter .newsletter-form-pro {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  html body section#newsletter .newsletter-input-pro,
+  html body section#newsletter .newsletter-btn-pro {
+    width: 100% !important;
+    font-size: 0.8rem !important;
+    padding: 9px 12px !important;
+  }
+}
+/* === UNIFIED MOBILE TYPOGRAPHY SCALE (<= 768PX ONLY) END === */
