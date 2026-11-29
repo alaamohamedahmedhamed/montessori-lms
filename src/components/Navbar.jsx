@@ -415,7 +415,7 @@ export default function Navbar({
   const showBrandLogo = platformIdentity.displayMode !== 'name_only' && platformIdentity.displayMode !== 'none';
   const showBrandName = platformIdentity.displayMode !== 'logo_only' && platformIdentity.displayMode !== 'none';
   const liveSiteBrand = (typeof getSiteSettings === 'function' ? getSiteSettings()?.brandName : '') || '';
-  const effectiveBrandName = ((typeof document !== 'undefined' ? document.documentElement.lang : 'ar') !== 'en') ? (platformIdentity.platformName || liveSiteBrand || brandName) : brandName;
+  const effectiveBrandName = ((typeof document !== 'undefined' ? document.documentElement.lang : 'ar') !== 'en') ? (platformIdentity?.name || liveSiteBrand || brandName) : (brandName || platformIdentity?.name);
 
   const handleToggleMode = () => {
     const nextMode = colorMode === 'dark' ? 'light' : 'dark';

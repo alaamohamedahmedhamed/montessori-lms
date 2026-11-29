@@ -49,12 +49,16 @@ export function getPlatformIdentity(siteSettings = {}) {
   } catch {
     saved = {};
   }
+  const resolvedName = saved.name || saved.platformName || siteSettings?.brand?.name || siteSettings?.siteName || siteSettings?.brandName || "منصة منتسوري";
+  const resolvedEmail = saved.email || saved.officialEmail || siteSettings?.email || siteSettings?.supportEmail || "info@montessori.com";
   return {
-    name: saved.name || siteSettings?.brand?.name || siteSettings?.siteName || 'منصة منتسوري',
-    email: saved.email || siteSettings?.email || 'info@montessori.com',
-    tagline: saved.tagline || siteSettings?.brand?.tagline || siteSettings?.tagline || 'تطوير الحضانات وتأهيل المعلمات',
-    logoUrl: saved.logoUrl || siteSettings?.brand?.logoUrl || '',
-    displayMode: saved.displayMode || 'both', // 'both' | 'logo_only' | 'name_only'
+    name: resolvedName,
+    platformName: resolvedName,
+    email: resolvedEmail,
+    officialEmail: resolvedEmail,
+    tagline: saved.tagline || siteSettings?.brand?.tagline || siteSettings?.tagline || "تطوير الحضانات وتأهيل المعلمات",
+    logoUrl: saved.logoUrl || siteSettings?.brand?.logoUrl || "",
+    displayMode: saved.displayMode || "both",
   };
 }
 
