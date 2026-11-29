@@ -1,20 +1,24 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 
-const ROLE_PRESETS = [
-  { key: 'content_manager', ar: 'مدير محتوى وكورسات', en: 'Content Manager' },
-  { key: 'academic_supervisor', ar: 'مشرف أكاديمي', en: 'Academic Supervisor' },
-  { key: 'support_agent', ar: 'مسؤول دعم فني', en: 'Support Agent' },
-  { key: 'finance_manager', ar: 'مسؤول مالية وطلبات', en: 'Finance Manager' },
-  { key: 'blog_editor', ar: 'محرر مقالات ومدونة', en: 'Blog Editor' },
-  { key: 'co_admin', ar: 'مساعد مدير', en: 'Co-Admin' },
-  { key: 'custom', ar: '', en: '' },
+const GLOBAL_ROLE_PRESETS = [
+  { key: 'co_admin', ar: 'مساعد مدير', en: 'Co-Admin', defaultPerms: ['courses.edit', 'courses.approve', 'articles.edit', 'enrollments.manage', 'support.manage'] },
+  { key: 'content_manager', ar: 'مدير محتوى وكورسات', en: 'Content Manager', defaultPerms: ['courses.edit', 'articles.edit'] },
+  { key: 'academic_supervisor', ar: 'مشرف أكاديمي', en: 'Academic Supervisor', defaultPerms: ['courses.approve', 'enrollments.manage'] },
+  { key: 'instructor', ar: 'مدرب معتمد', en: 'Instructor', defaultPerms: ['courses.edit'] },
+  { key: 'support_agent', ar: 'مسؤول دعم فني', en: 'Support Agent', defaultPerms: ['support.manage'] },
+  { key: 'finance_manager', ar: 'مسؤول مالية وطلبات', en: 'Finance Manager', defaultPerms: ['finance.view'] },
+  { key: 'blog_editor', ar: 'محرر مقالات ومدونة', en: 'Blog Editor', defaultPerms: ['articles.edit'] },
+  { key: 'custom', ar: '', en: '', defaultPerms: [] },
 ];
 
-const QUICK_PERMS = [
+const GLOBAL_PERMISSIONS = [
   { key: 'courses.edit', label: 'تعديل الكورسات والدروس' },
-  { key: 'articles.edit', label: 'تعديل المقالات والمدونة' },
-  { key: 'support.manage', label: 'إدارة تذاكر الدعم' },
+  { key: 'courses.approve', label: 'مراجعة واعتماد الكورسات' },
+  { key: 'articles.edit', label: 'إدارة المقالات والمدونة' },
+  { key: 'enrollments.manage', label: 'إدارة اشتراكات الطلاب' },
+  { key: 'support.manage', label: 'إدارة تذاكر الدعم والرد عليها' },
+  { key: 'finance.view', label: 'عرض التقارير المالية والطلبات' },
 ];
 
 export default function QuickRoleAndUserAssignBar() {
@@ -29,16 +33,16 @@ export default function QuickRoleAndUserAssignBar() {
   const [users, setUsers] = useState([]);
   const [searchEmail, setSearchEmail] = useState('');
   const [selectedUserId, setSelectedUserId] = useState('');
-  const [targetRole, setTargetRole] = useState('instructor');
-  const [selectedPerms, setSelectedPerms] = useState(['courses.edit']);
+  const [targetRole, setTargetRole] = useState('content_manager');
+  const [selectedPerms, setSelectedPerms] = useState(['courses.edit', 'articles.edit']);
   const [assignStatus, setAssignStatus] = useState('');
   const [savingAssign, setSavingAssign] = useState(false);
 
   async function loadData() {
     try {
       const [{ data: rData }, { data: uData }] = await Promise.all([
-        supabase.from('roles').select('*').limit(50),
-        supabase.from('profiles').select('*').limit(200),
+        supabase.from('roles').select('*').limit(60),
+        supabase.from('profiles').select('*').limit(250),
       ]);
       if (Array.isArray(rData)) setRoles(rData);
       if (Array.isArray(uData)) setUsers(uData);
@@ -53,7 +57,7 @@ export default function QuickRoleAndUserAssignBar() {
 
   function handlePresetChange(val) {
     setPreset(val);
-    const found = ROLE_PRESETS.find((p) => p.key === val);
+    const found = GLOBAL_ROLE_PRESETS.find((p) => p.key === val);
     if (found && val !== 'custom') {
       setRoleSlug(found.key);
       setRoleAr(found.ar);
@@ -65,11 +69,23 @@ export default function QuickRoleAndUserAssignBar() {
     }
   }
 
+  function handleTargetRoleChange(val) {
+    setTargetRole(val);
+    const found = GLOBAL_ROLE_PRESETS.find((p) => p.key === val);
+    if (found && found.defaultPerms.length) {
+      setSelectedPerms(found.defaultPerms);
+    } else if (val === 'admin') {
+      setSelectedPerms(GLOBAL_PERMISSIONS.map((p) => p.key));
+    } else if (val === 'student') {
+      setSelectedPerms([]);
+    }
+  }
+
   async function handleCreateRole(e) {
     e.preventDefault();
     const slug = roleSlug.trim().toLowerCase().replace(/[^a-z0-9_]+/g, '_');
     if (!slug || !roleAr.trim()) {
-      setRoleStatus('يرجى اختيار دور أو كتابة المعرّف والاسم بالعربي.');
+      setRoleStatus('يرجى اختيار دور من القائمة أو كتابة المعرّف والاسم بالعربي.');
       return;
     }
     setSavingRole(true);
@@ -89,10 +105,10 @@ export default function QuickRoleAndUserAssignBar() {
 
       const { error } = await supabase.from('roles').insert(payload);
       if (error) throw error;
-      setRoleStatus('تمت إضافة الدور بنجاح: ' + roleAr.trim());
+      setRoleStatus('✓ تمت إضافة الدور بنجاح: ' + roleAr.trim());
       await loadData();
     } catch (err) {
-      setRoleStatus('ملاحظة: ' + (err?.message || 'تعذر حفظ الدور (قد يكون موجوداً بالفعل).'));
+      setRoleStatus('ملاحظة: ' + (err?.message || 'الدور قد يكون مضافاً بالفعل.'));
     } finally {
       setSavingRole(false);
     }
@@ -110,8 +126,11 @@ export default function QuickRoleAndUserAssignBar() {
 
   const roleOptions = useMemo(() => {
     const base = [
-      { value: 'admin', label: 'مدير منصة (Admin)' },
-      { value: 'instructor', label: 'مدرب / محرر كورسات (Instructor)' },
+      { value: 'admin', label: 'مدير منصة كامل (Super Admin)' },
+      ...GLOBAL_ROLE_PRESETS.filter((p) => p.key !== 'custom').map((p) => ({
+        value: p.key,
+        label: p.ar + ' (' + p.en + ')',
+      })),
       { value: 'student', label: 'طالب (Student)' },
     ];
     for (const r of roles) {
@@ -148,7 +167,6 @@ export default function QuickRoleAndUserAssignBar() {
         .eq('user_id', uid);
       if (error) throw error;
 
-      // Save optional quick edit permissions safely (best-effort)
       for (const permKey of selectedPerms) {
         try {
           await supabase.from('user_permissions').upsert(
@@ -160,7 +178,7 @@ export default function QuickRoleAndUserAssignBar() {
         }
       }
       setAssignStatus(
-        'تم تفعيل الدور (' + targetRole + ') للمستخدم ' + (userObj.email || userObj.full_name || uid) + ' بنجاح!'
+        '✓ تم تفعيل الدور (' + targetRole + ') للمستخدم ' + (userObj.email || userObj.full_name || uid) + ' بنجاح!'
       );
       await loadData();
     } catch (err) {
@@ -172,7 +190,7 @@ export default function QuickRoleAndUserAssignBar() {
 
   const cardStyle = {
     background: '#FFFFFF',
-    border: '1px solid rgba(15, 23, 42, 0.1)',
+    border: '1.5px solid rgba(37, 99, 235, 0.14)',
     borderRadius: 18,
     padding: 18,
     boxShadow: '0 10px 26px -12px rgba(15, 23, 42, 0.14)',
@@ -188,19 +206,18 @@ export default function QuickRoleAndUserAssignBar() {
   };
 
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 16, marginBottom: 20 }}>
-      {/* Card 1: Smart Preset Role Dropdown */}
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(330px, 1fr))', gap: 16, marginBottom: 20 }}>
       <form onSubmit={handleCreateRole} style={cardStyle}>
         <h3 style={{ margin: '0 0 10px', fontSize: 16, fontWeight: 900, color: '#0F172A' }}>
-          إنشاء دور وظيفي جديد (بقائمة منسدلة ذكية)
+          إنشاء دور وظيفي جديد (قائمة منسدلة عالمية)
         </h3>
         <div style={{ display: 'grid', gap: 10 }}>
           <div>
             <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 4, color: '#334155' }}>
-              اختر دوراً جاهزاً (يملي الخانات تلقائياً)
+              اختر دوراً قياسياً جاهزاً (يملي الخانات تلقائياً)
             </label>
             <select value={preset} onChange={(e) => handlePresetChange(e.target.value)} style={inputStyle}>
-              {ROLE_PRESETS.map((p) => (
+              {GLOBAL_ROLE_PRESETS.map((p) => (
                 <option key={p.key} value={p.key}>
                   {p.key === 'custom' ? 'دور مخصص (كتابة يدوية)' : p.ar + ' — ' + p.en}
                 </option>
@@ -231,7 +248,6 @@ export default function QuickRoleAndUserAssignBar() {
         </div>
       </form>
 
-      {/* Card 2: Quick Assign Registered User by Email */}
       <form onSubmit={handleAssignUser} style={cardStyle}>
         <h3 style={{ margin: '0 0 10px', fontSize: 16, fontWeight: 900, color: '#0F172A' }}>
           تفعيل سريع لمستخدم مسجّل بالإيميل
@@ -254,14 +270,14 @@ export default function QuickRoleAndUserAssignBar() {
               );
             })}
           </select>
-          <select value={targetRole} onChange={(e) => setTargetRole(e.target.value)} style={inputStyle}>
+          <select value={targetRole} onChange={(e) => handleTargetRoleChange(e.target.value)} style={inputStyle}>
             {roleOptions.map((r) => (
               <option key={r.value} value={r.value}>{r.label}</option>
             ))}
           </select>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            {QUICK_PERMS.map((p) => (
-              <label key={p.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12.5, fontWeight: 700, color: '#1E293B', cursor: 'pointer' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6, background: '#F8FAFC', padding: 10, borderRadius: 12, border: '1px solid rgba(15,23,42,0.08)' }}>
+            {GLOBAL_PERMISSIONS.map((p) => (
+              <label key={p.key} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, color: '#1E293B', cursor: 'pointer' }}>
                 <input type="checkbox" checked={selectedPerms.includes(p.key)} onChange={() => togglePerm(p.key)} />
                 {p.label}
               </label>
