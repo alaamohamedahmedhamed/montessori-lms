@@ -4548,7 +4548,7 @@ html.theme-dark .google-oauth-pill-btn {
 }
 
 @media (max-width: 768px) {
-  /* A. Clean Mobile Header: hide redundant top Cart icon (already in Bottom Bar) so nothing gets clipped */
+  /* A. Clean Mobile Header: hide redundant top Cart icon (already in Bottom Bar) */
   .navbar .cart-btn,
   .navbar .nav-cart-btn,
   .navbar a[href="/cart"],
@@ -4582,7 +4582,7 @@ html.theme-dark .google-oauth-pill-btn {
     white-space: nowrap !important;
   }
 
-  /* B. Hero Slider on Mobile: hide floating blue link pill over image + sleek small dots */
+  /* B. Hero Slider on Mobile: hide floating blue link pill + sleek small dot buttons ONLY */
   .hero-slider a[class*="pill"],
   .hero-slider a[class*="badge"],
   .hero-slider a[class*="link"],
@@ -4594,11 +4594,10 @@ html.theme-dark .google-oauth-pill-btn {
   .slide-cta-pill {
     display: none !important;
   }
-  .hero-slider .slider-dot,
   .hero-dots button,
   .slider-dots button,
   .carousel-dots button,
-  .hero .hero-slider-dots, .hero-section .hero-slider-dots, .hero-slider-dots, .hero .hero-dot, .hero-section .hero-dot, .hero-dot {
+  .hero-slider button[class*="dot"] {
     height: 7px !important;
     min-height: 7px !important;
     max-height: 7px !important;
@@ -4606,19 +4605,18 @@ html.theme-dark .google-oauth-pill-btn {
     border-radius: 999px !important;
     padding: 0 !important;
   }
-  .hero-slider .slider-dot.active,
   .hero-dots button.active,
   .slider-dots button.active,
-  .carousel-dots button.active {
+  .carousel-dots button.active,
+  .hero-slider button[class*="dot"].active {
     width: 22px !important;
   }
 
-  /* C. Compact, 100% readable Courses Filter Bar (Search full-width + selects neatly wrapped) */
+  /* C. Compact, 100% readable Courses Filter Bar (zero clipped Arabic labels) */
   .courses-filters,
   .course-filters,
   .filters-bar,
-  .courses-toolbar,
-  .courses-filter-bar, .filter-bar {
+  .courses-toolbar {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
@@ -4650,7 +4648,8 @@ html.theme-dark .google-oauth-pill-btn {
   }
   .courses-filters select:last-of-type,
   .course-filters select:last-of-type,
-  .filters-bar select:last-of-type {
+  .filters-bar select:last-of-type,
+  .courses-toolbar select:last-of-type {
     grid-column: 1 / -1;
   }
 
@@ -4691,7 +4690,7 @@ html.theme-dark .google-oauth-pill-btn {
     box-sizing: border-box !important;
   }
 
-  /* Fix Course Card Footer Buttons: equal 2-column grid inside card (ZERO overflow!) */
+  /* Equal 2-column buttons inside Course Card (ZERO overflow) */
   .course-card-foot {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
