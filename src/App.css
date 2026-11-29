@@ -5535,3 +5535,55 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === UNIFIED MOBILE TYPOGRAPHY SCALE (<= 768PX ONLY) END === */
+
+
+/* === DESKTOP NAVBAR AUTO-ADAPTIVE BRAND & SEARCH SPACING === */
+@media (min-width: 769px) {
+  .site-header .navbar.container {
+    max-width: min(1380px, 96vw) !important;
+    gap: clamp(0.75rem, 1.3vw, 1.35rem) !important;
+    padding-inline: clamp(0.9rem, 1.5vw, 1.5rem) !important;
+  }
+  .site-header .navbar .brand {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    gap: 0.65rem !important;
+    margin-inline-end: 0.25rem !important;
+  }
+  .site-header .navbar .brand-text {
+    font-size: clamp(0.95rem, 1.15vw, 1.15rem) !important;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap !important;
+    display: inline-block;
+  }
+  .site-header .navbar .nav-links {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: clamp(0.65rem, 1.1vw, 1.2rem) !important;
+    white-space: nowrap !important;
+  }
+  .site-header .navbar .nav-search-container {
+    flex: 1 1 150px !important;
+    min-width: 130px !important;
+    max-width: 225px !important;
+  }
+  .site-header .navbar .nav-search-input {
+    padding-inline-start: 2.35rem !important;
+    padding-inline-end: 0.85rem !important;
+  }
+  .site-header .navbar .nav-search-submit-btn {
+    inset-inline-start: 8px !important;
+    inset-inline-end: auto !important;
+    right: auto !important;
+    left: auto !important;
+  }
+  .site-header .navbar .nav-actions {
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    gap: 0.5rem !important;
+  }
+}

@@ -574,7 +574,7 @@ export default function Navbar({
                     setSearchOpen(true);
                     if (onSearchChange) onSearchChange(e.target.value);
                   }}
-                  placeholder={txt.searchPlaceholder}
+                  placeholder={language === 'en' ? `Search ${effectiveBrandName}...` : `بحث في ${effectiveBrandName}...`}
                   className="nav-search-input"
                 />
                 <button type="submit" className="nav-search-submit-btn" aria-label="بحث">
