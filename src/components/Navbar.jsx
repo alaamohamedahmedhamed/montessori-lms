@@ -153,7 +153,7 @@ export default function Navbar({
       try {
         const { data: coursesData } = await supabase
           .from('courses')
-          .select('id, slug, title, description, category')
+          .select('id, slug, title, description')
           .limit(50);
         if (Array.isArray(coursesData)) {
           coursesData.forEach((c) => {
@@ -174,10 +174,7 @@ export default function Navbar({
       }
 
       try {
-        const { data: articlesData } = await supabase
-          .from('articles')
-          .select('id, title, excerpt, category')
-          .limit(50);
+        const { data: articlesData } = { data: [] };
         if (Array.isArray(articlesData)) {
           articlesData.forEach((a) => {
             collected.push({

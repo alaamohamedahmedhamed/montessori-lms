@@ -27,7 +27,7 @@ export const FeaturedCategoriesSection = CategoriesSection;
 
 export function LearningPathsSection() {
   const isEn = useLang();
-  const [expandedTrackId, setExpandedTrackId] = useState('teacher-track');
+  const [expandedTrackId, setExpandedTrackId] = useState(() => (typeof window !== 'undefined' && window.innerWidth <= 768 ? '' : 'teacher-track'));
 
   const tracks = [
     {

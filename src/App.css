@@ -4358,10 +4358,9 @@ html.theme-dark .google-oauth-pill-btn {
 }
 /* === GOOGLE OAUTH PILL BUTTON (STYLE 2) END === */
 
-/* === LOCKED MOBILE PREVIEW SPEC (100% MATCH TO APPROVED PREVIEW — <= 768PX ONLY) START === */
+/* === LOCKED MOBILE PREVIEW SPEC (100% EXACT DOM CLASSES — <= 768PX ONLY) START === */
 .mobile-bottom-nav,
-.mm-edge-arrow,
-.mm-path-toggle {
+.mm-edge-arrow {
   display: none;
 }
 
@@ -4374,64 +4373,75 @@ html.theme-dark .google-oauth-pill-btn {
     padding-bottom: 68px !important;
   }
 
-  /* 1. Single-Row Mobile Header (Zero Cutoff) */
-  header .cart-btn,
-  header .nav-cart-btn,
-  header a[href="/cart"],
-  .navbar a[href="/cart"],
-  .navbar .nav-cart-btn {
+  /* 1. Single-Row Mobile Header: hide redundant .cart-nav-btn & keep Admin pill neat */
+  html body .navbar .cart-nav-btn,
+  html body .navbar .mobile-menu-btn {
     display: none !important;
   }
-  html body .navbar, html body header.navbar, html body header {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+  html body .navbar.container {
+    padding: 0.6rem 10px !important;
+    gap: 6px !important;
   }
   html body .navbar .brand .brand-logo-img {
     height: 30px !important;
-    max-width: 115px !important;
+    max-width: 112px !important;
   }
   html body .navbar .brand-text {
-    font-size: 0.9rem !important;
-    white-space: nowrap !important;
+    font-size: 0.88rem !important;
   }
-  html body .navbar a[href="/admin"],
-  html body .navbar button[class*="admin"] {
-    padding: 6px 11px !important;
+  html body .navbar .nav-actions .btn-subscribe-glow {
+    padding: 0.38rem 0.65rem !important;
     font-size: 0.74rem !important;
-    min-height: 34px !important;
-    white-space: nowrap !important;
+  }
+  html body .navbar .user-profile-pill {
+    padding: 0.22rem 0.45rem !important;
+    font-size: 0.74rem !important;
+  }
+  html body .navbar .user-display-name {
+    display: none !important;
   }
 
-  /* 2. Edge-to-Edge Full Width Containers (Zero Wasted Side Margins) */
-  html body main,
-  html body section,
-  html body .section-panel,
-  html body .courses-section,
-  html body .container,
-  html body .section-panel .container {
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
+  /* 2. TRUE Edge-to-Edge Sections (override section.section-panel:not(.hero-section) 38px 28px!) */
+  html body section.section-panel:not(.hero-section),
+  html body section#courses,
+  html body section#paths,
+  html body section#instructors,
+  html body section#certificates,
+  html body section#articles,
+  html body section#why-us,
+  html body section#faq,
+  html body section#newsletter,
+  html body .cinematic-strip-section {
+    padding: 16px 6px !important;
+    margin: 0 2px 14px !important;
+    border-radius: 16px !important;
+    max-width: calc(100vw - 4px) !important;
+    width: auto !important;
+  }
+  html body section.section-panel .container,
+  html body section.section-panel .section-inner,
+  html body .courses-section > .container,
+  html body .certificate-section > .container {
+    padding: 0 !important;
+    margin: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  html body .section-panel {
-    padding-top: 14px !important;
-    padding-bottom: 14px !important;
-    border-radius: 16px !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
   }
 
-  /* 3. HERO: Paired 3D Buttons + Pure Photo + Dark 1-Line Caption Bar Below */
+  /* 3. HERO: Paired 3D Buttons + Pure Photo + Dark 1-Line Caption Bar (.hero-slider-caption) BELOW Photo */
+  html body .hero-section {
+    padding: 1.25rem 8px 1.25rem !important;
+  }
   html body .hero-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  html body .hero-actions button,
-  html body .hero-actions a {
+  html body .hero-actions .btn {
     width: 100% !important;
     padding: 9px 6px !important;
     font-size: 0.78rem !important;
@@ -4439,77 +4449,86 @@ html.theme-dark .google-oauth-pill-btn {
     justify-content: center !important;
     box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2), 0 8px 16px -6px rgba(29, 78, 216, 0.42) !important;
   }
-  html body .hero-slide-link-pill {
+  html body .hero-slide-link-pill,
+  html body .hero-slider-overlay,
+  html body .hero-slide-desc {
     display: none !important;
   }
   html body .hero-slider-card {
     display: flex !important;
     flex-direction: column !important;
     height: auto !important;
-    min-height: 0 !important;
+    aspect-ratio: auto !important;
     border-radius: 16px !important;
     overflow: hidden !important;
   }
   html body .hero-slider-image {
     position: static !important;
     width: 100% !important;
-    height: 150px !important;
+    height: 155px !important;
     object-fit: cover !important;
     display: block !important;
   }
-  html body .hero-slider-overlay {
+  html body .hero-slide-badge {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    margin: 0 !important;
+    z-index: 4 !important;
+  }
+  html body .hero-slider-caption {
     position: static !important;
     width: 100% !important;
     background: #0F172A !important;
     padding: 10px 12px !important;
     text-align: center !important;
   }
-  html body .hero-slider-overlay h2,
-  html body .hero-slider-overlay h3 {
-    font-size: 0.84rem !important;
+  html body .hero-slide-title {
+    font-size: 0.85rem !important;
     line-height: 1.4 !important;
     margin: 0 !important;
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
   }
-  html body .hero-slider-overlay p {
-    display: none !important;
+  html body .hero-arrow {
+    top: 78px !important;
+    width: 34px !important;
+    height: 34px !important;
+    background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+    box-shadow: 0 4px 0 #1E3A8A, 0 8px 18px -4px rgba(29, 78, 216, 0.52) !important;
+    font-size: 1.2rem !important;
   }
-  html body .hero-slider-wrapper button[class*="dot"],
-  html body .hero-slider-dots button,
-  html body .hero-dots button {
+  html body .hero-arrow-right { right: 6px !important; }
+  html body .hero-arrow-left { left: 6px !important; }
+  html body .hero-dot {
     height: 6px !important;
-    min-height: 6px !important;
-    max-height: 6px !important;
     width: 6px !important;
     padding: 0 !important;
-    border-radius: 999px !important;
   }
-  html body .hero-slider-wrapper button[class*="dot"].active,
-  html body .hero-slider-dots button.active,
-  html body .hero-dots button.active {
+  html body .hero-dot.active {
     width: 20px !important;
   }
 
-  /* 4. COURSES FILTERS: Full-Width Search + 3 Inline Dropdowns */
-  html body .courses-filter-bar,
-  html body .filter-bar {
+  /* 4. COURSES FILTERS: Row 1 Full-Width Search + Row 2 All 3 Selects Side-by-Side */
+  html body .courses-filter-bar.filter-bar {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 5px !important;
     width: 100% !important;
-    margin: 0 0 10px !important;
-    padding: 0 !important;
+    padding: 8px !important;
+    margin: 0 0 12px !important;
+    border-radius: 14px !important;
   }
-  html body .courses-filter-bar input,
-  html body .filter-bar input {
+  html body .courses-filter-bar.filter-bar input {
     grid-column: 1 / -1 !important;
     width: 100% !important;
+    flex: none !important;
     min-height: 38px !important;
     padding: 8px 12px !important;
     font-size: 0.8rem !important;
   }
-  html body .courses-filter-bar select,
-  html body .filter-bar select {
+  html body .courses-filter-bar.filter-bar select {
     width: 100% !important;
     min-width: 0 !important;
     min-height: 35px !important;
@@ -4519,10 +4538,11 @@ html.theme-dark .google-oauth-pill-btn {
     text-align: center !important;
   }
 
-  /* 5. FULL-WIDTH 100% SWIPE TRACKS (Courses, Articles, Learning Paths) */
+  /* 5. FULL-WIDTH 100% CAROUSELS (.courses-grid, .grid-cards, .paths-grid-pro) */
   html body .mm-carousel-track,
   html body .courses-grid,
-  html body .grid-cards {
+  html body .grid-cards,
+  html body .paths-grid-pro {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -4536,12 +4556,14 @@ html.theme-dark .google-oauth-pill-btn {
   }
   .mm-carousel-track::-webkit-scrollbar,
   .courses-grid::-webkit-scrollbar,
-  .grid-cards::-webkit-scrollbar {
+  .grid-cards::-webkit-scrollbar,
+  .paths-grid-pro::-webkit-scrollbar {
     display: none !important;
   }
   html body .mm-carousel-track > *,
   html body .courses-grid > *,
-  html body .grid-cards > * {
+  html body .grid-cards > *,
+  html body .paths-grid-pro > * {
     flex: 0 0 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
@@ -4550,14 +4572,18 @@ html.theme-dark .google-oauth-pill-btn {
     box-sizing: border-box !important;
   }
 
-  /* Course Card Footer: 50%/50% Equal Buttons Inside Card */
+  /* Course Card Edge-to-Edge Thumbnail + Equal 50%/50% Footer Buttons */
   html body .course-card {
-    padding: 12px !important;
+    padding: 10px !important;
     overflow: hidden !important;
+  }
+  html body .course-thumb-wrap {
+    margin: 0 !important;
   }
   html body .course-card-foot {
     display: flex !important;
     flex-direction: column !important;
+    align-items: stretch !important;
     gap: 8px !important;
     width: 100% !important;
   }
@@ -4570,14 +4596,13 @@ html.theme-dark .google-oauth-pill-btn {
   html body .course-foot-actions button,
   html body .course-foot-actions a {
     width: 100% !important;
-    min-width: 0 !important;
     padding: 9px 6px !important;
     font-size: 0.78rem !important;
     text-align: center !important;
     justify-content: center !important;
   }
 
-  /* 6. 3D SCULPTED FLOATING EDGE ARROWS (LEFT & RIGHT ON SLIDE EDGES) */
+  /* 6. 3D FLOATING SIDE ARROWS (.mm-edge-arrow) ON LEFT & RIGHT EDGES */
   .mm-edge-host {
     position: relative !important;
   }
@@ -4598,53 +4623,72 @@ html.theme-dark .google-oauth-pill-btn {
     box-shadow: 0 4px 0 #1E3A8A, 0 8px 18px -4px rgba(29, 78, 216, 0.52) !important;
     cursor: pointer !important;
     z-index: 25 !important;
-    transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-  }
-  .mm-edge-arrow:active {
-    transform: translateY(calc(-50% + 2px)) scale(0.94) !important;
-    box-shadow: 0 2px 0 #1E3A8A, 0 4px 10px -2px rgba(29, 78, 216, 0.4) !important;
   }
   .mm-edge-arrow.mm-right { right: 2px !important; }
   .mm-edge-arrow.mm-left { left: 2px !important; }
 
-  /* 7. LEARNING PATHS: Collapsed by Default + Safe Side Padding */
-  .mm-paths-sec .mm-carousel-track > * {
-    padding-left: 38px !important;
-    padding-right: 38px !important;
+  /* Learning Paths safe side padding so edge arrows never touch text */
+  html body .path-card-pro {
+    padding: 16px 38px !important;
     text-align: center !important;
+    align-items: center !important;
   }
-  .mm-path-hidden {
-    display: none !important;
+  html body .path-actions-pro {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
   }
-  .mm-path-hidden.is-open {
-    display: block !important;
+  html body .path-roadmap-pro {
     text-align: right !important;
-  }
-  .mm-path-toggle {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    margin: 6px auto 8px !important;
-    padding: 6px 14px !important;
-    min-height: 34px !important;
-    border-radius: 999px !important;
-    border: 1px solid rgba(37, 99, 235, 0.3) !important;
-    background: rgba(37, 99, 235, 0.1) !important;
-    color: #1D4ED8 !important;
-    font-size: 0.74rem !important;
-    font-weight: 800 !important;
-    cursor: pointer !important;
+    width: 100% !important;
   }
 
-  /* 8. CERTIFICATES: Full Width + 2 Main Buttons Side-by-Side */
-  .mm-cert-sec .mm-cert-btns {
+  /* 7. INSTRUCTORS (.coverflow-section-pro): Pin .cf-arrow-btn on LEFT & RIGHT edges + hide messy dots */
+  html body .coverflow-section-pro .section-inner {
+    position: relative !important;
+  }
+  html body .cf-card-pro {
+    padding-left: 36px !important;
+    padding-right: 36px !important;
+  }
+  html body .cf-dots-row {
+    display: none !important;
+  }
+  html body .cf-controls-pro {
+    position: static !important;
+    margin: 0 !important;
+    height: 0 !important;
+  }
+  html body .cf-arrow-btn {
+    position: absolute !important;
+    top: 56% !important;
+    transform: translateY(-50%) !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.92) !important;
+    background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 0 #1E3A8A, 0 8px 18px -4px rgba(29, 78, 216, 0.52) !important;
+    z-index: 25 !important;
+  }
+  html body .cf-controls-pro .cf-arrow-btn:first-of-type { right: 2px !important; }
+  html body .cf-controls-pro .cf-arrow-btn:last-of-type { left: 2px !important; }
+
+  /* 8. CERTIFICATES (#certificates): Full Width + 2 Main Buttons Side-by-Side */
+  html body #certificates .certificate-grid {
+    gap: 14px !important;
+  }
+  html body #certificates .cert-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  .mm-cert-sec .mm-cert-btns > a,
-  .mm-cert-sec .mm-cert-btns > button {
+  html body #certificates .cert-actions > a,
+  html body #certificates .cert-actions > button {
     width: 100% !important;
     min-width: 0 !important;
     padding: 9px 5px !important;
@@ -4652,7 +4696,7 @@ html.theme-dark .google-oauth-pill-btn {
     text-align: center !important;
     justify-content: center !important;
   }
-  .mm-cert-sec .mm-cert-btns > *:nth-child(3) {
+  html body #certificates .cert-actions > :nth-child(3) {
     grid-column: 1 / -1 !important;
   }
 
@@ -4675,15 +4719,11 @@ html.theme-dark .google-oauth-pill-btn {
   }
 
   /* 10. Floating WhatsApp safely above Bottom Bar */
-  .whatsapp-float,
-  [class*="whatsapp-float"],
-  [class*="wa-float"] {
+  html body .floating-whatsapp-btn {
     bottom: 68px !important;
-    left: 10px !important;
-    right: auto !important;
-    padding: 8px 11px !important;
+    inset-inline-start: 10px !important;
+    padding: 7px 11px !important;
     font-size: 0.76rem !important;
-    border-radius: 999px !important;
     z-index: 950 !important;
   }
 
@@ -4732,4 +4772,4 @@ html.theme-dark .google-oauth-pill-btn {
     line-height: 1;
   }
 }
-/* === LOCKED MOBILE PREVIEW SPEC (100% MATCH TO APPROVED PREVIEW — <= 768PX ONLY) END === */
+/* === LOCKED MOBILE PREVIEW SPEC (100% EXACT DOM CLASSES — <= 768PX ONLY) END === */
