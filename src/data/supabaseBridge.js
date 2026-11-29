@@ -78,7 +78,7 @@ export function getCapabilitiesForRole(role) {
 
 export function getRoleLabel(role) {
   const labels = {
-    super_admin: 'المدير العام الأعلى (صلاحيات كاملة)',
+    super_admin: (typeof document!=='undefined'&&document.documentElement.lang==='en'?'Super Admin (Full Permissions)':'المدير العام الأعلى (صلاحيات كاملة)'),
     admin: 'مدير المنصة (صلاحيات كاملة)',
     course_manager: 'مدير الكورسات',
     instructor: 'مدرس',
