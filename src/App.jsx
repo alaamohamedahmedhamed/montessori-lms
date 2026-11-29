@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from './modules/lms/services/identitySyncService';
 import MobileBottomNav from './components/MobileBottomNav';
 import { Suspense, lazy } from 'react';
 import { useEffect } from 'react';
@@ -68,7 +69,7 @@ function HomePage() {
   const { siteSettings } = usePlatform();
 
   useEffect(() => {
-    document.title = `${siteSettings.siteName} | ${siteSettings.tagline}`;
+    const _id = getPlatformIdentity(siteSettings); document.title = _id.tagline ? `${_id.name} | ${_id.tagline}` : _id.name;
   }, [siteSettings.siteName, siteSettings.tagline]);
 
   return (
@@ -91,7 +92,7 @@ function NotFoundPage() {
   const { siteSettings } = usePlatform();
 
   useEffect(() => {
-    document.title = `الصفحة غير موجودة | ${siteSettings.siteName}`;
+    document.title = `الصفحة غير موجودة | ${getPlatformIdentity(siteSettings).name}`;
   }, [siteSettings.siteName]);
 
   return (

@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from '../modules/lms/services/identitySyncService';
 import { useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import ArticleCard from '../components/ArticleCard';
@@ -15,7 +16,7 @@ export default function ArticlesPage() {
   const selectedCategory = searchParams.get('category') || 'الكل';
 
   useEffect(() => {
-    document.title = `مكتبة المقالات | ${siteSettings.siteName}`;
+    document.title = `مكتبة المقالات | ${getPlatformIdentity(siteSettings).name}`;
   }, [siteSettings.siteName]);
 
   const visibleArticles = useMemo(() => {

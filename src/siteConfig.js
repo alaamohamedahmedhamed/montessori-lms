@@ -445,7 +445,7 @@ export function saveSiteSettings(nextSettings) {
     if (incoming.supportEmail) prevId.officialEmail = incoming.supportEmail;
     localStorage.setItem('montessori_platform_identity_v1', JSON.stringify(prevId));
     if (typeof document !== 'undefined' && incoming.brandName) {
-      document.title = incoming.brandName + ' | منصة تعليمية وتدريبية';
+      try { const _savedId = JSON.parse(localStorage.getItem('montessori_platform_identity_v1') || '{}'); const _n = _savedId.name || incoming.brandName; const _t = _savedId.tagline || incoming.tagline || 'منصة تعليمية وتدريبية'; document.title = _t ? (_n + ' | ' + _t) : _n; } catch { document.title = incoming.brandName + ' | منصة تعليمية وتدريبية'; }
     }
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('montessori:identity-updated', { detail: prevId }));
