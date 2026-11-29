@@ -5256,3 +5256,54 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === INSTRUCTORS EXACT PREVIEW FONT SIZES (<= 768PX ONLY) END === */
+
+/* === HERO EXACT PREVIEW MATCH (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body section#hero.hero-section {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    border-radius: 16px !important;
+    margin: 10px 4px 14px !important;
+    padding: 14px 8px !important;
+    max-width: calc(100vw - 8px) !important;
+    box-shadow: 0 8px 20px -12px rgba(15, 23, 42, 0.12) !important;
+  }
+  html body section#hero .hero-badge {
+    display: none !important;
+  }
+  html body section#hero .hero-content {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+  html body section#hero .hero-title {
+    font-size: 1.15rem !important;
+    font-weight: 900 !important;
+    line-height: 1.38 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  html body section#hero .hero-subtitle {
+    font-size: 0.76rem !important;
+    line-height: 1.55 !important;
+    margin: 0 0 4px !important;
+    text-align: center !important;
+  }
+  html body section#hero .hero-slider-image {
+    height: 148px !important;
+  }
+  html body section#hero .hero-slider-caption {
+    text-align: right !important;
+    padding: 9px 12px !important;
+  }
+  html body section#hero .hero-slide-title {
+    font-size: 0.84rem !important;
+    text-align: right !important;
+  }
+  html body section#hero .hero-arrow {
+    top: 74px !important;
+  }
+}
+/* === HERO EXACT PREVIEW MATCH (<= 768PX ONLY) END === */

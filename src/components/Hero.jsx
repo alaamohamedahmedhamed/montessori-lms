@@ -180,7 +180,7 @@ export default function Hero({
               onClick={() => jumpToSectionWith3D('courses')}
               className="btn btn-primary hero-btn-primary"
             >
-              {heroCtaDisplay}
+              {String(heroCtaDisplay || '').replace(/\s*وافتح الكورسات/g, '')}
             </button>
             <button
               type="button"
