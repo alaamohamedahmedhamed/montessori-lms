@@ -23,6 +23,7 @@ import PayoutsAndReceiptsPanel from '../modules/lms/admin/PayoutsAndReceiptsPane
 import NotificationSettingsPanel from '../modules/lms/admin/NotificationSettingsPanel';
 import SupportInstantNotifierPanel from '../modules/lms/admin/SupportInstantNotifierPanel';
 import ActivityAuditLogPage from '../modules/lms/admin/ActivityAuditLogPage';
+import PlatformIdentityPanel from '../modules/lms/admin/PlatformIdentityPanel';
 
 const FONT_LABELS = {
   Cairo: 'Cairo',
@@ -945,7 +946,8 @@ export default function AdminPage() {
 
       {activeTab === 'settings' && (
         <>
-<SiteSettingsForm
+<PlatformIdentityPanel siteSettings={siteSettings} onUpdated={() => setSettingsVersion((v) => v + 1)} />
+            <SiteSettingsForm
           key={`settings-${settingsVersion}`}
           siteSettings={siteSettings}
           canManageSettings={canManageSettings}
