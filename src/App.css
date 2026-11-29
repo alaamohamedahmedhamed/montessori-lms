@@ -5166,3 +5166,67 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === ARTICLES EXACT PREVIEW CARD + SECTION GAPS (<= 768PX ONLY) END === */
+
+/* === INSTRUCTORS EXACT PREVIEW MATCH (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body section#instructors.coverflow-section-pro .section-header {
+    margin-bottom: 10px !important;
+  }
+  html body section#instructors .coverflow-stage-pro {
+    height: auto !important;
+    min-height: 250px !important;
+    padding: 4px 0 !important;
+  }
+  html body section#instructors .cf-card-pro.is-active {
+    position: relative !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 16px 38px !important;
+    border: 1.5px solid rgba(245, 158, 11, 0.38) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.14) !important;
+    gap: 6px !important;
+  }
+  html body section#instructors .cf-card-pro:not(.is-active) {
+    display: none !important;
+  }
+  html body section#instructors .cf-avatar-ring {
+    width: 54px !important;
+    height: 54px !important;
+    background: linear-gradient(135deg, #1E3A8A, #F59E0B) !important;
+    color: #FFFFFF !important;
+    font-size: 1rem !important;
+    margin: 0 auto 4px !important;
+  }
+  html body section#instructors .cf-trainer-badge,
+  html body section#instructors .cf-trainer-role,
+  html body section#instructors .cf-trainer-stats {
+    display: none !important;
+  }
+  html body section#instructors .cf-trainer-name {
+    font-size: 0.96rem !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+  }
+  html body section#instructors .cf-trainer-bio {
+    font-size: 0.76rem !important;
+    line-height: 1.55 !important;
+    margin: 2px 0 6px !important;
+  }
+  html body section#instructors .cf-trainer-cta {
+    width: 100% !important;
+    padding: 9px 10px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 0 #1E3A8A, 0 8px 16px -6px rgba(29, 78, 216, 0.45) !important;
+  }
+  html body section#instructors .cf-arrow-btn {
+    top: 60% !important;
+  }
+}
+/* === INSTRUCTORS EXACT PREVIEW MATCH (<= 768PX ONLY) END === */
