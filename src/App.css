@@ -5135,3 +5135,34 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === ARTICLES MICRO POLISH (<= 768PX ONLY) END === */
+
+/* === ARTICLES EXACT PREVIEW CARD + SECTION GAPS (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  /* Show ONLY cover, title, description, and Read Article button inside #articles cards on mobile */
+  html body #articles .article-card > *:not(.article-mobile-cover):not(h3):not(p):not(.article-read-center) {
+    display: none !important;
+  }
+  html body #articles .article-card {
+    gap: 6px !important;
+    padding: 0 0 12px !important;
+  }
+  html body #articles .article-card h3 {
+    font-size: 0.96rem !important;
+    line-height: 1.4 !important;
+    margin: 2px 0 !important;
+    width: 100% !important;
+    text-align: right !important;
+  }
+  html body #articles .article-card p {
+    font-size: 0.78rem !important;
+    line-height: 1.55 !important;
+    margin: 0 0 4px !important;
+    text-align: right !important;
+  }
+  /* Clean consistent spacing between sections matching preview */
+  html body section.section-panel:not(.hero-section) {
+    margin: 0 4px 14px !important;
+    padding: 14px 8px !important;
+  }
+}
+/* === ARTICLES EXACT PREVIEW CARD + SECTION GAPS (<= 768PX ONLY) END === */
