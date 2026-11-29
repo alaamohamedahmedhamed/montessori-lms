@@ -60,7 +60,8 @@ export default function Footer({ siteSettings = {} }) {
   const platformIdentity = getPlatformIdentity(typeof siteSettings !== 'undefined' ? siteSettings : {}) || {};
   const showBrandLogo = platformIdentity.displayMode !== 'name_only' && platformIdentity.displayMode !== 'none';
   const showBrandName = platformIdentity.displayMode !== 'logo_only' && platformIdentity.displayMode !== 'none';
-  const effectiveBrandName = ((typeof document !== 'undefined' ? document.documentElement.lang : 'ar') !== 'en' && platformIdentity.platformName) ? platformIdentity.platformName : brandName;
+  const liveSiteBrand = (typeof getSiteSettings === 'function' ? getSiteSettings()?.brandName : '') || '';
+  const effectiveBrandName = ((typeof document !== 'undefined' ? document.documentElement.lang : 'ar') !== 'en') ? (platformIdentity.platformName || liveSiteBrand || brandName) : brandName;
   const about =
     lang === 'en' ? txt.footerAbout : siteSettings?.footerAbout || txt.footerAbout;
   const liveWa = getSiteSettings();

@@ -439,6 +439,19 @@ export function getJourneyControls() {
 
 export function saveSiteSettings(nextSettings) {
   try {
+    const incoming = arguments[0] || {};
+    const prevId = JSON.parse(localStorage.getItem('montessori_platform_identity_v1') || '{}');
+    if (incoming.brandName) prevId.platformName = incoming.brandName;
+    if (incoming.supportEmail) prevId.officialEmail = incoming.supportEmail;
+    localStorage.setItem('montessori_platform_identity_v1', JSON.stringify(prevId));
+    if (typeof document !== 'undefined' && incoming.brandName) {
+      document.title = incoming.brandName + ' | منصة تعليمية وتدريبية';
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('montessori:identity-updated', { detail: prevId }));
+    }
+  } catch {}
+  try {
     const normalizedLang = nextSettings?.language === 'en' ? 'en' : 'ar';
     const normalizedMode = nextSettings?.colorMode === 'dark' ? 'dark' : 'light';
     const payload = {

@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from '../modules/lms/services/identitySyncService';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabaseClient';
 

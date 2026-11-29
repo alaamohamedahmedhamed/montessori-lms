@@ -68,6 +68,12 @@ export function applyPlatformIdentityToDom(identity) {
 }
 
 export async function savePlatformIdentity(nextIdentity) {
+  try {
+    const prevSite = JSON.parse(localStorage.getItem('montessori_site_settings') || '{}');
+    if (nextIdentity?.platformName) prevSite.brandName = nextIdentity.platformName;
+    if (nextIdentity?.officialEmail) prevSite.supportEmail = nextIdentity.officialEmail;
+    localStorage.setItem('montessori_site_settings', JSON.stringify(prevSite));
+  } catch {}
   const before = getPlatformIdentity();
   const clean = {
     name: String(nextIdentity?.name || 'منصة منتسوري').trim(),
