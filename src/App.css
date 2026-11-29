@@ -5539,45 +5539,51 @@ html.theme-dark .google-oauth-pill-btn {
 /* === DESKTOP NAVBAR AUTO-ADAPTIVE BRAND & SEARCH SPACING === */
 @media (min-width: 769px) {
   .site-header .navbar.container {
-    max-width: min(1400px, 97vw) !important;
+    max-width: min(1400px, 98vw) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: clamp(0.85rem, 1.5vw, 1.5rem) !important;
-    padding-inline: clamp(1rem, 1.6vw, 1.75rem) !important;
+    gap: clamp(0.5rem, 1vw, 1.2rem) !important;
+    padding-inline: clamp(0.65rem, 1.3vw, 1.5rem) !important;
+    overflow: visible !important;
   }
   .site-header .navbar .brand {
-    flex: 0 0 auto !important;
-    flex-shrink: 0 !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.65rem !important;
+    gap: 0.55rem !important;
     margin: 0 !important;
     padding: 0 !important;
   }
+  .site-header .navbar .brand .brand-logo-img {
+    height: clamp(30px, 2.8vw, 42px) !important;
+    max-width: clamp(85px, 10vw, 165px) !important;
+  }
   .site-header .navbar .brand-text {
-    font-size: clamp(0.95rem, 1.1vw, 1.12rem) !important;
+    font-size: clamp(0.86rem, 1.05vw, 1.08rem) !important;
     font-weight: 900 !important;
-    max-width: 240px;
+    max-width: clamp(110px, 14vw, 220px) !important;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap !important;
     display: inline-block;
   }
   .site-header .navbar .nav-center {
-    flex: 1 1 auto !important;
+    flex: 1 1 0% !important;
     min-width: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: clamp(0.55rem, 0.95vw, 0.95rem) !important;
+    gap: clamp(0.35rem, 0.75vw, 0.9rem) !important;
     margin: 0 !important;
   }
   .site-header .navbar .nav-center .nav-link,
   .site-header .navbar .nav-center .dropdown-trigger {
     flex: 0 0 auto !important;
     white-space: nowrap !important;
-    padding-inline: 0.35rem !important;
+    padding-inline: 0.3rem !important;
+    font-size: clamp(0.84rem, 0.95vw, 0.96rem) !important;
     font-weight: 800 !important;
   }
   html:not([data-mode="dark"]):not(.theme-dark) .site-header .navbar .brand-text,
@@ -5588,18 +5594,21 @@ html.theme-dark .google-oauth-pill-btn {
     font-weight: 800 !important;
   }
   .site-header .navbar .nav-center .nav-search-container {
-    flex: 1 1 160px !important;
-    min-width: 145px !important;
-    max-width: 235px !important;
-    margin-inline-start: clamp(0.45rem, 0.9vw, 0.95rem) !important;
+    flex: 1 1 100px !important;
+    min-width: 85px !important;
+    max-width: 220px !important;
+    margin-inline-start: clamp(0.25rem, 0.6vw, 0.75rem) !important;
+    margin-inline-end: clamp(0.25rem, 0.6vw, 0.75rem) !important;
   }
   .site-header .navbar .nav-search-input {
     width: 100% !important;
-    padding-inline-start: 2.35rem !important;
-    padding-inline-end: 0.85rem !important;
+    min-width: 0 !important;
+    font-size: 0.82rem !important;
+    padding-inline-start: 2.2rem !important;
+    padding-inline-end: 0.75rem !important;
   }
   .site-header .navbar .nav-search-submit-btn {
-    inset-inline-start: 8px !important;
+    inset-inline-start: 7px !important;
     inset-inline-end: auto !important;
     right: auto !important;
     left: auto !important;
@@ -5609,10 +5618,18 @@ html.theme-dark .google-oauth-pill-btn {
     flex-shrink: 0 !important;
     display: flex !important;
     align-items: center !important;
-    gap: 0.5rem !important;
+    gap: clamp(0.3rem, 0.5vw, 0.5rem) !important;
   }
   .site-header .navbar .nav-actions .btn-subscribe-glow {
     color: #090D16 !important;
     font-weight: 900 !important;
+    padding-inline: clamp(0.55rem, 0.8vw, 0.85rem) !important;
+    font-size: clamp(0.78rem, 0.85vw, 0.88rem) !important;
+  }
+  .site-header .navbar .user-display-name {
+    max-width: 105px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
