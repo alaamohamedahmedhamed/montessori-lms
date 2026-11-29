@@ -522,7 +522,7 @@ export default function AdminPage() {
     <section className="section-container">
       <div className="admin-header-bar">
         <div>
-          <span className="category-badge">لوحة الإدارة</span>
+          <span className="category-badge">{isEn ? 'Admin Dashboard' : 'لوحة الإدارة'}</span>
           <h1 className="article-read-title">{(isEn ? "Manage " : "إدارة ") + getPlatformIdentity(siteSettings).name}</h1>
           <p className="page-subtitle" style={{ margin: 0 }}>
             مرحباً {currentUser?.name || 'مدير المنصة'} —{' '}
