@@ -5374,3 +5374,90 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === COURSES EXACT PREVIEW MATCH (<= 768PX ONLY) END === */
+
+/* === LEARNING PATHS EXACT PREVIEW MATCH (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body section#paths .section-header {
+    margin-bottom: 10px !important;
+  }
+  html body section#paths .section-header h2 {
+    font-size: 1.04rem !important;
+    font-weight: 900 !important;
+    line-height: 1.35 !important;
+    margin: 0 0 3px !important;
+  }
+  html body section#paths .section-header p {
+    font-size: 0.74rem !important;
+    line-height: 1.5 !important;
+    margin: 0 !important;
+  }
+  html body section#paths .path-card-pro {
+    background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%) !important;
+    border: 1.5px solid rgba(37, 99, 235, 0.22) !important;
+    border-radius: 16px !important;
+    padding: 14px 38px !important;
+    gap: 8px !important;
+    text-align: center !important;
+    align-items: center !important;
+    box-shadow: 0 10px 22px -12px rgba(15, 23, 42, 0.14) !important;
+  }
+  html body section#paths .path-card-top {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+  html body section#paths .path-badge-pro,
+  html body section#paths .path-meta-pro {
+    font-size: 0.7rem !important;
+    padding: 3px 9px !important;
+    margin: 0 !important;
+  }
+  html body section#paths .path-title-pro {
+    font-size: 0.94rem !important;
+    font-weight: 900 !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  html body section#paths .path-desc-pro {
+    display: none !important;
+  }
+  html body section#paths .path-actions-pro {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin-top: 2px !important;
+  }
+  html body section#paths .path-toggle-btn-pro {
+    background: rgba(37, 99, 235, 0.1) !important;
+    color: #1D4ED8 !important;
+    -webkit-text-fill-color: #1D4ED8 !important;
+    border: 1px solid rgba(37, 99, 235, 0.26) !important;
+    border-radius: 999px !important;
+    padding: 5px 14px !important;
+    min-height: 32px !important;
+    font-size: 0.74rem !important;
+    font-weight: 800 !important;
+    width: auto !important;
+  }
+  html body section#paths .path-start-btn-pro {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 9px 10px !important;
+    border-radius: 11px !important;
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: none !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 4px 0 #1E3A8A, 0 8px 16px -6px rgba(29, 78, 216, 0.45) !important;
+  }
+}
+/* === LEARNING PATHS EXACT PREVIEW MATCH (<= 768PX ONLY) END === */
