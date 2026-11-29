@@ -4,14 +4,14 @@ export function initMobileCarouselArrows() {
   const LEFT_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
 
   function placeArrows(grid, prevBtn, nextBtn, isPhoto) {
-    const topPx = grid.offsetTop + (isPhoto ? 76 : Math.max(70, Math.round(grid.offsetHeight * 0.46)));
+    const topPx = grid.offsetTop + (isPhoto ? 74 : Math.max(72, Math.round(grid.offsetHeight * 0.48)));
     prevBtn.style.top = topPx + 'px';
     nextBtn.style.top = topPx + 'px';
   }
 
   function attachSideArrows(grid, isPhoto) {
-    if (!grid || grid.dataset.mMasterV5 === '1' || grid.children.length < 2) return;
-    grid.dataset.mMasterV5 = '1';
+    if (!grid || grid.dataset.mmLocked === '1' || grid.children.length < 2) return;
+    grid.dataset.mmLocked = '1';
     grid.classList.add('mm-carousel-track');
     const host = grid.parentElement;
     if (!host) return;
@@ -39,14 +39,14 @@ export function initMobileCarouselArrows() {
     setTimeout(() => placeArrows(grid, prevBtn, nextBtn, isPhoto), 450);
   }
 
-  function enhanceSections() {
+  function applyLockedMobileSpec() {
     if (window.innerWidth > 768) return;
     document.querySelectorAll('.mobile-carousel-arrows, .mca-edge-arrow').forEach((el) => el.remove());
 
-    // 1. Courses & Articles photo carousels (exact edge arrows on photo center)
+    // Courses & Articles: photo edge 3D arrows
     document.querySelectorAll('.courses-grid, .grid-cards').forEach((g) => attachSideArrows(g, true));
 
-    // 2. Auto-detect Learning Paths, Instructors, Certificates sections by their real headings
+    // Auto-target Learning Paths, Instructors, Certificates by their real Arabic headings
     document.querySelectorAll('section, .section-panel').forEach((sec) => {
       const txt = sec.textContent || '';
       if (txt.includes('المسارات التعليمية')) {
@@ -85,8 +85,8 @@ export function initMobileCarouselArrows() {
     });
   }
 
-  enhanceSections();
-  const obs = new MutationObserver(() => enhanceSections());
+  applyLockedMobileSpec();
+  const obs = new MutationObserver(() => applyLockedMobileSpec());
   obs.observe(document.body, { childList: true, subtree: true });
-  window.addEventListener('resize', enhanceSections);
+  window.addEventListener('resize', applyLockedMobileSpec);
 }

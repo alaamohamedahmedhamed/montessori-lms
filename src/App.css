@@ -4358,7 +4358,7 @@ html.theme-dark .google-oauth-pill-btn {
 }
 /* === GOOGLE OAUTH PILL BUTTON (STYLE 2) END === */
 
-/* === MOBILE MASTERPIECE FINAL (EXACT PREVIEW MATCH — STRICTLY <= 768PX) START === */
+/* === LOCKED MOBILE PREVIEW SPEC (100% MATCH TO APPROVED PREVIEW — <= 768PX ONLY) START === */
 .mobile-bottom-nav,
 .mm-edge-arrow,
 .mm-path-toggle {
@@ -4371,10 +4371,10 @@ html.theme-dark .google-oauth-pill-btn {
     overflow-x: clip !important;
   }
   body {
-    padding-bottom: 70px !important;
+    padding-bottom: 68px !important;
   }
 
-  /* 1. Clean Mobile Header (Zero cutoff) */
+  /* 1. Single-Row Mobile Header (Zero Cutoff) */
   header .cart-btn,
   header .nav-cart-btn,
   header a[href="/cart"],
@@ -4396,13 +4396,13 @@ html.theme-dark .google-oauth-pill-btn {
   }
   .navbar a[href="/admin"],
   .navbar button[class*="admin"] {
-    padding: 6px 10px !important;
-    font-size: 0.76rem !important;
+    padding: 6px 11px !important;
+    font-size: 0.74rem !important;
     min-height: 34px !important;
     white-space: nowrap !important;
   }
 
-  /* 2. TRUE Edge-to-Edge Full Width (ZERO wasted side gutters!) */
+  /* 2. Edge-to-Edge Full Width Containers (Zero Wasted Side Margins) */
   main, section, .section-panel, .courses-section, .container, .section-panel .container {
     padding-left: 4px !important;
     padding-right: 4px !important;
@@ -4418,7 +4418,7 @@ html.theme-dark .google-oauth-pill-btn {
     border-radius: 16px !important;
   }
 
-  /* 3. HERO: Paired 3D Buttons + Pure Unobstructed Photo + Dark 1-Line Caption Bar Below */
+  /* 3. HERO: Paired 3D Buttons + Pure Photo + Dark 1-Line Caption Bar Below */
   .hero-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -4429,10 +4429,10 @@ html.theme-dark .google-oauth-pill-btn {
   .hero-actions a {
     width: 100% !important;
     padding: 9px 6px !important;
-    font-size: 0.8rem !important;
+    font-size: 0.78rem !important;
     white-space: nowrap !important;
     justify-content: center !important;
-    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2), 0 8px 16px -6px rgba(29, 78, 216, 0.4) !important;
+    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2), 0 8px 16px -6px rgba(29, 78, 216, 0.42) !important;
   }
   .hero-slide-link-pill {
     display: none !important;
@@ -4448,7 +4448,7 @@ html.theme-dark .google-oauth-pill-btn {
   .hero-slider-image {
     position: static !important;
     width: 100% !important;
-    height: 156px !important;
+    height: 150px !important;
     object-fit: cover !important;
     display: block !important;
   }
@@ -4461,7 +4461,7 @@ html.theme-dark .google-oauth-pill-btn {
   }
   .hero-slider-overlay h2,
   .hero-slider-overlay h3 {
-    font-size: 0.86rem !important;
+    font-size: 0.84rem !important;
     line-height: 1.4 !important;
     margin: 0 !important;
     color: #FFFFFF !important;
@@ -4472,20 +4472,20 @@ html.theme-dark .google-oauth-pill-btn {
   .hero-slider-wrapper button[class*="dot"],
   .hero-slider-dots button,
   .hero-dots button {
-    height: 7px !important;
-    min-height: 7px !important;
-    max-height: 7px !important;
-    width: 7px !important;
+    height: 6px !important;
+    min-height: 6px !important;
+    max-height: 6px !important;
+    width: 6px !important;
     padding: 0 !important;
     border-radius: 999px !important;
   }
   .hero-slider-wrapper button[class*="dot"].active,
   .hero-slider-dots button.active,
   .hero-dots button.active {
-    width: 22px !important;
+    width: 20px !important;
   }
 
-  /* 4. COURSES FILTERS: Full-width search + 3 inline selects on 1 row */
+  /* 4. COURSES FILTERS: Full-Width Search + 3 Inline Dropdowns */
   .courses-filter-bar,
   .filter-bar {
     display: grid !important;
@@ -4501,20 +4501,20 @@ html.theme-dark .google-oauth-pill-btn {
     width: 100% !important;
     min-height: 38px !important;
     padding: 8px 12px !important;
-    font-size: 0.82rem !important;
+    font-size: 0.8rem !important;
   }
   .courses-filter-bar select,
   .filter-bar select {
     width: 100% !important;
     min-width: 0 !important;
     min-height: 35px !important;
-    padding: 5px 2px !important;
+    padding: 6px 2px !important;
     font-size: 0.67rem !important;
     font-weight: 800 !important;
     text-align: center !important;
   }
 
-  /* 5. FULL-WIDTH 100% SWIPE CAROUSELS (Courses, Articles, Learning Paths) */
+  /* 5. FULL-WIDTH 100% SWIPE TRACKS (Courses, Articles, Learning Paths) */
   .mm-carousel-track,
   .courses-grid,
   .grid-cards {
@@ -4545,7 +4545,7 @@ html.theme-dark .google-oauth-pill-btn {
     box-sizing: border-box !important;
   }
 
-  /* Course Card Footer: 50% / 50% buttons inside card (ZERO overflow) */
+  /* Course Card Footer: 50%/50% Equal Buttons Inside Card */
   .course-card {
     padding: 12px !important;
     overflow: hidden !important;
@@ -4572,7 +4572,7 @@ html.theme-dark .google-oauth-pill-btn {
     justify-content: center !important;
   }
 
-  /* 6. 3D SCULPTED FLOATING EDGE ARROWS (LEFT & RIGHT ON SLIDE EDGES!) */
+  /* 6. 3D SCULPTED FLOATING EDGE ARROWS (LEFT & RIGHT ON SLIDE EDGES) */
   .mm-edge-host {
     position: relative !important;
   }
@@ -4602,7 +4602,7 @@ html.theme-dark .google-oauth-pill-btn {
   .mm-edge-arrow.mm-right { right: 2px !important; }
   .mm-edge-arrow.mm-left { left: 2px !important; }
 
-  /* 7. LEARNING PATHS: Collapsed by Default + Safe Padding for Side Arrows */
+  /* 7. LEARNING PATHS: Collapsed by Default + Safe Side Padding */
   .mm-paths-sec .mm-carousel-track > * {
     padding-left: 38px !important;
     padding-right: 38px !important;
@@ -4626,12 +4626,12 @@ html.theme-dark .google-oauth-pill-btn {
     border: 1px solid rgba(37, 99, 235, 0.3) !important;
     background: rgba(37, 99, 235, 0.1) !important;
     color: #1D4ED8 !important;
-    font-size: 0.76rem !important;
+    font-size: 0.74rem !important;
     font-weight: 800 !important;
     cursor: pointer !important;
   }
 
-  /* 8. CERTIFICATES SECTION: Full Width + 2 Main Buttons Side-by-Side */
+  /* 8. CERTIFICATES: Full Width + 2 Main Buttons Side-by-Side */
   .mm-cert-sec .mm-cert-btns {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -4651,7 +4651,7 @@ html.theme-dark .google-oauth-pill-btn {
     grid-column: 1 / -1 !important;
   }
 
-  /* 9. Admin Dashboard on Mobile: stack cleanly + scrollable tables */
+  /* 9. Admin Dashboard & Tables on Mobile */
   .admin-layout, .admin-shell, .admin-grid, .admin-main-layout {
     display: flex !important;
     flex-direction: column !important;
@@ -4669,11 +4669,11 @@ html.theme-dark .google-oauth-pill-btn {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* 10. Compact Floating WhatsApp above Bottom Bar */
+  /* 10. Floating WhatsApp safely above Bottom Bar */
   .whatsapp-float,
   [class*="whatsapp-float"],
   [class*="wa-float"] {
-    bottom: 70px !important;
+    bottom: 68px !important;
     left: 10px !important;
     right: auto !important;
     padding: 8px 11px !important;
@@ -4682,7 +4682,7 @@ html.theme-dark .google-oauth-pill-btn {
     z-index: 950 !important;
   }
 
-  /* 11. Fixed Native Mobile Bottom Bar */
+  /* 11. Fixed Native Bottom Nav Bar (60px) */
   .mobile-bottom-nav {
     display: grid !important;
     grid-template-columns: repeat(4, 1fr);
@@ -4727,4 +4727,4 @@ html.theme-dark .google-oauth-pill-btn {
     line-height: 1;
   }
 }
-/* === MOBILE MASTERPIECE FINAL (EXACT PREVIEW MATCH — STRICTLY <= 768PX) END === */
+/* === LOCKED MOBILE PREVIEW SPEC (100% MATCH TO APPROVED PREVIEW — <= 768PX ONLY) END === */
