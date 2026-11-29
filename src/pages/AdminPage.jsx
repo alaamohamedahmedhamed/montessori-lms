@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from '../modules/lms/services/identitySyncService';
 import WhatsAppContactBar from '../modules/lms/admin/WhatsAppContactBar';
 import {useMemo, useState, useEffect} from 'react';
 import { Link } from 'react-router-dom';
@@ -70,7 +71,7 @@ function SiteSettingsForm({ siteSettings, canManageSettings, currentUser, onSave
 
       <form onSubmit={handleSubmit} className="editor-form">
         <div className="editor-grid-2">
-          <div className="form-group">
+          <div style={{ display: "none" }} className="form-group">
             <label htmlFor="site-name">اسم المنصة (يظهر في الهيدر وملفات PDF)</label>
             <input
               id="site-name"
@@ -84,7 +85,7 @@ function SiteSettingsForm({ siteSettings, canManageSettings, currentUser, onSave
             />
           </div>
 
-          <div className="form-group">
+          <div style={{ display: "none" }} className="form-group">
             <label htmlFor="site-email">البريد الرسمي للمنصة</label>
             <input
               id="site-email"
@@ -100,7 +101,7 @@ function SiteSettingsForm({ siteSettings, canManageSettings, currentUser, onSave
           </div>
         </div>
 
-        <div className="form-group">
+        <div style={{ display: "none" }} className="form-group">
           <label htmlFor="site-tagline">الشعار الوصفي للمنصة (Tagline)</label>
           <input
             id="site-tagline"
