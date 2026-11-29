@@ -4541,3 +4541,206 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === MOBILE DESIGN 1 (COURSERA/UDEMY APP STYLE — STRICTLY <= 768PX) END === */
+
+/* === MOBILE POLISH V2 (CAROUSELS + ARROWS + COMPACT FILTERS — STRICTLY <= 768PX) START === */
+.mobile-carousel-arrows {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  /* A. Clean Mobile Header: hide redundant top Cart icon (already in Bottom Bar) so nothing gets clipped */
+  .navbar .cart-btn,
+  .navbar .nav-cart-btn,
+  .navbar a[href="/cart"],
+  header .cart-btn,
+  header a[href="/cart"] {
+    display: none !important;
+  }
+  .navbar-inner, .nav-inner, header .container {
+    gap: 8px !important;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+  .navbar .brand {
+    gap: 7px !important;
+    min-width: 0;
+  }
+  .navbar .brand .brand-logo-img {
+    height: 30px !important;
+    max-width: 115px !important;
+  }
+  .navbar .brand-text {
+    font-size: 0.9rem !important;
+    white-space: nowrap;
+  }
+  .navbar .admin-nav-btn,
+  .navbar a[href="/admin"],
+  .navbar button[class*="admin"] {
+    padding: 6px 10px !important;
+    font-size: 0.76rem !important;
+    min-height: 34px !important;
+    white-space: nowrap !important;
+  }
+
+  /* B. Hero Slider on Mobile: hide floating blue link pill over image + sleek small dots */
+  .hero-slider a[class*="pill"],
+  .hero-slider a[class*="badge"],
+  .hero-slider a[class*="link"],
+  .hero-slider button[class*="pill"],
+  .hero-slider button[class*="badge"],
+  .hero-media a,
+  .hero-slide-link,
+  .hero-card-link,
+  .slide-cta-pill {
+    display: none !important;
+  }
+  .hero-slider .slider-dot,
+  .hero-dots button,
+  .slider-dots button,
+  .carousel-dots button,
+  .hero .hero-slider-dots, .hero-section .hero-slider-dots, .hero-slider-dots, .hero .hero-dot, .hero-section .hero-dot, .hero-dot {
+    height: 7px !important;
+    min-height: 7px !important;
+    max-height: 7px !important;
+    width: 7px !important;
+    border-radius: 999px !important;
+    padding: 0 !important;
+  }
+  .hero-slider .slider-dot.active,
+  .hero-dots button.active,
+  .slider-dots button.active,
+  .carousel-dots button.active {
+    width: 22px !important;
+  }
+
+  /* C. Compact, 100% readable Courses Filter Bar (Search full-width + selects neatly wrapped) */
+  .courses-filters,
+  .course-filters,
+  .filters-bar,
+  .courses-toolbar,
+  .courses-filter-bar, .filter-bar {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 0 14px !important;
+  }
+  .courses-filters input,
+  .course-filters input,
+  .filters-bar input,
+  .courses-toolbar input {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    font-size: 0.85rem !important;
+  }
+  .courses-filters select,
+  .course-filters select,
+  .filters-bar select,
+  .courses-toolbar select {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 38px !important;
+    padding: 7px 10px !important;
+    font-size: 0.8rem !important;
+  }
+  .courses-filters select:last-of-type,
+  .course-filters select:last-of-type,
+  .filters-bar select:last-of-type {
+    grid-column: 1 / -1;
+  }
+
+  /* D. Tight clean side padding on mobile containers (zero wasted margins) */
+  .section-panel,
+  .courses-section,
+  .articles-section {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    margin-left: 6px !important;
+    margin-right: 6px !important;
+    border-radius: 18px !important;
+  }
+
+  /* E. Horizontal Swipe Carousel + Left/Right Arrows for Courses & Articles on Mobile ONLY */
+  .courses-grid,
+  .articles-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 12px !important;
+    padding: 4px 2px 12px !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+  .courses-grid::-webkit-scrollbar,
+  .articles-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+  .courses-grid > *,
+  .articles-grid > * {
+    flex: 0 0 88% !important;
+    min-width: 88% !important;
+    max-width: 88% !important;
+    scroll-snap-align: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Fix Course Card Footer Buttons: equal 2-column grid inside card (ZERO overflow!) */
+  .course-card-foot {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+    align-items: center !important;
+  }
+  .course-card-foot .course-price,
+  .course-card-foot > span:first-child {
+    grid-column: 1 / -1 !important;
+    text-align: right !important;
+  }
+  .course-card-foot button,
+  .course-card-foot a {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 6px !important;
+    font-size: 0.8rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile Carousel Left/Right Arrows Bar */
+  .mobile-carousel-arrows {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 6px 0 4px;
+  }
+  .mobile-carousel-arrows .mca-btn {
+    background: #FFFFFF !important;
+    color: #1E3A8A !important;
+    border: 1.5px solid rgba(37, 99, 235, 0.25) !important;
+    border-radius: 999px !important;
+    padding: 7px 16px !important;
+    min-height: 36px !important;
+    font-size: 0.8rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.16) !important;
+    cursor: pointer;
+  }
+  html[data-mode="dark"] .mobile-carousel-arrows .mca-btn,
+  html.theme-dark .mobile-carousel-arrows .mca-btn {
+    background: #172540 !important;
+    color: #F8FAFC !important;
+    border-color: rgba(96, 165, 250, 0.35) !important;
+  }
+}
+/* === MOBILE POLISH V2 (CAROUSELS + ARROWS + COMPACT FILTERS — STRICTLY <= 768PX) END === */

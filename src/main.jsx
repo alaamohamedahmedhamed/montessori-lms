@@ -1,3 +1,4 @@
+import { initMobileCarouselArrows } from './utils/mobileCarouselArrows';
 import { initAdminSmartTooltips } from './utils/adminSmartTooltips';
 import { initAutoThemeAndLangWatcher } from './utils/themeAndLangSync';
 import { StrictMode } from 'react'
@@ -14,3 +15,5 @@ createRoot(document.getElementById('root')).render(
 initAutoThemeAndLangWatcher();
 
 initAdminSmartTooltips();
+
+initMobileCarouselArrows();
