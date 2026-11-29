@@ -25,6 +25,12 @@ export default function ArticleCard({ article, showStatus = false }) {
 
   return (
     <article className="card article-card inner-card" style={{ borderTopColor: accentBorderColor }}>
+      <div className="article-mobile-cover" aria-hidden="true">
+        {(article?.image_url || article?.cover_image) && (
+          <img src={article.image_url || article.cover_image} alt={article?.title || ''} className="amc-img" />
+        )}
+        {article?.category && <span className="amc-pill">{article.category}</span>}
+      </div>
       {normalized.coverImage && (
         <div className="article-card-cover">
           <img src={normalized.coverImage} alt={normalized.title} loading="lazy" />

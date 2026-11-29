@@ -4,7 +4,8 @@ export function initMobileCarouselArrows() {
   const LEFT_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>';
 
   function placeArrows(grid, prevBtn, nextBtn, isPhoto) {
-    const topPx = grid.offsetTop + (isPhoto ? 82 : Math.max(85, Math.round(grid.offsetHeight * 0.44)));
+    const isArt = grid.classList.contains('grid-cards');
+    const topPx = grid.offsetTop + (isArt ? 67 : (isPhoto ? 82 : Math.max(85, Math.round(grid.offsetHeight * 0.44))));
     prevBtn.style.top = topPx + 'px';
     nextBtn.style.top = topPx + 'px';
   }
