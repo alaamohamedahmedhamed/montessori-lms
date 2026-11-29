@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from '../modules/lms/services/identitySyncService';
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -44,19 +45,39 @@ export default function Footer({ siteSettings = {} }) {
   const txt = getUiText(lang);
   const brandName =
     lang === 'en' ? txt.brandName : siteSettings?.brandName || txt.brandName;
+  const [identityTick, setIdentityTick] = useState(0);
+  useEffect(() => {
+    const onIdChange = () => setIdentityTick((t) => t + 1);
+    window.addEventListener('montessori:identity-updated', onIdChange);
+    window.addEventListener('montessori-settings-updated', onIdChange);
+    window.addEventListener('storage', onIdChange);
+    return () => {
+      window.removeEventListener('montessori:identity-updated', onIdChange);
+      window.removeEventListener('montessori-settings-updated', onIdChange);
+      window.removeEventListener('storage', onIdChange);
+    };
+  }, []);
+  const platformIdentity = getPlatformIdentity(typeof siteSettings !== 'undefined' ? siteSettings : {});
+  const showBrandLogo = platformIdentity.displayMode !== 'name_only' && platformIdentity.displayMode !== 'none';
+  const showBrandName = platformIdentity.displayMode !== 'logo_only' && platformIdentity.displayMode !== 'none';
+  const effectiveBrandName = (lang !== 'en' && platformIdentity.platformName) ? platformIdentity.platformName : brandName;
   const about =
     lang === 'en' ? txt.footerAbout : siteSettings?.footerAbout || txt.footerAbout;
   const whatsappNumber = siteSettings?.whatsappNumber || '201027327095';
   const whatsappDisplay = siteSettings?.whatsappDisplay || '01027327095';
-  const email = siteSettings?.supportEmail || 'info@montessori.com';
+  const email = platformIdentity.officialEmail || siteSettings?.supportEmail || 'info@montessori.com';
 
   return (
     <footer id="footer-contact" className="site-footer edraak-footer">
       <div className="container footer-inner-grid">
         <div className="footer-col-brand">
           <div className="footer-brand">
-            <span className="brand-mark">م</span>
-            <span>{brandName}</span>
+            {showBrandLogo && (platformIdentity.logoUrl ? (
+                <img src={platformIdentity.logoUrl} alt={effectiveBrandName} className="brand-logo-img" style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 10 }} />
+              ) : (
+                <span className="brand-mark">م</span>
+              ))}
+              {showBrandName && <span>{effectiveBrandName}</span>}
           </div>
           <p className="footer-about">{about}</p>
         </div>
@@ -129,7 +150,7 @@ export default function Footer({ siteSettings = {} }) {
       <div className="footer-bottom">
         <div className="container footer-bottom-bar">
           <span>
-            © {new Date().getFullYear()} {brandName} — {txt.rights}
+            © {new Date().getFullYear()} {effectiveBrandName} — {txt.rights}
           </span>
           <span>
             {lang === 'en'

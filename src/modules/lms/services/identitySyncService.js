@@ -64,6 +64,7 @@ export function applyPlatformIdentityToDom(identity) {
   document.title = identity.tagline ? `${name} | ${identity.tagline}` : name;
   document.documentElement.setAttribute('data-brand-mode', identity.displayMode || 'both');
   window.dispatchEvent(new CustomEvent('montessori:identity-updated', { detail: identity }));
+    window.dispatchEvent(new CustomEvent('montessori-settings-updated'));
 }
 
 export async function savePlatformIdentity(nextIdentity) {

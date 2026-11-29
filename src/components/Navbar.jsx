@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from '../modules/lms/services/identitySyncService';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
@@ -401,6 +402,22 @@ export default function Navbar({
   const txt = getUiText(language);
   const brandName =
     language === 'en' ? txt.brandName : siteSettings?.brandName || txt.brandName;
+  const [identityTick, setIdentityTick] = useState(0);
+  useEffect(() => {
+    const onIdChange = () => setIdentityTick((t) => t + 1);
+    window.addEventListener('montessori:identity-updated', onIdChange);
+    window.addEventListener('montessori-settings-updated', onIdChange);
+    window.addEventListener('storage', onIdChange);
+    return () => {
+      window.removeEventListener('montessori:identity-updated', onIdChange);
+      window.removeEventListener('montessori-settings-updated', onIdChange);
+      window.removeEventListener('storage', onIdChange);
+    };
+  }, []);
+  const platformIdentity = getPlatformIdentity(typeof siteSettings !== 'undefined' ? siteSettings : {});
+  const showBrandLogo = platformIdentity.displayMode !== 'name_only' && platformIdentity.displayMode !== 'none';
+  const showBrandName = platformIdentity.displayMode !== 'logo_only' && platformIdentity.displayMode !== 'none';
+  const effectiveBrandName = (lang !== 'en' && platformIdentity.platformName) ? platformIdentity.platformName : brandName;
 
   const handleToggleMode = () => {
     const nextMode = colorMode === 'dark' ? 'light' : 'dark';
@@ -496,8 +513,12 @@ export default function Navbar({
             className="brand"
             style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
           >
+            {showBrandLogo && (platformIdentity.logoUrl ? (
+            <img src={platformIdentity.logoUrl} alt={effectiveBrandName} className="brand-logo-img" style={{ width: 38, height: 38, objectFit: 'contain', borderRadius: 10 }} />
+          ) : (
             <span className="brand-mark">م</span>
-            <span className="brand-text">{brandName}</span>
+          ))}
+          {showBrandName && <span className="brand-text">{effectiveBrandName}</span>}
           </button>
 
           <div className={`nav-center ${mobileMenuOpen ? 'open' : ''}`}>
