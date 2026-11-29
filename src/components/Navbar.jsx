@@ -457,7 +457,7 @@ export default function Navbar({
     if (window.location.pathname !== '/') {
       window.location.assign('/');
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.location.hash) window.history.replaceState(null, '', '/'); window.scrollTo({ top: 0, behavior: 'smooth' });
       const heroEl = document.getElementById('hero');
       if (heroEl) { heroEl.classList.remove('nav-section-pulse'); void heroEl.offsetWidth; heroEl.classList.add('nav-section-pulse'); }
     }
@@ -477,9 +477,9 @@ export default function Navbar({
     setActiveNav(hashId === 'why-us' ? 'about' : 'categories');
     if (hashId) {
       if (window.location.pathname !== '/') {
-        window.location.assign(`/#${hashId}`);
+        try { sessionStorage.setItem('montessori_scroll_target', hashId); } catch {} window.location.assign('/');
       } else {
-        jumpToSectionWith3D(hashId);
+        jumpToSectionWith3D(hashId); if (window.location.hash) window.history.replaceState(null, '', '/');
       }
       return;
     }
