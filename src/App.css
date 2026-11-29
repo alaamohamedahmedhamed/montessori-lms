@@ -4382,20 +4382,20 @@ html.theme-dark .google-oauth-pill-btn {
   .navbar .nav-cart-btn {
     display: none !important;
   }
-  .navbar, header.navbar, header {
+  html body .navbar, html body header.navbar, html body header {
     padding-left: 10px !important;
     padding-right: 10px !important;
   }
-  .navbar .brand .brand-logo-img {
+  html body .navbar .brand .brand-logo-img {
     height: 30px !important;
     max-width: 115px !important;
   }
-  .navbar .brand-text {
+  html body .navbar .brand-text {
     font-size: 0.9rem !important;
     white-space: nowrap !important;
   }
-  .navbar a[href="/admin"],
-  .navbar button[class*="admin"] {
+  html body .navbar a[href="/admin"],
+  html body .navbar button[class*="admin"] {
     padding: 6px 11px !important;
     font-size: 0.74rem !important;
     min-height: 34px !important;
@@ -4403,7 +4403,12 @@ html.theme-dark .google-oauth-pill-btn {
   }
 
   /* 2. Edge-to-Edge Full Width Containers (Zero Wasted Side Margins) */
-  main, section, .section-panel, .courses-section, .container, .section-panel .container {
+  html body main,
+  html body section,
+  html body .section-panel,
+  html body .courses-section,
+  html body .container,
+  html body .section-panel .container {
     padding-left: 4px !important;
     padding-right: 4px !important;
     margin-left: 0 !important;
@@ -4412,21 +4417,21 @@ html.theme-dark .google-oauth-pill-btn {
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
-  .section-panel {
+  html body .section-panel {
     padding-top: 14px !important;
     padding-bottom: 14px !important;
     border-radius: 16px !important;
   }
 
   /* 3. HERO: Paired 3D Buttons + Pure Photo + Dark 1-Line Caption Bar Below */
-  .hero-actions {
+  html body .hero-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  .hero-actions button,
-  .hero-actions a {
+  html body .hero-actions button,
+  html body .hero-actions a {
     width: 100% !important;
     padding: 9px 6px !important;
     font-size: 0.78rem !important;
@@ -4434,10 +4439,10 @@ html.theme-dark .google-oauth-pill-btn {
     justify-content: center !important;
     box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2), 0 8px 16px -6px rgba(29, 78, 216, 0.42) !important;
   }
-  .hero-slide-link-pill {
+  html body .hero-slide-link-pill {
     display: none !important;
   }
-  .hero-slider-card {
+  html body .hero-slider-card {
     display: flex !important;
     flex-direction: column !important;
     height: auto !important;
@@ -4445,33 +4450,33 @@ html.theme-dark .google-oauth-pill-btn {
     border-radius: 16px !important;
     overflow: hidden !important;
   }
-  .hero-slider-image {
+  html body .hero-slider-image {
     position: static !important;
     width: 100% !important;
     height: 150px !important;
     object-fit: cover !important;
     display: block !important;
   }
-  .hero-slider-overlay {
+  html body .hero-slider-overlay {
     position: static !important;
     width: 100% !important;
     background: #0F172A !important;
     padding: 10px 12px !important;
     text-align: center !important;
   }
-  .hero-slider-overlay h2,
-  .hero-slider-overlay h3 {
+  html body .hero-slider-overlay h2,
+  html body .hero-slider-overlay h3 {
     font-size: 0.84rem !important;
     line-height: 1.4 !important;
     margin: 0 !important;
     color: #FFFFFF !important;
   }
-  .hero-slider-overlay p {
+  html body .hero-slider-overlay p {
     display: none !important;
   }
-  .hero-slider-wrapper button[class*="dot"],
-  .hero-slider-dots button,
-  .hero-dots button {
+  html body .hero-slider-wrapper button[class*="dot"],
+  html body .hero-slider-dots button,
+  html body .hero-dots button {
     height: 6px !important;
     min-height: 6px !important;
     max-height: 6px !important;
@@ -4479,15 +4484,15 @@ html.theme-dark .google-oauth-pill-btn {
     padding: 0 !important;
     border-radius: 999px !important;
   }
-  .hero-slider-wrapper button[class*="dot"].active,
-  .hero-slider-dots button.active,
-  .hero-dots button.active {
+  html body .hero-slider-wrapper button[class*="dot"].active,
+  html body .hero-slider-dots button.active,
+  html body .hero-dots button.active {
     width: 20px !important;
   }
 
   /* 4. COURSES FILTERS: Full-Width Search + 3 Inline Dropdowns */
-  .courses-filter-bar,
-  .filter-bar {
+  html body .courses-filter-bar,
+  html body .filter-bar {
     display: grid !important;
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     gap: 5px !important;
@@ -4495,16 +4500,16 @@ html.theme-dark .google-oauth-pill-btn {
     margin: 0 0 10px !important;
     padding: 0 !important;
   }
-  .courses-filter-bar input,
-  .filter-bar input {
+  html body .courses-filter-bar input,
+  html body .filter-bar input {
     grid-column: 1 / -1 !important;
     width: 100% !important;
     min-height: 38px !important;
     padding: 8px 12px !important;
     font-size: 0.8rem !important;
   }
-  .courses-filter-bar select,
-  .filter-bar select {
+  html body .courses-filter-bar select,
+  html body .filter-bar select {
     width: 100% !important;
     min-width: 0 !important;
     min-height: 35px !important;
@@ -4515,9 +4520,9 @@ html.theme-dark .google-oauth-pill-btn {
   }
 
   /* 5. FULL-WIDTH 100% SWIPE TRACKS (Courses, Articles, Learning Paths) */
-  .mm-carousel-track,
-  .courses-grid,
-  .grid-cards {
+  html body .mm-carousel-track,
+  html body .courses-grid,
+  html body .grid-cards {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -4534,9 +4539,9 @@ html.theme-dark .google-oauth-pill-btn {
   .grid-cards::-webkit-scrollbar {
     display: none !important;
   }
-  .mm-carousel-track > *,
-  .courses-grid > *,
-  .grid-cards > * {
+  html body .mm-carousel-track > *,
+  html body .courses-grid > *,
+  html body .grid-cards > * {
     flex: 0 0 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
@@ -4546,24 +4551,24 @@ html.theme-dark .google-oauth-pill-btn {
   }
 
   /* Course Card Footer: 50%/50% Equal Buttons Inside Card */
-  .course-card {
+  html body .course-card {
     padding: 12px !important;
     overflow: hidden !important;
   }
-  .course-card-foot {
+  html body .course-card-foot {
     display: flex !important;
     flex-direction: column !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  .course-foot-actions {
+  html body .course-foot-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  .course-foot-actions button,
-  .course-foot-actions a {
+  html body .course-foot-actions button,
+  html body .course-foot-actions a {
     width: 100% !important;
     min-width: 0 !important;
     padding: 9px 6px !important;

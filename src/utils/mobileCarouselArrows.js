@@ -43,10 +43,8 @@ export function initMobileCarouselArrows() {
     if (window.innerWidth > 768) return;
     document.querySelectorAll('.mobile-carousel-arrows, .mca-edge-arrow').forEach((el) => el.remove());
 
-    // Courses & Articles: photo edge 3D arrows
     document.querySelectorAll('.courses-grid, .grid-cards').forEach((g) => attachSideArrows(g, true));
 
-    // Auto-target Learning Paths, Instructors, Certificates by their real Arabic headings
     document.querySelectorAll('section, .section-panel').forEach((sec) => {
       const txt = sec.textContent || '';
       if (txt.includes('المسارات التعليمية')) {
