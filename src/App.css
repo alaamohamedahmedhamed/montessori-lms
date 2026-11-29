@@ -4312,3 +4312,48 @@ html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-link:hover {
   color: #1D4ED8 !important;
 }
 /* === SIDEBAR BLUE HOVER + HEADER DARK BLACK TEXT END === */
+
+/* === GOOGLE OAUTH PILL BUTTON (STYLE 2) START === */
+.google-oauth-pill-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  color: #0F172A !important;
+  border: 1.5px solid rgba(37, 99, 235, 0.24) !important;
+  font-size: 0.96rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.28);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.google-oauth-pill-btn:hover {
+  border-color: #2563EB !important;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.38);
+}
+.google-oauth-pill-btn:active {
+  transform: translateY(0);
+}
+.google-oauth-pill-btn .google-icon-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+html[data-mode="dark"] .google-oauth-pill-btn,
+html.theme-dark .google-oauth-pill-btn {
+  background: linear-gradient(180deg, #1E293B 0%, #172540 100%) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(96, 165, 250, 0.38) !important;
+}
+/* === GOOGLE OAUTH PILL BUTTON (STYLE 2) END === */
