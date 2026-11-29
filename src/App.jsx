@@ -1,3 +1,4 @@
+import MobileBottomNav from './components/MobileBottomNav';
 import { Suspense, lazy } from 'react';
 import { useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
@@ -151,7 +152,8 @@ export default function App() {
           <Footer />
           <FloatingWhatsApp />
         </div>
-      </BrowserRouter>
+        <MobileBottomNav />
+    </BrowserRouter>
     </PlatformProvider>
   );
 }
