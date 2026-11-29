@@ -4358,8 +4358,10 @@ html.theme-dark .google-oauth-pill-btn {
 }
 /* === GOOGLE OAUTH PILL BUTTON (STYLE 2) END === */
 
-/* === MOBILE DESIGN 1 (COURSERA/UDEMY APP STYLE — STRICTLY <= 768PX) START === */
-.mobile-bottom-nav {
+/* === MOBILE MASTERPIECE FINAL (EXACT PREVIEW MATCH — STRICTLY <= 768PX) START === */
+.mobile-bottom-nav,
+.mm-edge-arrow,
+.mm-path-toggle {
   display: none;
 }
 
@@ -4368,391 +4370,55 @@ html.theme-dark .google-oauth-pill-btn {
     max-width: 100vw !important;
     overflow-x: clip !important;
   }
-
   body {
-    padding-bottom: 76px !important;
+    padding-bottom: 70px !important;
   }
 
-  img, video, iframe, svg {
-    max-width: 100%;
-  }
-
-  /* 1. Clean balanced Mobile Navbar */
-  .navbar, header.navbar, header {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    max-width: 100vw !important;
-  }
-  .navbar .brand .brand-logo-img {
-    height: 34px !important;
-    max-width: 135px !important;
-  }
-  .navbar .brand-text {
-    font-size: 0.96rem !important;
-  }
-
-  /* 2. Prevent overlapping sections, grids & cards */
-  .section-panel,
-  .hero-section,
-  .hero-container,
-  .courses-section,
-  .articles-section,
-  .footer-container,
-  .login-card,
-  .checkout-container {
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  .courses-grid,
-  .articles-grid,
-  .features-grid,
-  .instructors-grid,
-  .footer-grid,
-  .checkout-grid {
-    grid-template-columns: 1fr !important;
-    gap: 14px !important;
-  }
-
-  .course-card,
-  .article-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  .course-card-foot {
-    flex-wrap: wrap !important;
-    gap: 8px !important;
-  }
-
-  /* Readable balanced headings & comfortable 44px touch targets */
-  h1 { font-size: clamp(1.45rem, 6vw, 1.9rem) !important; line-height: 1.38 !important; }
-  h2 { font-size: clamp(1.2rem, 5vw, 1.55rem) !important; line-height: 1.4 !important; }
-  button, a.btn, input, select {
-    min-height: 40px;
-  }
-
-  /* 3. Admin Dashboard on Mobile: stack cleanly, 2-col KPIs, smooth scrollable tables */
-  .admin-layout,
-  .admin-shell,
-  .admin-grid,
-  .admin-main-layout {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 14px !important;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-  }
-
-  .admin-sidebar,
-  .admin-sidebar-nav,
-  aside.admin-sidebar {
-    width: 100% !important;
-    max-width: 100% !important;
-    position: static !important;
-    height: auto !important;
-  }
-
-  .admin-kpi-grid,
-  .kpi-grid,
-  .stats-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 10px !important;
-  }
-
-  table {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* 4. Compact Floating WhatsApp safely above Bottom Bar (never overlaps text/buttons) */
-  .whatsapp-float,
-  a[href*="wa.me"].floating,
-  button.whatsapp-float,
-  [class*="whatsapp-float"],
-  [class*="wa-float"] {
-    bottom: 76px !important;
-    left: 12px !important;
-    right: auto !important;
-    padding: 9px 12px !important;
-    font-size: 0.78rem !important;
-    border-radius: 999px !important;
-    z-index: 950 !important;
-  }
-
-  /* 5. Native Coursera/Udemy Mobile Bottom Navigation Bar */
-  .mobile-bottom-nav {
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 64px;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(15, 23, 42, 0.1);
-    box-shadow: 0 -8px 24px -10px rgba(15, 23, 42, 0.18);
-    z-index: 999;
-    padding: 4px 6px env(safe-area-inset-bottom, 6px);
-  }
-  html[data-mode="dark"] .mobile-bottom-nav,
-  html.theme-dark .mobile-bottom-nav {
-    background: rgba(15, 23, 42, 0.96);
-    border-top-color: rgba(255, 255, 255, 0.12);
-  }
-  .mobile-bottom-nav .mbn-item {
-    border: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    min-height: 48px !important;
-    padding: 4px 2px !important;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    color: #64748B;
-    cursor: pointer;
-  }
-  html[data-mode="dark"] .mobile-bottom-nav .mbn-item,
-  html.theme-dark .mobile-bottom-nav .mbn-item {
-    color: #94A3B8;
-  }
-  .mobile-bottom-nav .mbn-item.active {
-    color: #1D4ED8 !important;
-  }
-  html[data-mode="dark"] .mobile-bottom-nav .mbn-item.active,
-  html.theme-dark .mobile-bottom-nav .mbn-item.active {
-    color: #60A5FA !important;
-  }
-  .mobile-bottom-nav .mbn-ico {
-    font-size: 1.15rem;
-    line-height: 1;
-  }
-}
-/* === MOBILE DESIGN 1 (COURSERA/UDEMY APP STYLE — STRICTLY <= 768PX) END === */
-
-/* === MOBILE POLISH V2 (EXACT CLASSES — STRICTLY <= 768PX) START === */
-.mobile-carousel-arrows {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  /* 1. Mobile Header: hide redundant cart button (already in Bottom Nav) & prevent cutoff */
+  /* 1. Clean Mobile Header (Zero cutoff) */
   header .cart-btn,
   header .nav-cart-btn,
   header a[href="/cart"],
-  header button[aria-label*="سلة"],
-  header button[title*="سلة"],
   .navbar a[href="/cart"],
   .navbar .nav-cart-btn {
     display: none !important;
   }
-
-  /* 2. Hero Slider Card: hide floating blue link pill + crisp bottom text + sleek small dots */
-  .hero-slide-link-pill {
-    display: none !important;
+  .navbar, header.navbar, header {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
   }
-  .hero-slider-overlay {
-    justify-content: flex-end !important;
-    padding: 14px !important;
+  .navbar .brand .brand-logo-img {
+    height: 30px !important;
+    max-width: 115px !important;
   }
-  .hero-slider-wrapper button[class*="dot"],
-  .hero-slider-dots button,
-  .hero-dots button {
-    height: 7px !important;
-    min-height: 7px !important;
-    max-height: 7px !important;
-    width: 7px !important;
-    min-width: 7px !important;
-    padding: 0 !important;
-    border-radius: 999px !important;
-  }
-  .hero-slider-wrapper button[class*="dot"].active,
-  .hero-slider-dots button.active,
-  .hero-dots button.active {
-    width: 22px !important;
-  }
-
-  /* 3. Courses Filter Bar (.courses-filter-bar / .filter-bar): compact 2-col grid, 100% readable */
-  .courses-filter-bar,
-  .filter-bar {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 0 14px !important;
-    box-sizing: border-box !important;
-  }
-  .courses-filter-bar input,
-  .filter-bar input {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 40px !important;
-    padding: 8px 12px !important;
-    font-size: 0.85rem !important;
-    box-sizing: border-box !important;
-  }
-  .courses-filter-bar select,
-  .filter-bar select {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 38px !important;
-    padding: 7px 10px !important;
-    font-size: 0.8rem !important;
-    box-sizing: border-box !important;
-  }
-  .courses-filter-bar select:last-of-type,
-  .filter-bar select:last-of-type {
-    grid-column: 1 / -1 !important;
-  }
-
-  /* 4. Tighten outer margins on mobile containers (zero wasted side space) */
-  .section-panel,
-  .courses-section {
-    padding: 16px 10px !important;
-    margin-left: 6px !important;
-    margin-right: 6px !important;
-    width: auto !important;
-    max-width: 100% !important;
-    border-radius: 18px !important;
-  }
-
-  /* 5. Horizontal Swipe Carousels for BOTH Courses (.courses-grid) & Articles (.grid-cards) */
-  .courses-grid,
-  .grid-cards {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    gap: 12px !important;
-    padding: 4px 2px 12px !important;
-    margin: 0 !important;
-    width: 100% !important;
-    -webkit-overflow-scrolling: touch !important;
-    scrollbar-width: none !important;
-  }
-  .courses-grid::-webkit-scrollbar,
-  .grid-cards::-webkit-scrollbar {
-    display: none !important;
-  }
-  .courses-grid > *,
-  .grid-cards > * {
-    flex: 0 0 88% !important;
-    min-width: 88% !important;
-    max-width: 88% !important;
-    scroll-snap-align: center !important;
-    margin: 0 !important;
-    box-sizing: border-box !important;
-  }
-
-  /* 6. Course Card Footer (.course-card-foot + .course-foot-actions): 50%/50% buttons, ZERO overflow */
-  .course-card {
-    padding: 12px !important;
-    overflow: hidden !important;
-  }
-  .course-card-foot {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-  .course-price-tag {
-    text-align: right !important;
-    width: 100% !important;
-  }
-  .course-foot-actions {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-  .course-foot-actions button,
-  .course-foot-actions a {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    padding: 9px 6px !important;
-    font-size: 0.78rem !important;
-    text-align: center !important;
-    justify-content: center !important;
+  .navbar .brand-text {
+    font-size: 0.9rem !important;
     white-space: nowrap !important;
+  }
+  .navbar a[href="/admin"],
+  .navbar button[class*="admin"] {
+    padding: 6px 10px !important;
+    font-size: 0.76rem !important;
+    min-height: 34px !important;
+    white-space: nowrap !important;
+  }
+
+  /* 2. TRUE Edge-to-Edge Full Width (ZERO wasted side gutters!) */
+  main, section, .section-panel, .courses-section, .container, .section-panel .container {
+    padding-left: 4px !important;
+    padding-right: 4px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
   }
-
-  /* 7. Mobile Carousel Left/Right Arrows Bar */
-  .mobile-carousel-arrows {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin: 6px 0 4px;
+  .section-panel {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+    border-radius: 16px !important;
   }
-  .mobile-carousel-arrows .mca-btn {
-    background: #FFFFFF !important;
-    color: #1E3A8A !important;
-    border: 1.5px solid rgba(37, 99, 235, 0.25) !important;
-    border-radius: 999px !important;
-    padding: 7px 16px !important;
-    min-height: 36px !important;
-    font-size: 0.8rem !important;
-    font-weight: 800 !important;
-    box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.16) !important;
-    cursor: pointer;
-  }
-  html[data-mode="dark"] .mobile-carousel-arrows .mca-btn,
-  html.theme-dark .mobile-carousel-arrows .mca-btn {
-    background: #172540 !important;
-    color: #F8FAFC !important;
-    border-color: rgba(96, 165, 250, 0.35) !important;
-  }
-}
-/* === MOBILE POLISH V2 (EXACT CLASSES — STRICTLY <= 768PX) END === */
 
-/* === MOBILE V3 (6 SECTIONS + 3D SCULPTED ANIMATED ARROWS & BUTTONS) START === */
-@keyframes mca3dPulse {
-  0%, 100% { box-shadow: 0 5px 0 #1E3A8A, 0 10px 20px -4px rgba(29, 78, 216, 0.35), inset 0 1px 1px rgba(255,255,255,0.85); }
-  50% { box-shadow: 0 5px 0 #1E3A8A, 0 14px 26px -4px rgba(37, 99, 235, 0.55), inset 0 1px 1px rgba(255,255,255,0.95); }
-}
-
-.mobile-carousel-arrows {
-  display: none;
-}
-
-/* Tactile 3D Sculpted Button Animation (hover lift + 3D press-down) */
-.btn-primary,
-.hero-btn-primary,
-.google-oauth-pill-btn {
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
-}
-.btn-primary:hover,
-.hero-btn-primary:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 0 rgba(15, 23, 42, 0.24), 0 14px 26px -6px rgba(29, 78, 216, 0.5) !important;
-}
-.btn-primary:active,
-.hero-btn-primary:active {
-  transform: translateY(2px) !important;
-  box-shadow: 0 2px 0 rgba(15, 23, 42, 0.22), 0 4px 10px -4px rgba(29, 78, 216, 0.35) !important;
-}
-
-@media (max-width: 768px) {
-  /* 1. HERO: Pair "اشترك الآن" + "تصفح المسارات" side-by-side + clean photo caption + 3D arrows */
+  /* 3. HERO: Paired 3D Buttons + Pure Unobstructed Photo + Dark 1-Line Caption Bar Below */
   .hero-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -4762,12 +4428,11 @@ html.theme-dark .google-oauth-pill-btn {
   .hero-actions button,
   .hero-actions a {
     width: 100% !important;
-    padding: 10px 8px !important;
+    padding: 9px 6px !important;
     font-size: 0.8rem !important;
     white-space: nowrap !important;
     justify-content: center !important;
-    text-align: center !important;
-    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2), 0 8px 18px -6px rgba(29, 78, 216, 0.35) !important;
+    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.2), 0 8px 16px -6px rgba(29, 78, 216, 0.4) !important;
   }
   .hero-slide-link-pill {
     display: none !important;
@@ -4775,233 +4440,6 @@ html.theme-dark .google-oauth-pill-btn {
   .hero-slider-card {
     display: flex !important;
     flex-direction: column !important;
-    overflow: hidden !important;
-  }
-  .hero-slider-overlay {
-    position: relative !important;
-    background: #0F172A !important;
-    padding: 12px 14px !important;
-    inset: auto !important;
-  }
-  .hero-slider-overlay h2,
-  .hero-slider-overlay h3 {
-    font-size: 0.94rem !important;
-    line-height: 1.4 !important;
-    color: #FFFFFF !important;
-  }
-  .hero-slider-overlay p {
-    font-size: 0.76rem !important;
-    color: #CBD5E1 !important;
-  }
-
-  /* 2. COURSES FILTERS: Row 1 full-width search, Row 2 all 3 dropdowns side-by-side inside screen */
-  .courses-filter-bar,
-  .filter-bar {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 0 12px !important;
-    padding: 0 !important;
-  }
-  .courses-filter-bar input,
-  .filter-bar input {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-height: 40px !important;
-    padding: 8px 12px !important;
-    font-size: 0.82rem !important;
-  }
-  .courses-filter-bar select,
-  .filter-bar select {
-    grid-column: auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    min-height: 36px !important;
-    padding: 6px 4px !important;
-    font-size: 0.7rem !important;
-    font-weight: 800 !important;
-  }
-  .courses-filter-bar select:last-of-type,
-  .filter-bar select:last-of-type {
-    grid-column: auto !important;
-  }
-
-  /* 3. Edge-to-Edge Full-Width Mobile Cards (Courses, Articles, Learning Paths) */
-  .section-panel,
-  .courses-section {
-    padding: 14px 8px !important;
-    margin-left: 4px !important;
-    margin-right: 4px !important;
-    border-radius: 18px !important;
-  }
-  .courses-grid,
-  .grid-cards,
-  .paths-grid,
-  .learning-paths-grid,
-  [class*="paths-grid"] {
-    display: flex !important;
-    flex-direction: row !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    gap: 10px !important;
-    padding: 4px 0 10px !important;
-    width: 100% !important;
-    scrollbar-width: none !important;
-  }
-  .courses-grid > *,
-  .grid-cards > *,
-  .paths-grid > *,
-  .learning-paths-grid > *,
-  [class*="paths-grid"] > * {
-    flex: 0 0 96% !important;
-    min-width: 96% !important;
-    max-width: 96% !important;
-    scroll-snap-align: center !important;
-  }
-
-  /* 4. 3D Sculpted Animated SVG Carousel Arrows (placed ABOVE cards — 0% text overlap!) */
-  .mobile-carousel-arrows.mca-top-3d {
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 10px;
-    margin: 2px 2px 10px;
-  }
-  .mca-3d-arrow {
-    width: 40px !important;
-    height: 40px !important;
-    min-height: 40px !important;
-    border-radius: 50% !important;
-    border: 1.5px solid rgba(255, 255, 255, 0.9) !important;
-    background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%) !important;
-    color: #FFFFFF !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 0 !important;
-    cursor: pointer !important;
-    box-shadow: 0 5px 0 #1E3A8A, 0 10px 20px -4px rgba(29, 78, 216, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.7) !important;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease !important;
-    animation: mca3dPulse 2.8s ease-in-out infinite;
-  }
-  .mca-3d-arrow:hover {
-    transform: translateY(-2px) scale(1.06) !important;
-    background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%) !important;
-  }
-  .mca-3d-arrow:active {
-    transform: translateY(3px) scale(0.96) !important;
-    box-shadow: 0 2px 0 #1E3A8A, 0 4px 10px -2px rgba(29, 78, 216, 0.4) !important;
-  }
-
-  /* 5. Certificates Section: put the 2 main action buttons side-by-side cleanly */
-  [class*="cert"] .cert-actions,
-  [class*="certificate"] .hero-actions,
-  [class*="certificate"] .section-actions,
-  [class*="certificate"] .cta-buttons,
-  .certificate-actions {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 8px !important;
-    width: 100% !important;
-  }
-  [class*="cert"] .cert-actions button,
-  [class*="cert"] .cert-actions a,
-  .certificate-actions button,
-  .certificate-actions a {
-    width: 100% !important;
-    padding: 9px 6px !important;
-    font-size: 0.73rem !important;
-    text-align: center !important;
-    justify-content: center !important;
-    box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22), 0 8px 16px -6px rgba(15, 23, 42, 0.3) !important;
-  }
-
-  /* 6. Instructors arrows: keep 3D sculpted look & hide messy extra indicator bar beside them */
-  [class*="instructor"] [class*="controls"] [class*="bar"],
-  [class*="instructor"] [class*="controls"] [class*="line"],
-  [class*="instructor"] [class*="controls"] [class*="progress"] {
-    display: none !important;
-  }
-}
-/* === MOBILE V3 (6 SECTIONS + 3D SCULPTED ANIMATED ARROWS & BUTTONS) END === */
-
-/* === MOBILE V3.1 FINAL MICRO-POLISH (<= 768PX ONLY) START === */
-@media (max-width: 768px) {
-  /* Full-width edge-to-edge containers (remove desktop .container side padding on mobile) */
-  .container,
-  .section-panel .container,
-  .courses-section .container {
-    padding-left: 6px !important;
-    padding-right: 6px !important;
-    max-width: 100% !important;
-  }
-
-  /* Hero slider: photo on top, dark caption cleanly BELOW photo (zero overlap) */
-  .hero-slider-card {
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: auto !important;
-  }
-  .hero-slider-image {
-    position: static !important;
-    width: 100% !important;
-    height: 155px !important;
-    object-fit: cover !important;
-    display: block !important;
-  }
-  .hero-slider-overlay {
-    position: static !important;
-    width: 100% !important;
-    background: #0F172A !important;
-    padding: 12px 14px !important;
-  }
-
-  /* 3 inline course filter selects: crisp full labels without truncation */
-  .courses-filter-bar select,
-  .filter-bar select {
-    padding: 6px 2px !important;
-    font-size: 0.65rem !important;
-    letter-spacing: -0.02em;
-    text-align: center;
-  }
-}
-/* === MOBILE V3.1 FINAL MICRO-POLISH (<= 768PX ONLY) END === */
-
-/* === MOBILE V4 MASTERPIECE (EDGE-TO-EDGE + SIDE 3D ARROWS + COLLAPSED PATHS <= 768PX) START === */
-.mca-edge-arrow,
-.mobile-path-toggle-btn {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  /* 1. True Edge-to-Edge Full-Width Mobile Sections (ZERO wasted white side gutters) */
-  .section-panel,
-  .courses-section,
-  .articles-section,
-  section {
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    max-width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  .container,
-  .section-panel .container,
-  .courses-section .container {
-    padding-left: 4px !important;
-    padding-right: 4px !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-
-  /* 2. Hero Slide Image: Clean pure photo, short 1-line title BELOW photo (hide long paragraph on mobile) */
-  .hero-slider-card {
     height: auto !important;
     min-height: 0 !important;
     border-radius: 16px !important;
@@ -5019,11 +4457,11 @@ html.theme-dark .google-oauth-pill-btn {
     width: 100% !important;
     background: #0F172A !important;
     padding: 10px 12px !important;
-    text-align: right !important;
+    text-align: center !important;
   }
   .hero-slider-overlay h2,
   .hero-slider-overlay h3 {
-    font-size: 0.88rem !important;
+    font-size: 0.86rem !important;
     line-height: 1.4 !important;
     margin: 0 !important;
     color: #FFFFFF !important;
@@ -5031,14 +4469,55 @@ html.theme-dark .google-oauth-pill-btn {
   .hero-slider-overlay p {
     display: none !important;
   }
+  .hero-slider-wrapper button[class*="dot"],
+  .hero-slider-dots button,
+  .hero-dots button {
+    height: 7px !important;
+    min-height: 7px !important;
+    max-height: 7px !important;
+    width: 7px !important;
+    padding: 0 !important;
+    border-radius: 999px !important;
+  }
+  .hero-slider-wrapper button[class*="dot"].active,
+  .hero-slider-dots button.active,
+  .hero-dots button.active {
+    width: 22px !important;
+  }
 
-  /* 3. Full-Width 100% Carousel Cards (Courses, Articles, Learning Paths) */
+  /* 4. COURSES FILTERS: Full-width search + 3 inline selects on 1 row */
+  .courses-filter-bar,
+  .filter-bar {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    width: 100% !important;
+    margin: 0 0 10px !important;
+    padding: 0 !important;
+  }
+  .courses-filter-bar input,
+  .filter-bar input {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    font-size: 0.82rem !important;
+  }
+  .courses-filter-bar select,
+  .filter-bar select {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 35px !important;
+    padding: 5px 2px !important;
+    font-size: 0.67rem !important;
+    font-weight: 800 !important;
+    text-align: center !important;
+  }
+
+  /* 5. FULL-WIDTH 100% SWIPE CAROUSELS (Courses, Articles, Learning Paths) */
+  .mm-carousel-track,
   .courses-grid,
-  .grid-cards,
-  .paths-grid,
-  .learning-paths-grid,
-  [class*="paths-grid"],
-  [class*="path-cards"] {
+  .grid-cards {
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -5047,26 +4526,57 @@ html.theme-dark .google-oauth-pill-btn {
     gap: 8px !important;
     padding: 4px 0 8px !important;
     width: 100% !important;
+    -webkit-overflow-scrolling: touch !important;
     scrollbar-width: none !important;
   }
+  .mm-carousel-track::-webkit-scrollbar,
+  .courses-grid::-webkit-scrollbar,
+  .grid-cards::-webkit-scrollbar {
+    display: none !important;
+  }
+  .mm-carousel-track > *,
   .courses-grid > *,
-  .grid-cards > *,
-  .paths-grid > *,
-  .learning-paths-grid > *,
-  [class*="paths-grid"] > *,
-  [class*="path-cards"] > * {
+  .grid-cards > * {
     flex: 0 0 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
     scroll-snap-align: center !important;
+    margin: 0 !important;
     box-sizing: border-box !important;
   }
 
-  /* 4. 3D Sculpted Floating Arrows on LEFT & RIGHT EDGES of every slide (NOT above!) */
-  .mca-edge-host {
+  /* Course Card Footer: 50% / 50% buttons inside card (ZERO overflow) */
+  .course-card {
+    padding: 12px !important;
+    overflow: hidden !important;
+  }
+  .course-card-foot {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .course-foot-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  .course-foot-actions button,
+  .course-foot-actions a {
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 9px 6px !important;
+    font-size: 0.78rem !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  /* 6. 3D SCULPTED FLOATING EDGE ARROWS (LEFT & RIGHT ON SLIDE EDGES!) */
+  .mm-edge-host {
     position: relative !important;
   }
-  .mca-edge-arrow {
+  .mm-edge-arrow {
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -5082,33 +4592,30 @@ html.theme-dark .google-oauth-pill-btn {
     color: #FFFFFF !important;
     box-shadow: 0 4px 0 #1E3A8A, 0 8px 18px -4px rgba(29, 78, 216, 0.52) !important;
     cursor: pointer !important;
-    z-index: 20 !important;
+    z-index: 25 !important;
     transition: transform 0.15s ease, box-shadow 0.15s ease !important;
   }
-  .mca-edge-arrow:active {
+  .mm-edge-arrow:active {
     transform: translateY(calc(-50% + 2px)) scale(0.94) !important;
     box-shadow: 0 2px 0 #1E3A8A, 0 4px 10px -2px rgba(29, 78, 216, 0.4) !important;
   }
-  .mca-edge-arrow.mca-right { right: 2px !important; }
-  .mca-edge-arrow.mca-left { left: 2px !important; }
+  .mm-edge-arrow.mm-right { right: 2px !important; }
+  .mm-edge-arrow.mm-left { left: 2px !important; }
 
-  /* Safe inner side padding on Path cards so side arrows never touch text */
-  .paths-grid > *,
-  .learning-paths-grid > *,
-  [class*="paths-grid"] > *,
-  [class*="path-cards"] > * {
+  /* 7. LEARNING PATHS: Collapsed by Default + Safe Padding for Side Arrows */
+  .mm-paths-sec .mm-carousel-track > * {
     padding-left: 38px !important;
     padding-right: 38px !important;
+    text-align: center !important;
   }
-
-  /* 5. Collapsed Learning Paths by Default on Mobile */
-  .mobile-path-details-collapsed {
+  .mm-path-hidden {
     display: none !important;
   }
-  .mobile-path-details-collapsed.is-open {
+  .mm-path-hidden.is-open {
     display: block !important;
+    text-align: right !important;
   }
-  .mobile-path-toggle-btn {
+  .mm-path-toggle {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -5124,35 +4631,100 @@ html.theme-dark .google-oauth-pill-btn {
     cursor: pointer !important;
   }
 
-  /* 6. Certificates Section: Full width + 2 Main Buttons Side-by-Side (NOT stacked!) */
-  
-  .cert-actions,
-  .certificate-actions,
-  .certificate-cta-row {
+  /* 8. CERTIFICATES SECTION: Full Width + 2 Main Buttons Side-by-Side */
+  .mm-cert-sec .mm-cert-btns {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
     gap: 8px !important;
     width: 100% !important;
   }
-  
-  .cert-actions button,
-  .cert-actions a,
-  .certificate-actions button,
-  .certificate-actions a {
+  .mm-cert-sec .mm-cert-btns > a,
+  .mm-cert-sec .mm-cert-btns > button {
     width: 100% !important;
     min-width: 0 !important;
     padding: 9px 5px !important;
     font-size: 0.72rem !important;
     text-align: center !important;
     justify-content: center !important;
-    box-sizing: border-box !important;
+  }
+  .mm-cert-sec .mm-cert-btns > *:nth-child(3) {
+    grid-column: 1 / -1 !important;
   }
 
-  /* 7. Instructors Section: Pin left/right arrows cleanly on sides of the card */
-  .instructors-section,
-  [class*="instructor"][class*="section"],
-  [class*="instructor"][class*="carousel"] {
-    position: relative !important;
+  /* 9. Admin Dashboard on Mobile: stack cleanly + scrollable tables */
+  .admin-layout, .admin-shell, .admin-grid, .admin-main-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .admin-sidebar, .admin-sidebar-nav, aside.admin-sidebar {
+    width: 100% !important;
+    position: static !important;
+    height: auto !important;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 10. Compact Floating WhatsApp above Bottom Bar */
+  .whatsapp-float,
+  [class*="whatsapp-float"],
+  [class*="wa-float"] {
+    bottom: 70px !important;
+    left: 10px !important;
+    right: auto !important;
+    padding: 8px 11px !important;
+    font-size: 0.76rem !important;
+    border-radius: 999px !important;
+    z-index: 950 !important;
+  }
+
+  /* 11. Fixed Native Mobile Bottom Bar */
+  .mobile-bottom-nav {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 -8px 24px -10px rgba(15, 23, 42, 0.18);
+    z-index: 999;
+    padding: 4px 4px env(safe-area-inset-bottom, 4px);
+  }
+  html[data-mode="dark"] .mobile-bottom-nav,
+  html.theme-dark .mobile-bottom-nav {
+    background: rgba(15, 23, 42, 0.96);
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+  .mobile-bottom-nav .mbn-item {
+    border: none !important;
+    background: transparent !important;
+    min-height: 46px !important;
+    padding: 3px 2px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #64748B;
+    cursor: pointer;
+  }
+  .mobile-bottom-nav .mbn-item.active {
+    color: #1D4ED8 !important;
+  }
+  .mobile-bottom-nav .mbn-ico {
+    font-size: 1.12rem;
+    line-height: 1;
   }
 }
-/* === MOBILE V4 MASTERPIECE (EDGE-TO-EDGE + SIDE 3D ARROWS + COLLAPSED PATHS <= 768PX) END === */
+/* === MOBILE MASTERPIECE FINAL (EXACT PREVIEW MATCH — STRICTLY <= 768PX) END === */
