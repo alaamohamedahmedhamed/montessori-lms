@@ -4927,3 +4927,45 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === MOBILE V3 (6 SECTIONS + 3D SCULPTED ANIMATED ARROWS & BUTTONS) END === */
+
+/* === MOBILE V3.1 FINAL MICRO-POLISH (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  /* Full-width edge-to-edge containers (remove desktop .container side padding on mobile) */
+  .container,
+  .section-panel .container,
+  .courses-section .container {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    max-width: 100% !important;
+  }
+
+  /* Hero slider: photo on top, dark caption cleanly BELOW photo (zero overlap) */
+  .hero-slider-card {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+  }
+  .hero-slider-image {
+    position: static !important;
+    width: 100% !important;
+    height: 155px !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+  .hero-slider-overlay {
+    position: static !important;
+    width: 100% !important;
+    background: #0F172A !important;
+    padding: 12px 14px !important;
+  }
+
+  /* 3 inline course filter selects: crisp full labels without truncation */
+  .courses-filter-bar select,
+  .filter-bar select {
+    padding: 6px 2px !important;
+    font-size: 0.65rem !important;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+}
+/* === MOBILE V3.1 FINAL MICRO-POLISH (<= 768PX ONLY) END === */
