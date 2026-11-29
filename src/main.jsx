@@ -1,3 +1,5 @@
+import { applyPlatformIdentityToDom, getPlatformIdentity } from './modules/lms/services/identitySyncService';
+try { applyPlatformIdentityToDom(getPlatformIdentity()); } catch {}
 import { initMobileCarouselArrows } from './utils/mobileCarouselArrows';
 import { initAdminSmartTooltips } from './utils/adminSmartTooltips';
 import { initAutoThemeAndLangWatcher } from './utils/themeAndLangSync';

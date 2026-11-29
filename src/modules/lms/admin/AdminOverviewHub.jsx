@@ -1,3 +1,4 @@
+import { getPlatformIdentity } from '../services/identitySyncService';
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../../lib/supabaseClient';
 
@@ -112,7 +113,7 @@ export default function AdminOverviewHub({ onSelectTab, isEn = false }) {
     <div className="admin-overview-pro">
       <div className="admin-ov-header">
         <div>
-          <h2>{isEn ? 'Global Admin Control Center' : '👑 مركز التحكم الرئيسي — منصة منتسوري'}</h2>
+          <h2>{isEn ? 'Global Admin Control Center' : `👑 مركز التحكم الرئيسي — ${getPlatformIdentity().name}`}</h2>
           <p>
             {isEn
               ? 'Live platform metrics, quick actions, course approvals, and revenue analytics'

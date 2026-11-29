@@ -67,7 +67,7 @@ export default function Footer({ siteSettings = {} }) {
   const liveWa = getSiteSettings();
   const whatsappNumber = liveWa?.whatsappNumber || siteSettings?.whatsappNumber || '201027327095';
   const whatsappDisplay = liveWa?.whatsappDisplay || siteSettings?.whatsappDisplay || '01027327095';
-  const email = platformIdentity?.officialEmail || getSiteSettings()?.supportEmail || siteSettings?.supportEmail || 'info@montessori.com';
+  const email = platformIdentity?.email || platformIdentity?.officialEmail || getSiteSettings()?.supportEmail || siteSettings?.supportEmail || siteSettings?.email || 'info@montessori.com';
 
   return (
     <footer id="footer-contact" className="site-footer edraak-footer">

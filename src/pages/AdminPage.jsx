@@ -71,49 +71,12 @@ function SiteSettingsForm({ siteSettings, canManageSettings, currentUser, onSave
 
       <form onSubmit={handleSubmit} className="editor-form">
         <div className="editor-grid-2">
-          <div style={{ display: "none" }} className="form-group">
-            <label htmlFor="site-name">اسم المنصة (يظهر في الهيدر وملفات PDF)</label>
-            <input
-              id="site-name"
-              type="text"
-              className="search-input"
-              disabled={!canManageSettings}
-              value={settingsForm.siteName}
-              onChange={(e) =>
-                setSettingsForm((prev) => ({ ...prev, siteName: e.target.value }))
-              }
-            />
-          </div>
+          
 
-          <div style={{ display: "none" }} className="form-group">
-            <label htmlFor="site-email">البريد الرسمي للمنصة</label>
-            <input
-              id="site-email"
-              type="email"
-              dir="ltr"
-              className="search-input"
-              disabled={!canManageSettings}
-              value={settingsForm.email}
-              onChange={(e) =>
-                setSettingsForm((prev) => ({ ...prev, email: e.target.value }))
-              }
-            />
-          </div>
+          
         </div>
 
-        <div style={{ display: "none" }} className="form-group">
-          <label htmlFor="site-tagline">الشعار الوصفي للمنصة (Tagline)</label>
-          <input
-            id="site-tagline"
-            type="text"
-            className="search-input"
-            disabled={!canManageSettings}
-            value={settingsForm.tagline}
-            onChange={(e) =>
-              setSettingsForm((prev) => ({ ...prev, tagline: e.target.value }))
-            }
-          />
-        </div>
+        
 
         <div className="editor-grid-2">
           <div className="form-group">
@@ -314,7 +277,7 @@ export default function AdminPage() {
 
   const [activeTab, setActiveTab] = useState('overview');
   useEffect(() => {
-    const name = siteSettings?.brand?.name || siteSettings?.siteName || 'منصة منتسوري';
+    const name = getPlatformIdentity(siteSettings).name;
     if (typeof document !== 'undefined') document.title = `لوحة الإدارة | ${name}`;
   }, [siteSettings]);
   const [searchQuery, setSearchQuery] = useState('');
@@ -501,11 +464,11 @@ export default function AdminPage() {
     if (!canManageSettings) return;
 
     const result = await updateSiteSettings({
-      siteName: formValues.siteName.trim() || 'منصة منتسوري',
+      siteName: getPlatformIdentity(siteSettings).name,
       tagline: formValues.tagline.trim(),
       email: formValues.email.trim() || 'info@montessori.com',
       brand: {
-        name: formValues.siteName.trim() || 'منصة منتسوري',
+        name: getPlatformIdentity(siteSettings).name,
         tagline: formValues.tagline.trim(),
         primaryColor: formValues.primaryColor,
         accentColor: formValues.accentColor
@@ -549,7 +512,7 @@ export default function AdminPage() {
       <div className="admin-header-bar">
         <div>
           <span className="category-badge">لوحة الإدارة</span>
-          <h1 className="article-read-title">إدارة {siteSettings?.siteName || 'المنصة'}</h1>
+          <h1 className="article-read-title">إدارة {getPlatformIdentity(siteSettings).name}</h1>
           <p className="page-subtitle" style={{ margin: 0 }}>
             مرحباً {currentUser?.name || 'مدير المنصة'} —{' '}
             <strong>{currentUser?.roleLabel || 'صلاحيات كاملة'}</strong>
@@ -949,7 +912,22 @@ export default function AdminPage() {
 
       {activeTab === 'settings' && (
         <>
-<PlatformIdentityPanel siteSettings={siteSettings} onUpdated={() => setSettingsVersion((v) => v + 1)} />
+<PlatformIdentityPanel
+            siteSettings={siteSettings}
+            onUpdated={async (saved) => {
+              try {
+                await updateSiteSettings({
+                  siteName: saved.name,
+                  brandName: saved.name,
+                  email: saved.email,
+                  supportEmail: saved.email,
+                  tagline: saved.tagline,
+                  brand: { ...(siteSettings?.brand || {}), name: saved.name, tagline: saved.tagline, logoUrl: saved.logoUrl },
+                });
+              } catch {}
+              setSettingsVersion((v) => v + 1);
+            }}
+          />
             <WhatsAppContactBar />
             <SiteSettingsForm
           key={`settings-${settingsVersion}`}

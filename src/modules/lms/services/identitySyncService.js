@@ -68,28 +68,46 @@ export function applyPlatformIdentityToDom(identity) {
 }
 
 export async function savePlatformIdentity(nextIdentity) {
-  try {
-    const prevSite = JSON.parse(localStorage.getItem('montessori_site_settings') || '{}');
-    if (nextIdentity?.platformName) prevSite.brandName = nextIdentity.platformName;
-    if (nextIdentity?.officialEmail) prevSite.supportEmail = nextIdentity.officialEmail;
-    localStorage.setItem('montessori_site_settings', JSON.stringify(prevSite));
-  } catch {}
   const before = getPlatformIdentity();
+  const cleanName = String(nextIdentity?.name || nextIdentity?.platformName || before.name || "منصة منتسوري").trim();
+  const cleanEmail = String(nextIdentity?.email || nextIdentity?.officialEmail || before.email || "info@montessori.com").trim();
+  const cleanTagline = String(nextIdentity?.tagline !== undefined ? nextIdentity.tagline : before.tagline || "").trim();
+  const cleanLogo = String(nextIdentity?.logoUrl !== undefined ? nextIdentity.logoUrl : before.logoUrl || "").trim();
+  const cleanMode = ["both", "logo_only", "name_only"].includes(nextIdentity?.displayMode) ? nextIdentity.displayMode : (before.displayMode || "both");
+
   const clean = {
-    name: String(nextIdentity?.name || 'منصة منتسوري').trim(),
-    email: String(nextIdentity?.email || 'info@montessori.com').trim(),
-    tagline: String(nextIdentity?.tagline || '').trim(),
-    logoUrl: String(nextIdentity?.logoUrl || '').trim(),
-    displayMode: ['both', 'logo_only', 'name_only'].includes(nextIdentity?.displayMode) ? nextIdentity.displayMode : 'both',
+    name: cleanName,
+    email: cleanEmail,
+    officialEmail: cleanEmail,
+    tagline: cleanTagline,
+    logoUrl: cleanLogo,
+    displayMode: cleanMode,
   };
+
+  try {
+    const prevSite = JSON.parse(localStorage.getItem("montessori_site_settings") || "{}") || {};
+    prevSite.siteName = cleanName;
+    prevSite.brandName = cleanName;
+    prevSite.email = cleanEmail;
+    prevSite.supportEmail = cleanEmail;
+    prevSite.tagline = cleanTagline;
+    prevSite.brand = {
+      ...(prevSite.brand || {}),
+      name: cleanName,
+      tagline: cleanTagline,
+      logoUrl: cleanLogo,
+    };
+    localStorage.setItem("montessori_site_settings", JSON.stringify(prevSite));
+  } catch {}
+
   localStorage.setItem(IDENTITY_STORAGE_KEY, JSON.stringify(clean));
   applyPlatformIdentityToDom(clean);
 
   await logPlatformAudit({
-    section: 'settings',
-    action: 'update_platform_identity',
-    resourceType: 'platform_identity',
-    resourceId: 'global',
+    section: "settings",
+    action: "update_platform_identity",
+    resourceType: "platform_identity",
+    resourceId: "global",
     beforeData: { name: before.name, email: before.email, displayMode: before.displayMode },
     afterData: { name: clean.name, email: clean.email, displayMode: clean.displayMode, hasLogo: Boolean(clean.logoUrl) },
   });

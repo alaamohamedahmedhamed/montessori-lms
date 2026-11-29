@@ -302,7 +302,7 @@ export default function LoginPage() {
             >
               م
             </span>
-            <span>{isEn ? 'Montessori Platform' : 'منصة منتسوري'}</span>
+            <span>{getPlatformIdentity().name}</span>
           </div>
 
           <div
