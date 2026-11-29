@@ -86,7 +86,7 @@ export default function AdminSidebarNav({ activeTab, onSelectTab }) {
   }, []);
   const [collapsed, setCollapsed] = useState({});
   const [visibleSet, setVisibleSet] = useState(() => new Set(getVisibleSectionsForRole('admin')));
-  const isEn = typeof document !== 'undefined' && document.documentElement.lang === 'en';
+  
 
   useEffect(() => {
     const sync = () => setVisibleSet(new Set(getVisibleSectionsForRole('admin')));
