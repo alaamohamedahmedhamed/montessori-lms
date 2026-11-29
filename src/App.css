@@ -5813,3 +5813,59 @@ html:not([data-mode="dark"]):not(.theme-dark) .admin-overview-pro .admin-list-ro
 .hero-slider-card .hero-slide-link-pill {
   display: none !important;
 }
+
+
+/* === NAVBAR INTERACTIVE ANIMATIONS & ACTIVE STATES === */
+@keyframes navBrandRefresh {
+  0% { transform: scale(1) rotate(0deg); }
+  40% { transform: scale(0.94) rotate(-6deg); }
+  100% { transform: scale(1.04) rotate(360deg); }
+}
+@keyframes navSectionPulse {
+  0% { box-shadow: 0 0 0 0 rgba(13, 76, 143, 0.25); }
+  100% { box-shadow: 0 0 0 18px rgba(13, 76, 143, 0); }
+}
+.site-header .navbar .brand {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+.site-header .navbar .brand:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+.site-header .navbar .brand:active {
+  transform: scale(0.96);
+}
+.site-header .navbar .brand.is-refreshing .brand-logo-wrap,
+.site-header .navbar .brand.is-refreshing .brand-mark {
+  animation: navBrandRefresh 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header .navbar .nav-center .nav-link,
+.site-header .navbar .nav-center .dropdown-trigger {
+  position: relative;
+  border-radius: 999px;
+  padding: 0.4rem 0.78rem !important;
+  transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
+}
+.site-header .navbar .nav-center .nav-link:hover,
+.site-header .navbar .nav-center .dropdown-trigger:hover {
+  transform: translateY(-2px);
+  background: rgba(13, 76, 143, 0.08) !important;
+}
+.site-header .navbar .nav-center .nav-link:active,
+.site-header .navbar .nav-center .dropdown-trigger:active {
+  transform: scale(0.95);
+}
+.site-header .navbar .nav-center .nav-link.active,
+.site-header .navbar .nav-center .dropdown-trigger.active {
+  background: rgba(13, 76, 143, 0.12) !important;
+  color: #0D4C8F !important;
+  box-shadow: inset 0 -2.5px 0 #F5A623;
+}
+.site-header .navbar .dropdown-item {
+  transition: transform 0.16s ease, background-color 0.16s ease, padding-inline-start 0.16s ease !important;
+}
+.site-header .navbar .dropdown-item:hover {
+  transform: translateX(-3px);
+}
+.nav-section-pulse {
+  animation: navSectionPulse 0.6s ease-out;
+}

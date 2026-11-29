@@ -55,7 +55,7 @@ const STATIC_SEARCH_ITEMS = [
     typeEn: 'Path',
     title: 'مسار تأهيل معلمة منتسوري المحترفة',
     subtitle: '5 كورسات متسلسلة • 42 ساعة تدريبية',
-    action: { kind: 'section', target: 'learning-paths' },
+    action: { kind: 'section', target: 'paths' },
   },
   {
     id: 'static-path-2',
@@ -63,7 +63,7 @@ const STATIC_SEARCH_ITEMS = [
     typeEn: 'Path',
     title: 'مسار تأسيس وإدارة الحضانات ورياض الأطفال',
     subtitle: '4 كورسات متسلسلة • 30 ساعة تدريبية',
-    action: { kind: 'section', target: 'learning-paths' },
+    action: { kind: 'section', target: 'paths' },
   },
   {
     id: 'static-inst-1',
@@ -400,6 +400,8 @@ export default function Navbar({
   const brandName =
     language === 'en' ? txt.brandName : siteSettings?.brandName || txt.brandName;
   const [identityTick, setIdentityTick] = useState(0);
+  const [brandRefreshing, setBrandRefreshing] = useState(false);
+  const [activeNav, setActiveNav] = useState(() => (typeof window !== 'undefined' && window.location.pathname === '/' ? 'home' : ''));
   useEffect(() => {
     const onIdChange = () => setIdentityTick((t) => t + 1);
     window.addEventListener('montessori:identity-updated', onIdChange);
@@ -435,15 +437,29 @@ export default function Navbar({
     if (onUpdateSettings) onUpdateSettings(merged);
   };
 
+  const handleBrandClick = () => {
+    setDropdownOpen(false);
+    setUserMenuOpen(false);
+    setMobileMenuOpen(false);
+    setSearchOpen(false);
+    setBrandRefreshing(true);
+    setTimeout(() => {
+      if (window.location.pathname !== '/') { window.location.assign('/'); } else { window.location.reload(); }
+    }, 260);
+  };
+
   const goHomeTop = () => {
     setDropdownOpen(false);
     setUserMenuOpen(false);
     setMobileMenuOpen(false);
     setSearchOpen(false);
+    setActiveNav('home');
     if (window.location.pathname !== '/') {
       window.location.assign('/');
     } else {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      const heroEl = document.getElementById('hero');
+      if (heroEl) { heroEl.classList.remove('nav-section-pulse'); void heroEl.offsetWidth; heroEl.classList.add('nav-section-pulse'); }
     }
   };
 
@@ -456,7 +472,9 @@ export default function Navbar({
   const handleCategoryClick = (href) => {
     setDropdownOpen(false);
     setMobileMenuOpen(false);
-    const hashId = href.split('#')[1];
+    const rawHash = href.split('#')[1];
+    const hashId = rawHash === 'learning-paths' ? 'paths' : rawHash;
+    setActiveNav(hashId === 'why-us' ? 'about' : 'categories');
     if (hashId) {
       if (window.location.pathname !== '/') {
         window.location.assign(`/#${hashId}`);
@@ -507,8 +525,8 @@ export default function Navbar({
         <nav className="navbar container">
           <button
             type="button"
-            onClick={goHomeTop}
-            className="brand"
+            onClick={handleBrandClick}
+            className={brandRefreshing ? 'brand is-refreshing' : 'brand'}
             style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
           >
             {showBrandLogo && (platformIdentity.logoUrl ? (
@@ -520,7 +538,7 @@ export default function Navbar({
           </button>
 
           <div className={`nav-center ${mobileMenuOpen ? 'open' : ''}`}>
-            <button type="button" className="nav-link" onClick={goHomeTop}>
+            <button type="button" className={activeNav === 'home' ? 'nav-link active' : 'nav-link'} onClick={goHomeTop}>
               {txt.home}
             </button>
 
@@ -532,7 +550,7 @@ export default function Navbar({
             >
               <button
                 type="button"
-                className="nav-link dropdown-trigger"
+                className={activeNav === 'categories' || dropdownOpen ? 'nav-link dropdown-trigger active' : 'nav-link dropdown-trigger'}
                 onClick={() => setDropdownOpen((prev) => !prev)}
               >
                 {txt.categories}
@@ -557,7 +575,7 @@ export default function Navbar({
 
             <button
               type="button"
-              className="nav-link"
+              className={activeNav === 'about' ? 'nav-link active' : 'nav-link'}
               onClick={() => handleCategoryClick('/#why-us')}
             >
               {txt.about}
