@@ -401,7 +401,7 @@ export default function Navbar({
     language === 'en' ? txt.brandName : siteSettings?.brandName || txt.brandName;
   const [identityTick, setIdentityTick] = useState(0);
   const [brandRefreshing, setBrandRefreshing] = useState(false);
-  const [activeNav, setActiveNav] = useState(() => (typeof window !== 'undefined' && window.location.pathname === '/' ? 'home' : ''));
+  const [activeNav, setActiveNav] = useState('');
   useEffect(() => {
     const onIdChange = () => setIdentityTick((t) => t + 1);
     window.addEventListener('montessori:identity-updated', onIdChange);
@@ -537,7 +537,7 @@ export default function Navbar({
           {showBrandName && <span className="brand-text">{effectiveBrandName}</span>}
           </button>
 
-          <div className={`nav-center ${mobileMenuOpen ? 'open' : ''}`}>
+          <div className={`nav-center ${mobileMenuOpen ? 'open' : ''}`} onMouseLeave={() => { if (!dropdownOpen) setActiveNav(''); }}>
             <button type="button" className={activeNav === 'home' ? 'nav-link active' : 'nav-link'} onClick={goHomeTop}>
               {txt.home}
             </button>

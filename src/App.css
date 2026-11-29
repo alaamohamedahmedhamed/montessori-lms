@@ -5848,7 +5848,9 @@ html:not([data-mode="dark"]):not(.theme-dark) .admin-overview-pro .admin-list-ro
 .site-header .navbar .nav-center .nav-link:hover,
 .site-header .navbar .nav-center .dropdown-trigger:hover {
   transform: translateY(-2px);
-  background: rgba(13, 76, 143, 0.08) !important;
+  background: rgba(13, 76, 143, 0.12) !important;
+  color: #0D4C8F !important;
+  box-shadow: inset 0 -2.5px 0 #F5A623;
 }
 .site-header .navbar .nav-center .nav-link:active,
 .site-header .navbar .nav-center .dropdown-trigger:active {
@@ -5868,4 +5870,16 @@ html:not([data-mode="dark"]):not(.theme-dark) .admin-overview-pro .admin-list-ro
 }
 .nav-section-pulse {
   animation: navSectionPulse 0.6s ease-out;
+}
+
+
+/* === HERO TITLE MATCH COURSES CAIRO FONT & BALANCED SIZE === */
+@media (min-width: 769px) {
+  .hero-section .hero-title {
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif !important;
+    font-size: clamp(1.75rem, 2.45vw, 2.2rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.01em !important;
+  }
 }
