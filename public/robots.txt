@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /login
+Disallow: /cart
+Disallow: /student
+Disallow: /instructor
+
+Sitemap: https://montessori-beige.vercel.app/sitemap.xml

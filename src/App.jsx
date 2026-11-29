@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
 import { PlatformProvider } from './data/PlatformContext';
@@ -17,14 +18,14 @@ import Courses from './components/Courses';
 import CertificateSection from './components/CertificateSection';
 import Articles from './components/Articles';
 import Footer from './components/Footer';
-import ArticlesPage from './pages/ArticlesPage';
+const ArticlesPage = lazy(() => import('./pages/ArticlesPage'));
 import ArticleReadPage from './pages/ArticleReadPage';
 import CourseDetailPage from './modules/lms/student/CourseDetailPage';
-import LessonPlayerPage from './modules/lms/student/LessonPlayerPage';
+const LessonPlayerPage = lazy(() => import('./modules/lms/student/LessonPlayerPage'));
 import StudentDashboardPage from './modules/lms/student/StudentDashboardPage';
 import InstructorDashboardPage from './modules/lms/instructor/InstructorDashboardPage';
 import CertificateViewerPage from './modules/lms/student/CertificateViewerPage';
-import CartCheckoutPage from './modules/lms/student/CartCheckoutPage';
+const CartCheckoutPage = lazy(() => import('./modules/lms/student/CartCheckoutPage'));
 import SupportTicketsPage from './modules/lms/pages/SupportTicketsPage';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import {
@@ -37,8 +38,8 @@ import {
   TermsPage,
   VerifyCertificatePage
 } from './modules/lms/pages/PlatformInfoPages';
-import LoginPage from './pages/LoginPage';
-import AdminPage from './pages/AdminPage';
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 import './App.css';
 
 function ScrollManager() {
@@ -116,7 +117,7 @@ export default function App() {
         <div className="app-wrapper">
           <Navbar />
           <main>
-            <Routes>
+            <Suspense fallback={<div style={{minHeight:"60vh",display:"grid",placeItems:"center",fontWeight:700}}>جاري تحميل الصفحة...</div>}><Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/courses/:slug" element={<CourseDetailPage />} />
               <Route path="/courses/:slug/learn/:lessonId" element={<LessonPlayerPage />} />
@@ -145,7 +146,7 @@ export default function App() {
                 }
               />
               <Route path="*" element={<NotFoundPage />} />
-            </Routes>
+            </Routes></Suspense>
           </main>
           <Footer />
           <FloatingWhatsApp />
