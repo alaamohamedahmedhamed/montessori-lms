@@ -5536,42 +5536,65 @@ html.theme-dark .google-oauth-pill-btn {
 }
 /* === UNIFIED MOBILE TYPOGRAPHY SCALE (<= 768PX ONLY) END === */
 
-
 /* === DESKTOP NAVBAR AUTO-ADAPTIVE BRAND & SEARCH SPACING === */
 @media (min-width: 769px) {
   .site-header .navbar.container {
-    max-width: min(1380px, 96vw) !important;
-    gap: clamp(0.75rem, 1.3vw, 1.35rem) !important;
-    padding-inline: clamp(0.9rem, 1.5vw, 1.5rem) !important;
+    max-width: min(1400px, 97vw) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(0.85rem, 1.5vw, 1.5rem) !important;
+    padding-inline: clamp(1rem, 1.6vw, 1.75rem) !important;
   }
   .site-header .navbar .brand {
     flex: 0 0 auto !important;
     flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
     gap: 0.65rem !important;
-    margin-inline-end: 0.25rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
   .site-header .navbar .brand-text {
-    font-size: clamp(0.95rem, 1.15vw, 1.15rem) !important;
+    font-size: clamp(0.95rem, 1.1vw, 1.12rem) !important;
+    font-weight: 900 !important;
     max-width: 240px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap !important;
     display: inline-block;
   }
-  .site-header .navbar .nav-links {
-    flex: 0 0 auto !important;
-    flex-shrink: 0 !important;
+  .site-header .navbar .nav-center {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
     display: flex !important;
     align-items: center !important;
-    gap: clamp(0.65rem, 1.1vw, 1.2rem) !important;
-    white-space: nowrap !important;
+    justify-content: flex-start !important;
+    gap: clamp(0.55rem, 0.95vw, 0.95rem) !important;
+    margin: 0 !important;
   }
-  .site-header .navbar .nav-search-container {
-    flex: 1 1 150px !important;
-    min-width: 130px !important;
-    max-width: 225px !important;
+  .site-header .navbar .nav-center .nav-link,
+  .site-header .navbar .nav-center .dropdown-trigger {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding-inline: 0.35rem !important;
+    font-weight: 800 !important;
+  }
+  html:not([data-mode="dark"]):not(.theme-dark) .site-header .navbar .brand-text,
+  html:not([data-mode="dark"]):not(.theme-dark) .site-header .navbar .nav-center .nav-link,
+  html:not([data-mode="dark"]):not(.theme-dark) .site-header .navbar .nav-center .dropdown-trigger {
+    color: #090D16 !important;
+    opacity: 1 !important;
+    font-weight: 800 !important;
+  }
+  .site-header .navbar .nav-center .nav-search-container {
+    flex: 1 1 160px !important;
+    min-width: 145px !important;
+    max-width: 235px !important;
+    margin-inline-start: clamp(0.45rem, 0.9vw, 0.95rem) !important;
   }
   .site-header .navbar .nav-search-input {
+    width: 100% !important;
     padding-inline-start: 2.35rem !important;
     padding-inline-end: 0.85rem !important;
   }
@@ -5584,6 +5607,12 @@ html.theme-dark .google-oauth-pill-btn {
   .site-header .navbar .nav-actions {
     flex: 0 0 auto !important;
     flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
     gap: 0.5rem !important;
+  }
+  .site-header .navbar .nav-actions .btn-subscribe-glow {
+    color: #090D16 !important;
+    font-weight: 900 !important;
   }
 }
