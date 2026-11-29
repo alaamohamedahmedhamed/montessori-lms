@@ -1,3 +1,4 @@
+import WhatsAppContactBar from '../modules/lms/admin/WhatsAppContactBar';
 import {useMemo, useState, useEffect} from 'react';
 import { Link } from 'react-router-dom';
 import { usePlatform } from '../data/platformStore';
@@ -948,6 +949,7 @@ export default function AdminPage() {
       {activeTab === 'settings' && (
         <>
 <PlatformIdentityPanel siteSettings={siteSettings} onUpdated={() => setSettingsVersion((v) => v + 1)} />
+            <WhatsAppContactBar />
             <SiteSettingsForm
           key={`settings-${settingsVersion}`}
           siteSettings={siteSettings}

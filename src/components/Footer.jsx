@@ -63,8 +63,9 @@ export default function Footer({ siteSettings = {} }) {
   const effectiveBrandName = ((typeof document !== 'undefined' ? document.documentElement.lang : 'ar') !== 'en' && platformIdentity.platformName) ? platformIdentity.platformName : brandName;
   const about =
     lang === 'en' ? txt.footerAbout : siteSettings?.footerAbout || txt.footerAbout;
-  const whatsappNumber = siteSettings?.whatsappNumber || '201027327095';
-  const whatsappDisplay = siteSettings?.whatsappDisplay || '01027327095';
+  const liveWa = getSiteSettings();
+  const whatsappNumber = liveWa?.whatsappNumber || siteSettings?.whatsappNumber || '201027327095';
+  const whatsappDisplay = liveWa?.whatsappDisplay || siteSettings?.whatsappDisplay || '01027327095';
   const email = platformIdentity.officialEmail || siteSettings?.supportEmail || 'info@montessori.com';
 
   return (
