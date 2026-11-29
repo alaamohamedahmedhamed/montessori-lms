@@ -129,7 +129,7 @@ export default function AdminSidebarNav({ activeTab, onSelectTab }) {
 
         return (
           <div key={grp.id} style={{ marginBottom: 8 }}>
-            <button
+            <button data-blue-group="true"
               type="button"
               onClick={() => toggleGroup(grp.id)}
               className="sidebar-blue-group-box"

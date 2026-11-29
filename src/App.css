@@ -4270,3 +4270,45 @@ html[data-brand-mode="name_only"] .navbar-logo-img { display: none !important; }
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28) !important;
 }
 /* === BRAND LOGO GLOBAL + ADMIN DARK CONTRAST FIXES END === */
+
+/* === SIDEBAR BLUE HOVER + HEADER DARK BLACK TEXT START === */
+/* Keep Admin Sidebar blue group headers deep blue with crisp white text on hover/focus/active */
+html body button[data-blue-group="true"],
+html body button[data-blue-group="true"]:hover,
+html body button[data-blue-group="true"]:focus,
+html body button[data-blue-group="true"]:active {
+  background: linear-gradient(135deg, #1E40AF 0%, #1E3A8A 100%) !important;
+  background-color: #1E40AF !important;
+  color: #FFFFFF !important;
+  border-color: rgba(147, 197, 253, 0.55) !important;
+  opacity: 1 !important;
+}
+html body button[data-blue-group="true"] *,
+html body button[data-blue-group="true"]:hover *,
+html body button[data-blue-group="true"]:focus *,
+html body button[data-blue-group="true"]:active * {
+  color: #FFFFFF !important;
+  fill: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+/* Top Navbar links (الرئيسية، التصنيفات، من نحن، السطر كله) crisp dark black in Light Mode */
+html:not([data-mode="dark"]):not(.theme-dark) header nav a,
+html:not([data-mode="dark"]):not(.theme-dark) header nav button:not([class*="cta"]):not([class*="primary"]):not([class*="gold"]):not([class*="admin"]):not([class*="subscribe"]),
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-links a,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-links button,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-link,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-item,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .brand-text,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .dropdown-trigger,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-dropdown-btn {
+  color: #090D16 !important;
+  opacity: 1 !important;
+}
+html:not([data-mode="dark"]):not(.theme-dark) header nav a:hover,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-links a:hover,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-links button:hover,
+html:not([data-mode="dark"]):not(.theme-dark) .navbar .nav-link:hover {
+  color: #1D4ED8 !important;
+}
+/* === SIDEBAR BLUE HOVER + HEADER DARK BLACK TEXT END === */
