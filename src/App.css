@@ -5230,3 +5230,29 @@ html.theme-dark .google-oauth-pill-btn {
   }
 }
 /* === INSTRUCTORS EXACT PREVIEW MATCH (<= 768PX ONLY) END === */
+
+/* === INSTRUCTORS EXACT PREVIEW FONT SIZES (<= 768PX ONLY) START === */
+@media (max-width: 768px) {
+  html body section#instructors .section-header h2 {
+    font-size: 1.04rem !important;
+    font-weight: 900 !important;
+    line-height: 1.35 !important;
+    margin-bottom: 4px !important;
+  }
+  html body section#instructors .section-header p {
+    font-size: 0.74rem !important;
+    line-height: 1.55 !important;
+  }
+  html body section#instructors .cf-trainer-name {
+    font-size: 0.94rem !important;
+    font-weight: 900 !important;
+  }
+  html body section#instructors .cf-trainer-bio {
+    font-size: 0.75rem !important;
+    line-height: 1.55 !important;
+  }
+  html body section#instructors .cf-trainer-cta {
+    font-size: 0.78rem !important;
+  }
+}
+/* === INSTRUCTORS EXACT PREVIEW FONT SIZES (<= 768PX ONLY) END === */
